@@ -665,6 +665,334 @@
     }
    ],
    "final_split": "33/18/0"
+  },
+  {
+   "id": "warrior-fury-leveling",
+   "name": "Fury leveling (dual wield)",
+   "spec": "Fury",
+   "summary": "Two one-handed weapons, lots of crits and Rage, then Death Wish, Flurry and Bloodthirst for fast kills. Hits hard but takes more damage than Protection, so expect more eating between pulls.",
+   "popularity": "23.9% of Warrior leveling orders on talentsforever.com lead in Fury; 37% of its level 60 Warrior builds lead in Fury",
+   "sources": [
+    {
+     "name": "Talents Forever (Warrior leveling)",
+     "url": "https://talentsforever.com/warrior/leveling"
+    },
+    {
+     "name": "Talents Forever (Warrior builds)",
+     "url": "https://talentsforever.com/warrior/builds"
+    }
+   ],
+   "order": "derived",
+   "notes": "Levels 10-29 are the talentsforever.com Fury leveling order (63.5% agree at 10-19, only 5.2% at 20-29). It has no agreed order after 29; levels 30-39 follow its 30-39 most-taken list (Blood Craze 92%, Enrage 84%, Death Wish 76%, Flurry 53%) and 40-60 finish as the Leveling-tagged Fury build 11/40/0 on its builds page. The most popular Fury level 60 build is 17/33/0, which skips Blood Craze and takes Arms talents instead.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "More melee crits, which means more damage and more Rage from every swing"
+    },
+    {
+     "level": 11,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "More melee crits, which means more damage and more Rage from every swing"
+    },
+    {
+     "level": 12,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "More melee crits, which means more damage and more Rage from every swing"
+    },
+    {
+     "level": 13,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "More melee crits, which means more damage and more Rage from every swing"
+    },
+    {
+     "level": 14,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "More melee crits, which means more damage and more Rage from every swing"
+    },
+    {
+     "level": 15,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Weapon hits often give an extra point of Rage, so you can use abilities more often"
+    },
+    {
+     "level": 16,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Weapon hits often give an extra point of Rage, so you can use abilities more often"
+    },
+    {
+     "level": 17,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Weapon hits often give an extra point of Rage, so you can use abilities more often"
+    },
+    {
+     "level": 18,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Weapon hits often give an extra point of Rage, so you can use abilities more often"
+    },
+    {
+     "level": 19,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Weapon hits often give an extra point of Rage, so you can use abilities more often"
+    },
+    {
+     "level": 20,
+     "talent": "Furious Precision",
+     "tree": "Fury",
+     "why": "Your off-hand weapon misses less, so dual wielding pays off"
+    },
+    {
+     "level": 21,
+     "talent": "Furious Precision",
+     "tree": "Fury",
+     "why": "Your off-hand weapon misses less, so dual wielding pays off"
+    },
+    {
+     "level": 22,
+     "talent": "Furious Precision",
+     "tree": "Fury",
+     "why": "Your off-hand weapon misses less, so dual wielding pays off"
+    },
+    {
+     "level": 23,
+     "talent": "Blood Craze",
+     "tree": "Fury",
+     "why": "Heals you a little after you get crit or hit hard, so less downtime"
+    },
+    {
+     "level": 24,
+     "talent": "Blood Craze",
+     "tree": "Fury",
+     "why": "Heals you a little after you get crit or hit hard, so less downtime"
+    },
+    {
+     "level": 25,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 26,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 27,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 28,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 29,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 30,
+     "talent": "Death Wish",
+     "tree": "Fury",
+     "why": "Big damage cooldown that also stops fears; save it for tough mobs"
+    },
+    {
+     "level": 31,
+     "talent": "Blood Craze",
+     "tree": "Fury",
+     "why": "Last point for the full self-heal after big hits"
+    },
+    {
+     "level": 32,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+    },
+    {
+     "level": 33,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+    },
+    {
+     "level": 34,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+    },
+    {
+     "level": 35,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+    },
+    {
+     "level": 36,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+    },
+    {
+     "level": 37,
+     "talent": "Flurry",
+     "tree": "Fury",
+     "why": "After a crit your next swings are much faster, so Rage and damage keep rolling"
+    },
+    {
+     "level": 38,
+     "talent": "Flurry",
+     "tree": "Fury",
+     "why": "After a crit your next swings are much faster, so Rage and damage keep rolling"
+    },
+    {
+     "level": 39,
+     "talent": "Flurry",
+     "tree": "Fury",
+     "why": "After a crit your next swings are much faster, so Rage and damage keep rolling"
+    },
+    {
+     "level": 40,
+     "talent": "Bloodthirst",
+     "tree": "Fury",
+     "why": "The Fury capstone: a strong instant hit that also speeds you up; use it on cooldown"
+    },
+    {
+     "level": 41,
+     "talent": "Improved Whirlwind",
+     "tree": "Fury",
+     "why": "Whirlwind comes back sooner and hits harder, good on two or three mobs"
+    },
+    {
+     "level": 42,
+     "talent": "Improved Whirlwind",
+     "tree": "Fury",
+     "why": "Whirlwind comes back sooner and hits harder, good on two or three mobs"
+    },
+    {
+     "level": 43,
+     "talent": "Reckless Swings",
+     "tree": "Fury",
+     "why": "A button that tops up Rage over your next few swings"
+    },
+    {
+     "level": 44,
+     "talent": "Improved Execute",
+     "tree": "Fury",
+     "why": "Cheaper Execute so you finish mobs faster"
+    },
+    {
+     "level": 45,
+     "talent": "Improved Execute",
+     "tree": "Fury",
+     "why": "Cheaper Execute so you finish mobs faster"
+    },
+    {
+     "level": 46,
+     "talent": "Improved Berserker Rage",
+     "tree": "Fury",
+     "why": "Berserker Rage gives instant Rage and breaks slows"
+    },
+    {
+     "level": 47,
+     "talent": "Improved Berserker Rage",
+     "tree": "Fury",
+     "why": "Berserker Rage gives instant Rage and breaks slows"
+    },
+    {
+     "level": 48,
+     "talent": "Gore Drinker",
+     "tree": "Fury",
+     "why": "Your Rage cooldowns make the next swings heal you, more staying power"
+    },
+    {
+     "level": 49,
+     "talent": "Gore Drinker",
+     "tree": "Fury",
+     "why": "Your Rage cooldowns make the next swings heal you, more staying power"
+    },
+    {
+     "level": 50,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap extra survival with spare points"
+    },
+    {
+     "level": 51,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap extra survival with spare points"
+    },
+    {
+     "level": 52,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap extra survival with spare points"
+    },
+    {
+     "level": 53,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap extra survival with spare points"
+    },
+    {
+     "level": 54,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap extra survival with spare points"
+    },
+    {
+     "level": 55,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you change stances"
+    },
+    {
+     "level": 56,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you change stances"
+    },
+    {
+     "level": 57,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you change stances"
+    },
+    {
+     "level": 58,
+     "talent": "Improved Charge",
+     "tree": "Arms",
+     "why": "More Rage from Charge so every pull opens with a burst"
+    },
+    {
+     "level": 59,
+     "talent": "Improved Charge",
+     "tree": "Arms",
+     "why": "More Rage from Charge so every pull opens with a burst"
+    },
+    {
+     "level": 60,
+     "talent": "Anger Management",
+     "tree": "Arms",
+     "why": "A slow trickle of free Rage so you are never empty"
+    }
+   ],
+   "final_split": "11/40/0"
   }
  ],
  "trees": {

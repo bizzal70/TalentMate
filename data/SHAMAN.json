@@ -651,6 +651,329 @@
      "why": "Last points: extra crit for heals and damage spells (5/5)"
     }
    ]
+  },
+  {
+   "id": "shaman-elemental-leveling",
+   "name": "Elemental leveling",
+   "spec": "Elemental",
+   "summary": "Ranged caster shaman: Lightning Bolt with Lightning Overload and big Elemental Fury crits, shocks to finish. Kills fast from range but costs a lot of mana, so expect more drinking than Enhancement.",
+   "popularity": "19.9% of Shaman leveling orders on talentsforever.com (32/11/8 at 60)",
+   "sources": [
+    {
+     "name": "Talents Forever - Shaman leveling",
+     "url": "https://talentsforever.com/shaman/leveling"
+    }
+   ],
+   "order": "source",
+   "notes": "Order from talentsforever.com; agreement is 11-22% per bracket and the sample past level 40 is small (391 and 165 builds). Method only recommends Enhancement for leveling.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Convection",
+     "tree": "Elemental",
+     "why": "Cheaper Shocks, Lightning Bolt and Chain Lightning (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Convection",
+     "tree": "Elemental",
+     "why": "Cheaper Shocks, Lightning Bolt and Chain Lightning (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Convection",
+     "tree": "Elemental",
+     "why": "Cheaper Shocks, Lightning Bolt and Chain Lightning (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Convection",
+     "tree": "Elemental",
+     "why": "Cheaper Shocks, Lightning Bolt and Chain Lightning (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Convection",
+     "tree": "Elemental",
+     "why": "Cheaper Shocks, Lightning Bolt and Chain Lightning (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More damage from Lightning Bolt, Chain Lightning and Earth Shock (1/5)"
+    },
+    {
+     "level": 16,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More damage from Lightning Bolt, Chain Lightning and Earth Shock (2/5)"
+    },
+    {
+     "level": 17,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More damage from Lightning Bolt, Chain Lightning and Earth Shock (3/5)"
+    },
+    {
+     "level": 18,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More damage from Lightning Bolt, Chain Lightning and Earth Shock (4/5)"
+    },
+    {
+     "level": 19,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More damage from Lightning Bolt, Chain Lightning and Earth Shock (5/5)"
+    },
+    {
+     "level": 20,
+     "talent": "Elemental Alacrity",
+     "tree": "Elemental",
+     "why": "Faster Lightning Bolt and Chain Lightning casts (1/3)"
+    },
+    {
+     "level": 21,
+     "talent": "Elemental Alacrity",
+     "tree": "Elemental",
+     "why": "Faster Lightning Bolt and Chain Lightning casts (2/3)"
+    },
+    {
+     "level": 22,
+     "talent": "Elemental Alacrity",
+     "tree": "Elemental",
+     "why": "Faster Lightning Bolt and Chain Lightning casts (3/3)"
+    },
+    {
+     "level": 23,
+     "talent": "Call of Flame",
+     "tree": "Elemental",
+     "why": "Stronger fire totems, Flame Shock and Fire Nova; longer Flame Shock (1/3)"
+    },
+    {
+     "level": 24,
+     "talent": "Call of Flame",
+     "tree": "Elemental",
+     "why": "Stronger fire totems, Flame Shock and Fire Nova; longer Flame Shock (2/3)"
+    },
+    {
+     "level": 25,
+     "talent": "Call of Flame",
+     "tree": "Elemental",
+     "why": "Stronger fire totems, Flame Shock and Fire Nova; longer Flame Shock (3/3)"
+    },
+    {
+     "level": 26,
+     "talent": "Elemental Focus",
+     "tree": "Elemental",
+     "why": "Chance for a free next damage spell after casting"
+    },
+    {
+     "level": 27,
+     "talent": "Eye of the Storm",
+     "tree": "Elemental",
+     "why": "Lightning casts are pushed back less when mobs hit you (1/3)"
+    },
+    {
+     "level": 28,
+     "talent": "Eye of the Storm",
+     "tree": "Elemental",
+     "why": "Lightning casts are pushed back less when mobs hit you (2/3)"
+    },
+    {
+     "level": 29,
+     "talent": "Eye of the Storm",
+     "tree": "Elemental",
+     "why": "Lightning casts are pushed back less when mobs hit you (3/3)"
+    },
+    {
+     "level": 30,
+     "talent": "Lightning Overload",
+     "tree": "Elemental",
+     "why": "Lightning spells can fire a free extra half-damage copy (1/3)"
+    },
+    {
+     "level": 31,
+     "talent": "Lightning Overload",
+     "tree": "Elemental",
+     "why": "Lightning spells can fire a free extra half-damage copy (2/3)"
+    },
+    {
+     "level": 32,
+     "talent": "Lightning Overload",
+     "tree": "Elemental",
+     "why": "Lightning spells can fire a free extra half-damage copy (3/3)"
+    },
+    {
+     "level": 33,
+     "talent": "Call of Thunder",
+     "tree": "Elemental",
+     "why": "More crit on Lightning Bolt and Chain Lightning"
+    },
+    {
+     "level": 34,
+     "talent": "Elemental Reach",
+     "tree": "Elemental",
+     "why": "Longer range on Lightning spells and Fire Nova (1/2)"
+    },
+    {
+     "level": 35,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (1/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (2/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (3/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (4/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (5/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Elemental Reach",
+     "tree": "Elemental",
+     "why": "Longer range on Lightning spells and Fire Nova (2/2)"
+    },
+    {
+     "level": 41,
+     "talent": "Lightning Mastery",
+     "tree": "Elemental",
+     "why": "Capstone: burst window with faster Bolts and no Chain Lightning cooldown"
+    },
+    {
+     "level": 42,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "More crit on all spells and attacks (1/5)"
+    },
+    {
+     "level": 43,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "More crit on all spells and attacks (2/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "More crit on all spells and attacks (3/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "More crit on all spells and attacks (4/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "More crit on all spells and attacks (5/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and a better hit chance on your spells (1/5)"
+    },
+    {
+     "level": 48,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and a better hit chance on your spells (2/5)"
+    },
+    {
+     "level": 49,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and a better hit chance on your spells (3/5)"
+    },
+    {
+     "level": 50,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect, so a bigger mana pool (1/5)"
+    },
+    {
+     "level": 51,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect, so a bigger mana pool (2/5)"
+    },
+    {
+     "level": 52,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect, so a bigger mana pool (3/5)"
+    },
+    {
+     "level": 53,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect, so a bigger mana pool (4/5)"
+    },
+    {
+     "level": 54,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect, so a bigger mana pool (5/5)"
+    },
+    {
+     "level": 55,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and a better hit chance on your spells (4/5)"
+    },
+    {
+     "level": 56,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and a better hit chance on your spells (5/5)"
+    },
+    {
+     "level": 57,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Mana keeps regenerating while you cast (1/3)"
+    },
+    {
+     "level": 58,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Mana keeps regenerating while you cast (2/3)"
+    },
+    {
+     "level": 59,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Mana keeps regenerating while you cast (3/3)"
+    },
+    {
+     "level": 60,
+     "talent": "Shamanistic Focus",
+     "tree": "Enhancement",
+     "why": "Much cheaper Shocks and Lightning Shield"
+    }
+   ]
   }
  ],
  "trees": {

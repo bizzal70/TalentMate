@@ -73,13 +73,17 @@ local function PickRow(index)
     if row then return row end
     row = CreateFrame("Frame", nil, window)
     row.bg = Fill(row, 0.10, 0.09, 0.08, 1)
-    row.name = Label(row, "GameFontNormal")
-    row.name:SetPoint("TOPLEFT", 10, -8)
+    row.icon = row:CreateTexture(nil, "ARTWORK")
+    row.icon:SetSize(34, 34)
+    row.icon:SetPoint("TOPLEFT", 10, -8)
+    row.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    row.name = Label(row, "GameFontNormalLarge")
+    row.name:SetPoint("TOPLEFT", 52, -9)
     row.choose = Button(row, 70, 24, "Choose", function() ns.ChooseBuild(row.buildID) end)
     row.choose:SetPoint("TOPRIGHT", -8, -6)
     row.meta = Label(row, "GameFontHighlightSmall")
     row.meta:SetTextColor(ACCENT_R, ACCENT_G, ACCENT_B)
-    row.meta:SetPoint("TOPLEFT", 10, -26)
+    row.meta:SetPoint("TOPLEFT", 52, -30)
     row.summary = Label(row, "GameFontHighlightSmall", true)
     row.summary:SetTextColor(TEXT_R, TEXT_G, TEXT_B)
     row.summary:SetWidth(INNER - 20)
@@ -92,15 +96,26 @@ end
 
 local function ShowPicker(y)
     local builds = ns.BuildsFor(ns.Class())
-    window.heading:SetText("PICK A BUILD FOR YOUR " .. ClassName():upper())
+    local talents = ns.ReadTalents()
+    window.heading:SetText("PICK A TALENT TREE FOR YOUR " .. ClassName():upper())
     for index, build in ipairs(builds) do
         local row = PickRow(index)
         row.buildID = build.id
-        row.name:SetText(build.name)
-        row.meta:SetText(build.spec .. ((build.popularity and build.popularity ~= "") and ("  ·  " .. build.popularity) or ""))
+        -- The tree's look: the icon of the deepest talent the build takes.
+        local capstone = ns.FindTalent(talents, build.points[#build.points].talent)
+        for i = #build.points, 1, -1 do
+            local point = build.points[i]
+            if point.tree == build.spec then
+                capstone = ns.FindTalent(talents, point.talent) or capstone
+                if capstone and capstone.icon then break end
+            end
+        end
+        row.icon:SetTexture(capstone and capstone.icon or "Interface\\Icons\\INV_Misc_Book_09")
+        row.name:SetText(build.spec)
+        row.meta:SetText(build.name .. ((build.popularity and build.popularity ~= "") and ("  ·  " .. build.popularity) or ""))
         row.summary:SetText(build.summary or "")
         row.sources:SetText(SourcesText(build))
-        local inner = -44
+        local inner = -50
         row.summary:ClearAllPoints()
         row.summary:SetPoint("TOPLEFT", 10, inner)
         inner = inner - Height(row.summary, 12) - 4
@@ -129,7 +144,8 @@ end
 ---------------------------------------------------------------------------
 
 local function StepText(step)
-    return ("Lv %d   %s %d/%s   |cffaaaaaa%s|r"):format(step.level, step.talent, step.rank, tostring(step.max or "?"), step.tree or "")
+    return ("Lv %d  %s%s %d/%s   |cffaaaaaa%s|r"):format(step.level, ns.IconText(step.icon), step.talent, step.rank,
+        tostring(step.max or "?"), step.tree or "")
 end
 
 local function ShowPlan(y, advice, build)
@@ -140,15 +156,36 @@ local function ShowPlan(y, advice, build)
     local nextStep = advice.next
     if nextStep then
         card.talent:SetText(nextStep.talent)
+        card.icon:SetTexture(nextStep.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
+        card.icon:Show()
         card.where:SetText(("Rank %d%s  ·  %s tree  ·  level %d in the build"):format(
             nextStep.rank, nextStep.max and (" of " .. nextStep.max) or "", nextStep.tree or "?", nextStep.level))
         card.why:SetText(nextStep.why or "")
     else
         card.talent:SetText("Build complete")
+        card.icon:SetTexture("Interface\\Icons\\Achievement_General")
+        card.icon:Show()
         card.where:SetText("Every point of " .. build.name .. " is spent.")
         card.why:SetText("")
     end
-    local inner = -50
+    -- Rank pips: gold for ranks you have, green for the one to take now.
+    local max = nextStep and tonumber(nextStep.max) or 0
+    for index, pip in ipairs(card.pips) do
+        if nextStep and index <= max then
+            if index < nextStep.rank then pip:SetColorTexture(0.85, 0.65, 0.25, 1)
+            elseif index == nextStep.rank then pip:SetColorTexture(0.35, 0.85, 0.35, 1)
+            else pip:SetColorTexture(0.25, 0.22, 0.18, 1) end
+            pip:Show()
+        else
+            pip:Hide()
+        end
+    end
+    -- A green edge while a point is waiting for it.
+    local waiting = nextStep and (advice.unspent or 0) > 0
+    for _, edge in ipairs(card.edges) do
+        if waiting then edge:SetColorTexture(0.35, 0.85, 0.35, 0.9) else edge:SetColorTexture(ACCENT_R, ACCENT_G, ACCENT_B, 0.35) end
+    end
+    local inner = -66
     card.why:ClearAllPoints()
     card.why:SetPoint("TOPLEFT", 10, inner)
     inner = inner - Height(card.why, 12) - 10
@@ -170,28 +207,48 @@ local function ShowPlan(y, advice, build)
     window.status:Show()
     y = y - 18
 
-    -- Coming up.
+    -- More than one point to spend (after a respec, or a few levels at
+    -- once): every one of them, in the build's order, a talent's ranks in a
+    -- row on one line. Otherwise the next few coming up.
+    local lines = {}
+    if unspent >= 2 then
+        window.upHeading:SetText(("SPEND NOW, IN THIS ORDER (%d POINTS)"):format(unspent))
+        for index, group in ipairs(ns.Grouped(advice.todo)) do
+            local ranks = group.from == group.to and ("rank " .. group.to) or ("to " .. group.to)
+            lines[#lines + 1] = ("%d. %s%s %s%s  |cffaaaaaa%s|r"):format(index, ns.IconText(group.icon), group.talent, ranks,
+                group.max and ("/" .. group.max) or "", group.tree or "")
+        end
+    else
+        window.upHeading:SetText("COMING UP")
+        for _, step in ipairs(advice.upcoming) do lines[#lines + 1] = StepText(step) end
+    end
     window.upHeading:ClearAllPoints()
     window.upHeading:SetPoint("TOPLEFT", PAD, y - 4)
-    window.upHeading:SetShown(#advice.upcoming > 0)
-    if #advice.upcoming > 0 then y = y - 20 end
-    for index, step in ipairs(advice.upcoming) do
+    window.upHeading:SetShown(#lines > 0)
+    if #lines > 0 then y = y - 20 end
+    -- Two columns once the list is long, so it still fits a handheld's screen.
+    local columns = #lines > 12 and 2 or 1
+    local perColumn = math.ceil(#lines / columns)
+    for index, text in ipairs(lines) do
         local row = planRows[index]
         if not row then
             row = Label(window, "GameFontHighlightSmall")
             row:SetTextColor(TEXT_R, TEXT_G, TEXT_B)
             planRows[index] = row
         end
-        row:SetText(StepText(step))
+        local column = math.floor((index - 1) / perColumn)
+        local line = (index - 1) % perColumn
+        row:SetWidth(columns == 2 and (INNER / 2 - 6) or INNER)
+        row:SetText(text)
         row:ClearAllPoints()
-        row:SetPoint("TOPLEFT", PAD + 4, y)
+        row:SetPoint("TOPLEFT", PAD + 4 + column * (INNER / 2), y - line * 16)
         row:Show()
-        y = y - 16
     end
-    for index = #advice.upcoming + 1, #planRows do planRows[index]:Hide() end
+    y = y - perColumn * 16
+    for index = #lines + 1, #planRows do planRows[index]:Hide() end
 
     -- How you stand against the build.
-    local notes = { ("On the build: %d of %d points."):format(advice.onPlan, advice.total) }
+    local notes = {}
     if #advice.extra > 0 then
         local parts = {}
         for _, extra in ipairs(advice.extra) do parts[#parts + 1] = extra.name .. " (" .. extra.ranks .. ")" end
@@ -217,15 +274,45 @@ function ns.RefreshWindow()
     local level = UnitLevel("player") or 0
     local build = ns.ChosenBuild()
     window.sub:SetText(("%s, level %d%s"):format(ClassName(), level, build and ("  ·  " .. build.name) or ""))
-    for _, region in ipairs({ window.card, window.status, window.upHeading, window.notes, window.message }) do region:Hide() end
+    for _, region in ipairs({ window.card, window.status, window.upHeading, window.notes, window.message, window.banner }) do region:Hide() end
     for _, row in ipairs(pickRows) do row:Hide() end
     for _, row in ipairs(planRows) do row:Hide() end
     local y = -64
+    local talents = ns.ReadTalents()
+    local advice = build and ns.Advise(build, talents)
+    window.split:Hide()
+    window.bar:Hide()
+    if build then
+        local parts = {}
+        for _, tree in ipairs(ns.TreeSplit(build, talents)) do
+            if tree.plan > 0 or tree.have > 0 then parts[#parts + 1] = ("%s %d/%d"):format(tree.tree, tree.have, tree.plan) end
+        end
+        window.split:SetText(table.concat(parts, "   "))
+        window.split:Show()
+        window.bar:Show()
+        local share = advice.total > 0 and (advice.onPlan / advice.total) or 0
+        window.bar.fill:SetWidth(math.max(1, (INNER - 2) * share))
+        window.bar.text:SetText(("%d of %d points on the build"):format(advice.onPlan, advice.total))
+        y = y - 14
+    end
+    -- After a respec: a line saying it's starting over, until the points are spent.
+    local respec = ns.char.respec
+    if respec and (not advice or (advice.unspent or 0) == 0 or not advice.next) then
+        if advice then ns.char.respec = nil end
+        respec = nil
+    end
+    if respec then
+        window.banner:SetText(("|cffffd100Talents reset:|r starting %s over at level %d, with %d point%s to spend.")
+            :format(build.name, respec.level, respec.points, respec.points == 1 and "" or "s"))
+        window.banner:ClearAllPoints()
+        window.banner:SetPoint("TOPLEFT", PAD, y)
+        window.banner:Show()
+        y = y - 20
+    end
     window.heading:ClearAllPoints()
     window.heading:SetPoint("TOPLEFT", PAD, y)
     y = y - 20
     if build then
-        local advice = ns.Advise(build, ns.ReadTalents())
         y = ShowPlan(y, advice, build)
         window.change:Show()
     else
@@ -270,6 +357,22 @@ local function Create()
     window.sub = Label(window, "GameFontHighlightSmall")
     window.sub:SetTextColor(TEXT_R, TEXT_G, TEXT_B)
     window.sub:SetPoint("TOPLEFT", PAD, -38)
+    -- Points per tree (spent / the build's), and a bar for the build so far.
+    window.split = Label(window, "GameFontHighlightSmall")
+    window.split:SetTextColor(ACCENT_R, ACCENT_G, ACCENT_B)
+    window.split:SetPoint("TOPRIGHT", -PAD, -38)
+    window.split:SetJustifyH("RIGHT")
+    local bar = CreateFrame("Frame", nil, window)
+    bar:SetSize(INNER, 12)
+    bar:SetPoint("TOPLEFT", PAD, -56)
+    bar.bg = Fill(bar, 0.15, 0.13, 0.11, 1)
+    bar.fill = bar:CreateTexture(nil, "ARTWORK")
+    bar.fill:SetPoint("TOPLEFT", 1, -1)
+    bar.fill:SetPoint("BOTTOMLEFT", 1, 1)
+    bar.fill:SetColorTexture(0.80, 0.60, 0.25, 1)
+    bar.text = Label(bar, "GameFontHighlightSmall")
+    bar.text:SetPoint("CENTER", 0, 0)
+    window.bar = bar
     local close = Button(window, 28, 28, "x", function() window:Hide() end)
     close:SetPoint("TOPRIGHT", -8, -8)
 
@@ -279,17 +382,39 @@ local function Create()
     -- The next point: a card with the talent, where it is, and why.
     local card = CreateFrame("Frame", nil, window)
     card.bg = Fill(card, 0.12, 0.10, 0.07, 1)
+    card.icon = card:CreateTexture(nil, "ARTWORK")
+    card.icon:SetSize(46, 46)
+    card.icon:SetPoint("TOPLEFT", 10, -10)
+    card.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     card.talent = Label(card, "GameFontNormalLarge")
-    card.talent:SetPoint("TOPLEFT", 10, -10)
+    card.talent:SetPoint("TOPLEFT", 66, -11)
     card.where = Label(card, "GameFontHighlightSmall")
     card.where:SetTextColor(ACCENT_R, ACCENT_G, ACCENT_B)
-    card.where:SetPoint("TOPLEFT", 10, -32)
+    card.where:SetPoint("TOPLEFT", 66, -32)
+    card.pips = {}
+    for index = 1, 5 do
+        local pip = card:CreateTexture(nil, "ARTWORK")
+        pip:SetSize(14, 6)
+        pip:SetPoint("TOPLEFT", 66 + (index - 1) * 18, -48)
+        card.pips[index] = pip
+    end
+    card.edges = {}
+    for _, side in ipairs({ { "TOPLEFT", "TOPRIGHT", true }, { "BOTTOMLEFT", "BOTTOMRIGHT", true },
+            { "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" } }) do
+        local edge = card:CreateTexture(nil, "BORDER")
+        edge:SetPoint(side[1])
+        edge:SetPoint(side[2])
+        if side[3] then edge:SetHeight(1) else edge:SetWidth(1) end
+        card.edges[#card.edges + 1] = edge
+    end
     card.why = Label(card, "GameFontHighlight", true)
     card.why:SetTextColor(TEXT_R, TEXT_G, TEXT_B)
     card.why:SetWidth(INNER - 20)
     window.card = card
 
     window.status = Label(window, "GameFontHighlight")
+    window.banner = Label(window, "GameFontHighlightSmall")
+    window.banner:SetTextColor(TEXT_R, TEXT_G, TEXT_B)
     window.upHeading = Label(window, "GameFontNormalSmall")
     window.upHeading:SetTextColor(ACCENT_R, ACCENT_G, ACCENT_B)
     window.upHeading:SetText("COMING UP")

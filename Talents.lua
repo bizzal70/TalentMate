@@ -38,6 +38,12 @@ local function SpellName(spellID)
     end
 end
 
+local function SpellIcon(spellID)
+    if not (spellID and C_Spell and C_Spell.GetSpellTexture) then return nil end
+    local ok, icon = pcall(C_Spell.GetSpellTexture, spellID)
+    if ok and icon then return icon end
+end
+
 local function ActiveConfig()
     if not (C_ClassTalents and C_ClassTalents.GetActiveConfigID) then return nil end
     local ok, configID = pcall(C_ClassTalents.GetActiveConfigID)
@@ -84,6 +90,7 @@ local function FromTraits()
                         rank = tonumber(node.activeRank or node.currentRank) or 0,
                         max = tonumber(node.maxRanks) or 1,
                         nodeID = nodeID,
+                        icon = (Usable(definition.overrideIcon) and definition.overrideIcon) or SpellIcon(definition.spellID),
                     }
                 end
             end
@@ -109,9 +116,9 @@ local function FromTalentInfo()
             local _, tabName = GetTalentTabInfo(tab)
             trees[tab] = tabName or ("Tree " .. tab)
             for index = 1, GetNumTalents(tab) or 0 do
-                local name, _, _, _, rank, max = GetTalentInfo(tab, index)
+                local name, icon, _, _, rank, max = GetTalentInfo(tab, index)
                 if type(name) == "string" then
-                    list[#list + 1] = { name = name, tree = trees[tab], rank = tonumber(rank) or 0, max = tonumber(max) or 1 }
+                    list[#list + 1] = { name = name, tree = trees[tab], rank = tonumber(rank) or 0, max = tonumber(max) or 1, icon = icon }
                 end
             end
         end

@@ -4,7 +4,7 @@ local addonName, ns = ...
 -- Forever community guides (Builds.lua), and see which talent to take with
 -- each new point, and why.
 
-local ACCOUNT_DEFAULTS = { minimapButton = true, minimapAngle = 2.2, autoShow = true, levelUpTell = true }
+local ACCOUNT_DEFAULTS = { minimapButton = true, minimapAngle = 2.2, autoShow = true, levelUpTell = true, toast = true }
 
 function ns.Print(text)
     print("|cffd9a066TalentMate|r: " .. tostring(text))
@@ -32,10 +32,48 @@ local function TellNext(why)
     local advice, build = ns.Now()
     if not (advice and advice.next and (advice.unspent or 0) > 0) then return end
     ns.Print(("%s: put it in %s Type /tmate for the plan."):format(why, ns.NextLine(advice)))
+    if ns.Toast then ns.Toast(why, advice.next) end
     if build and #advice.missing > 0 then
         ns.Print("Some of " .. build.name .. "'s talents aren't in your talent tree by that name: " .. table.concat(advice.missing, ", ")
             .. ". Type /tmate check to see them.")
     end
+end
+
+-- A respec: fewer points spent than last time (talents reset at a trainer,
+-- or points given back). TalentMate starts the chosen build over from the
+-- first point, for as many points as this level gives, and says so. A
+-- switch between dual-spec talent sets is not a respec.
+local settled = false
+function ns.WatchRespec(event)
+    if not (ns.char and settled) then return end
+    local talents = ns.ReadTalents()
+    if not talents.source then return end
+    local before = ns.char.lastSpent
+    ns.char.lastSpent = talents.spent
+    if event == "ACTIVE_TALENT_GROUP_CHANGED" or not before or talents.spent >= before then return end
+    local level = tonumber(UnitLevel("player")) or 0
+    local points = talents.unspent or 0
+    ns.char.respec = { level = level, points = points }
+    local build = ns.ChosenBuild()
+    if build then
+        ns.Print(("Your talents were reset: %d point%s to spend at level %d. Starting %s over from its first point; the order is open (/tmate).")
+            :format(points, points == 1 and "" or "s", level, build.name))
+    else
+        ns.Print(("Your talents were reset: %d point%s to spend at level %d. Pick a talent tree and TalentMate sets out where they go.")
+            :format(points, points == 1 and "" or "s", level))
+    end
+    if ns.Toast then
+        local advice = build and ns.Now()
+        ns.Toast("Talents reset", advice and advice.next,
+            build and ("Starting " .. build.name .. " over: " .. points .. " points to spend, in order.")
+            or "Pick a talent tree and TalentMate sets out where your points go.")
+    end
+    if ns.ShowWindow then ns.ShowWindow() end
+end
+function ns.Settle()
+    settled = true
+    local talents = ns.ReadTalents()
+    if talents.source then ns.char.lastSpent = talents.spent end
 end
 
 -- What the game reports, for a bug report or to check a build's names.
@@ -104,6 +142,9 @@ SlashCmdList.TALENTMATE = function(message)
     elseif command == "tell" then
         ns.db.levelUpTell = not ns.db.levelUpTell
         ns.Print("Saying your next talent when you level up is " .. (ns.db.levelUpTell and "on." or "off."))
+    elseif command == "toast" then
+        ns.db.toast = ns.db.toast == false
+        ns.Print("The pop-up when a talent point arrives is " .. (ns.db.toast and "on." or "off."))
     elseif command == "button" then
         ns.db.minimapButton = not ns.db.minimapButton
         ns.UpdateMinimapButton()
@@ -116,6 +157,7 @@ SlashCmdList.TALENTMATE = function(message)
         ns.Print("/tmate build - pick a different build")
         ns.Print("/tmate auto - open with your talent window on/off")
         ns.Print("/tmate tell - say the next talent when you level up on/off")
+        ns.Print("/tmate toast - the pop-up when a talent point arrives on/off")
         ns.Print("/tmate check - any talent in the builds your tree doesn't have")
         ns.Print("/tmate scan - what the game reports about your talents")
         ns.Print("/tmate button - show or hide the minimap button")
@@ -172,6 +214,7 @@ frame:SetScript("OnEvent", function(self, event, arg)
         end
     elseif event == "PLAYER_LOGIN" then
         C_Timer.After(4, function()
+            ns.Settle()
             if not ns.char.build and #ns.BuildsFor(ns.Class()) > 0 and not ns.db.welcomed then
                 ns.db.welcomed = true
                 ns.Print("Pick a talent build for your class and TalentMate says which talent to take with each point, and why. Type /tmate.")
@@ -186,6 +229,9 @@ frame:SetScript("OnEvent", function(self, event, arg)
             Refresh()
         end)
     else
-        C_Timer.After(0.2, Refresh)
+        C_Timer.After(0.3, function()
+            ns.Try("WatchRespec", ns.WatchRespec, event)
+            Refresh()
+        end)
     end
 end)

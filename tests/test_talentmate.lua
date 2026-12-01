@@ -60,9 +60,10 @@ check(PRINTED[#PRINTED]:find("Pick a talent build", 1, true), "first login says 
 -- Picking a build.
 ns.ShowWindow()
 local window = ns.Window()
-check(window:IsShown() and window.heading:GetText():find("PICK A BUILD FOR YOUR MAGE", 1, true), "without a build, the window offers the Mage builds")
-local frost = ns.BUILDS.MAGE[1]
-check(frost.spec == "Frost", "the first Mage build is Frost")
+check(window:IsShown() and window.heading:GetText():find("PICK A TALENT TREE FOR YOUR MAGE", 1, true), "without a build, the window offers the Mage builds")
+local frost
+for _, build in ipairs(ns.BUILDS.MAGE) do if build.spec == "Frost" then frost = build end end
+check(frost and ns.BUILDS.MAGE[#ns.BUILDS.MAGE].spec == "Frost", "the Mage builds are in tree order, Frost last")
 local before = #PRINTED
 ns.ChooseBuild(frost.id)
 check(ns.char.build == frost.id and Said(before):find("Next: Improved Frostbolt (rank 1", 1, true), "choosing Frost says the next talent: " .. Said(before))
@@ -118,6 +119,13 @@ Fire("PLAYER_LEVEL_UP")
 for _, fn in ipairs(AFTERS) do fn() end
 AFTERS = {}
 check(Said(before):find("New talent point: put it in Improved Frostbolt (rank 3 of 5", 1, true), "levelling up says where the point goes: " .. Said(before))
+local toast = ns.ToastFrame()
+check(toast and toast:IsShown() and toast.title:GetText():find("Improved Frostbolt", 1, true), "and a pop-up shows it: " .. tostring(toast and toast.title:GetText()))
+toast.__scripts.OnUpdate(toast, 20)
+check(not toast:IsShown(), "the pop-up goes by itself")
+ns.Toast("New talent point", ns.Now().next)
+toast.__scripts.OnClick(toast)
+check(not toast:IsShown() and ns.Window():IsShown(), "clicking it opens TalentMate")
 ns.db.levelUpTell = false
 before = #PRINTED
 Fire("PLAYER_LEVEL_UP")
@@ -145,6 +153,61 @@ for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame
 PlayerSpellsFrame:Hide()
 for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame.__scripts.OnUpdate, frame, 1) end end
 check(window:IsShown(), "but one you opened yourself stays open")
+
+-- A respec: TalentMate notices, starts the build over for this level's
+-- points, says so, and lays out every point to spend in order.
+do
+    ns.ChooseBuild(frost.id)
+    LEVEL = 32
+    -- Spend the build's first 23 points, as a player would.
+    local function SpendBuild(n)
+        for _, tree in ipairs(TREES) do for _, t in ipairs(TALENTS[tree]) do t[2] = 0 end end
+        local counts = {}
+        for i = 1, n do
+            local name = frost.points[i].talent
+            counts[name] = (counts[name] or 0) + 1
+            Set(name, counts[name])
+        end
+    end
+    SpendBuild(23)
+    ns.WatchRespec("PLAYER_TALENT_UPDATE")
+    check(ns.char.lastSpent == 23 and ns.char.respec == nil, "spending points is not a respec")
+    -- Reset at a trainer.
+    SpendBuild(0)
+    ns.Window():Hide()
+    local before2 = #PRINTED
+    ns.WatchRespec("PLAYER_TALENT_UPDATE")
+    local said2 = table.concat(PRINTED, " | ", before2 + 1)
+    check(said2:find("Your talents were reset: 23 points to spend at level 32. Starting " .. frost.name .. " over", 1, true),
+        "a reset is noticed and said: " .. said2)
+    local w = ns.Window()
+    check(w:IsShown() and w.banner:IsShown() and w.banner:GetText():find("Talents reset", 1, true), "the window opens with a starting-over line")
+    check(w.upHeading:GetText() == "SPEND NOW, IN THIS ORDER (23 POINTS)", "and every point to spend, in order: " .. w.upHeading:GetText())
+    local advice2 = ns.Now()
+    local groups = ns.Grouped(advice2.todo)
+    check(#advice2.todo == 23 and groups[1].talent == frost.points[1].talent, "23 points from the build's first, a talent's ranks made one line")
+    -- Spending them follows the same order; once spent, the line goes.
+    SpendBuild(23)
+    ns.WatchRespec("PLAYER_TALENT_UPDATE")
+    ns.RefreshWindow()
+    check(ns.char.respec == nil and not w.banner:IsShown() and w.upHeading:GetText() == "COMING UP", "once they're spent, back to the next point")
+    -- A dual-spec switch isn't a respec.
+    SpendBuild(5)
+    before2 = #PRINTED
+    ns.WatchRespec("ACTIVE_TALENT_GROUP_CHANGED")
+    check(#PRINTED == before2 and ns.char.respec == nil and ns.char.lastSpent == 5, "switching talent sets isn't taken for a respec")
+    -- A reset with no build picked: it says to pick a tree.
+    ns.char.build = nil
+    SpendBuild(0)
+    before2 = #PRINTED
+    ns.WatchRespec("PLAYER_TALENT_UPDATE")
+    check(table.concat(PRINTED, " | ", before2 + 1):find("Pick a talent tree", 1, true), "with no build, a reset says to pick a tree")
+    ns.char.respec = nil
+    ns.ChooseBuild(frost.id)
+    LEVEL = 13
+    SpendBuild(0)
+    Set("Improved Frostbolt", 2)
+end
 
 -- The trait system (Forever's talent frame): nodes, ranks and trees.
 GetNumTalentTabs = nil
@@ -175,6 +238,6 @@ before = #PRINTED
 SlashCmdList.TALENTMATE("next")
 check(Said(before):find("Next point:", 1, true), "/tmate next")
 SlashCmdList.TALENTMATE("build")
-check(ns.char.build == nil and window.heading:GetText():find("PICK A BUILD", 1, true), "/tmate build goes back to picking")
+check(ns.char.build == nil and window.heading:GetText():find("PICK A TALENT TREE", 1, true), "/tmate build goes back to picking")
 TalentMate_OnAddonCompartmentClick()
 check(not window:IsShown(), "the addon menu entry closes it")

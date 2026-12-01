@@ -655,6 +655,333 @@
      "why": "More armor and charges on Inner Fire."
     }
    ]
+  },
+  {
+   "id": "priest-holy-leveling",
+   "name": "Holy leveling",
+   "spec": "Holy",
+   "summary": "A healing build first: Smite and Holy Fire do the solo damage, so questing alone is slower than Shadow or Discipline. Great if you mostly run dungeons or heal groups.",
+   "popularity": "14.3% of Priest leveling orders on talentsforever.com lead in Holy",
+   "sources": [
+    {
+     "name": "Talents Forever, Priest leveling",
+     "url": "https://talentsforever.com/priest/leveling"
+    },
+    {
+     "name": "Talents Forever, Priest builds",
+     "url": "https://talentsforever.com/priest/builds"
+    }
+   ],
+   "order": "derived",
+   "notes": "Levels 10-39 follow the talentsforever.com Holy order exactly (8-24% agree per bracket); it has no agreed order after 39, so 40-60 is derived from what the builds that reach those levels take (Prayer of Mending 97%, Twin Disciplines 93%, Litany of Light 81%, Mental Strength 62%) and the most used level-60 Holy build, 19/32/0. Ends 19/32/0.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crits on Smite and heals, so mobs die sooner and heals land bigger."
+    },
+    {
+     "level": 11,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crits on Smite and heals, so mobs die sooner and heals land bigger."
+    },
+    {
+     "level": 12,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crits on Smite and heals, so mobs die sooner and heals land bigger."
+    },
+    {
+     "level": 13,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crits on Smite and heals, so mobs die sooner and heals land bigger."
+    },
+    {
+     "level": 14,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crits on Smite and heals, so mobs die sooner and heals land bigger."
+    },
+    {
+     "level": 15,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite and Heal casts: more damage per second and quicker top-ups."
+    },
+    {
+     "level": 16,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite and Heal casts: more damage per second and quicker top-ups."
+    },
+    {
+     "level": 17,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite and Heal casts: more damage per second and quicker top-ups."
+    },
+    {
+     "level": 18,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite and Heal casts: more damage per second and quicker top-ups."
+    },
+    {
+     "level": 19,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite and Heal casts: more damage per second and quicker top-ups."
+    },
+    {
+     "level": 20,
+     "talent": "Improved Renew",
+     "tree": "Holy",
+     "why": "Stronger Renew keeps you or the tank topped up while you keep casting."
+    },
+    {
+     "level": 21,
+     "talent": "Improved Renew",
+     "tree": "Holy",
+     "why": "Stronger Renew keeps you or the tank topped up while you keep casting."
+    },
+    {
+     "level": 22,
+     "talent": "Improved Renew",
+     "tree": "Holy",
+     "why": "Stronger Renew keeps you or the tank topped up while you keep casting."
+    },
+    {
+     "level": 23,
+     "talent": "Inspiration",
+     "tree": "Holy",
+     "why": "Crit heals give the target extra armor, so the tank takes less damage."
+    },
+    {
+     "level": 24,
+     "talent": "Inspiration",
+     "tree": "Holy",
+     "why": "Crit heals give the target extra armor, so the tank takes less damage."
+    },
+    {
+     "level": 25,
+     "talent": "Inspiration",
+     "tree": "Holy",
+     "why": "Crit heals give the target extra armor, so the tank takes less damage."
+    },
+    {
+     "level": 26,
+     "talent": "Holy Nova",
+     "tree": "Holy",
+     "why": "Instant damage and healing around you; handy against packs and runners."
+    },
+    {
+     "level": 27,
+     "talent": "Improved Healing",
+     "tree": "Holy",
+     "why": "Cheaper big heals, so you run out of mana far less often in dungeons."
+    },
+    {
+     "level": 28,
+     "talent": "Improved Healing",
+     "tree": "Holy",
+     "why": "Cheaper big heals, so you run out of mana far less often in dungeons."
+    },
+    {
+     "level": 29,
+     "talent": "Improved Healing",
+     "tree": "Holy",
+     "why": "Cheaper big heals, so you run out of mana far less often in dungeons."
+    },
+    {
+     "level": 30,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 31,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 32,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 33,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 34,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 35,
+     "talent": "Spirit of Redemption",
+     "tree": "Holy",
+     "why": "Keep healing for a few seconds after you die; can save a wiping group."
+    },
+    {
+     "level": 36,
+     "talent": "Spiritual Healing",
+     "tree": "Holy",
+     "why": "A flat boost to all your healing."
+    },
+    {
+     "level": 37,
+     "talent": "Spiritual Healing",
+     "tree": "Holy",
+     "why": "A flat boost to all your healing."
+    },
+    {
+     "level": 38,
+     "talent": "Spiritual Healing",
+     "tree": "Holy",
+     "why": "A flat boost to all your healing."
+    },
+    {
+     "level": 39,
+     "talent": "Litany of Light",
+     "tree": "Holy",
+     "why": "Mixing heal spells gives mana back, which suits normal group healing."
+    },
+    {
+     "level": 40,
+     "talent": "Prayer of Mending",
+     "tree": "Holy",
+     "why": "A heal that jumps between hurt allies; strong and cheap in groups."
+    },
+    {
+     "level": 41,
+     "talent": "Litany of Light",
+     "tree": "Holy",
+     "why": "Finishes the talent for more mana back when you alternate heals."
+    },
+    {
+     "level": 42,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "Boosts Renew, Shield and other instants you cast all the time."
+    },
+    {
+     "level": 43,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "Boosts Renew, Shield and other instants you cast all the time."
+    },
+    {
+     "level": 44,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "Boosts Renew, Shield and other instants you cast all the time."
+    },
+    {
+     "level": 45,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "Boosts Renew, Shield and other instants you cast all the time."
+    },
+    {
+     "level": 46,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "Boosts Renew, Shield and other instants you cast all the time."
+    },
+    {
+     "level": 47,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect means a bigger mana pool for long fights."
+    },
+    {
+     "level": 48,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect means a bigger mana pool for long fights."
+    },
+    {
+     "level": 49,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect means a bigger mana pool for long fights."
+    },
+    {
+     "level": 50,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect means a bigger mana pool for long fights."
+    },
+    {
+     "level": 51,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect means a bigger mana pool for long fights."
+    },
+    {
+     "level": 52,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Mana keeps coming back while you cast, so you rest less."
+    },
+    {
+     "level": 53,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Mana keeps coming back while you cast, so you rest less."
+    },
+    {
+     "level": 54,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Mana keeps coming back while you cast, so you rest less."
+    },
+    {
+     "level": 55,
+     "talent": "Inner Focus",
+     "tree": "Discipline",
+     "why": "A free, likely-to-crit spell on demand; save it for a big heal."
+    },
+    {
+     "level": 56,
+     "talent": "Improved Power Word: Shield",
+     "tree": "Discipline",
+     "why": "Shield soaks more damage, saving mana you would spend healing."
+    },
+    {
+     "level": 57,
+     "talent": "Improved Power Word: Shield",
+     "tree": "Discipline",
+     "why": "Shield soaks more damage, saving mana you would spend healing."
+    },
+    {
+     "level": 58,
+     "talent": "Improved Power Word: Shield",
+     "tree": "Discipline",
+     "why": "Shield soaks more damage, saving mana you would spend healing."
+    },
+    {
+     "level": 59,
+     "talent": "Soul Warding",
+     "tree": "Discipline",
+     "why": "Shield more often and for less mana; great for keeping a tank safe."
+    },
+    {
+     "level": 60,
+     "talent": "Mental Agility",
+     "tree": "Discipline",
+     "why": "Slightly cheaper Smite, Holy Fire and instant spells."
+    }
+   ]
   }
  ],
  "trees": {

@@ -59,7 +59,8 @@ end
 -- }
 function ns.Advise(build, talents, ahead)
     ahead = ahead or 4
-    local advice = { upcoming = {}, onPlan = 0, total = #build.points, extra = {}, missing = {}, unspent = talents.unspent }
+    local advice = { upcoming = {}, todo = {}, onPlan = 0, total = #build.points, extra = {}, missing = {}, unspent = talents.unspent }
+    local canSpend = math.max(1, tonumber(talents.unspent) or 0)
     local given, planned, missingSeen = {}, {}, {}
     for index, point in ipairs(build.points) do
         local game = ns.FindTalent(talents, point.talent)
@@ -77,13 +78,15 @@ function ns.Advise(build, talents, ahead)
             local step = {
                 step = index, level = point.level or (index + 9), talent = game and game.name or point.talent,
                 tree = point.tree or (game and game.tree), rank = given[key], max = game and game.max or point.max,
-                why = point.why, game = game,
+                why = point.why, game = game, icon = game and game.icon,
             }
             if not advice.next then
                 advice.next = step
             elseif #advice.upcoming < ahead then
                 advice.upcoming[#advice.upcoming + 1] = step
             end
+            -- Every point there is to spend now, in the build's order.
+            if #advice.todo < canSpend then advice.todo[#advice.todo + 1] = step end
         end
     end
     for _, entry in ipairs(talents.list) do
@@ -92,6 +95,47 @@ function ns.Advise(build, talents, ahead)
         if over > 0 then advice.extra[#advice.extra + 1] = { name = entry.name, ranks = over } end
     end
     return advice
+end
+
+-- The points to spend now, a talent's ranks in a row made one line:
+-- { talent, tree, from, to, max, points }.
+function ns.Grouped(steps)
+    local groups = {}
+    for _, step in ipairs(steps) do
+        local last = groups[#groups]
+        if last and last.talent == step.talent and step.rank == last.to + 1 then
+            last.to, last.points = step.rank, last.points + 1
+        else
+            groups[#groups + 1] = { talent = step.talent, tree = step.tree, from = step.rank, to = step.rank, max = step.max, points = 1, icon = step.icon }
+        end
+    end
+    return groups
+end
+
+-- Points per tree: what's spent now, and what the build puts there in all.
+-- { { tree, have, plan } } in the build's tree order.
+function ns.TreeSplit(build, talents)
+    local order, have, plan = {}, {}, {}
+    for _, tree in ipairs(talents.trees or {}) do order[#order + 1] = tree end
+    for _, point in ipairs(build.points) do
+        local tree = point.tree or "?"
+        plan[tree] = (plan[tree] or 0) + 1
+        local known = false
+        for _, t in ipairs(order) do if t == tree then known = true end end
+        if not known then order[#order + 1] = tree end
+    end
+    for _, entry in ipairs(talents.list) do
+        if entry.tree then have[entry.tree] = (have[entry.tree] or 0) + (entry.rank or 0) end
+    end
+    local split = {}
+    for _, tree in ipairs(order) do split[#split + 1] = { tree = tree, have = have[tree] or 0, plan = plan[tree] or 0 } end
+    return split
+end
+
+-- An inline icon for a line of text ("|T...|t "), or "".
+function ns.IconText(icon, size)
+    if not icon then return "" end
+    return ("|T%s:%d:%d:0:0:64:64:5:59:5:59|t "):format(tostring(icon), size or 14, size or 14)
 end
 
 -- The build this character follows, if any (saved per character).

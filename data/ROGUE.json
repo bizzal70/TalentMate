@@ -665,6 +665,334 @@
     }
    ],
    "final_split": "15/36/0"
+  },
+  {
+   "id": "rogue-assassination-leveling",
+   "name": "Assassination leveling (poisons and crits)",
+   "spec": "Assassination",
+   "summary": "Crit-heavy build that builds combo points fast, keeps Slice and Dice up and lets poisons do steady damage, with Mutilate at 40. Good burst for solo kills; dagger use pays off most after 40.",
+   "popularity": "23.1% of Rogue leveling orders on talentsforever.com lead in Assassination; 21% of its level 60 Rogue builds lead in Assassination",
+   "sources": [
+    {
+     "name": "Talents Forever (Rogue leveling)",
+     "url": "https://talentsforever.com/rogue/leveling"
+    },
+    {
+     "name": "Talents Forever (Rogue builds)",
+     "url": "https://talentsforever.com/rogue/builds"
+    }
+   ],
+   "order": "derived",
+   "notes": "Levels 10-39 are the talentsforever.com Assassination leveling order (9-26% agree per bracket, low agreement). It has no agreed order after 39; levels 40-60 follow its 40-49 most-taken list in that order (Mutilate 97%, Coup de Grace 65%, Improved Poisons 49%, Opportunity 47%) and finish as the 35/11/5 Assassination build with Cold Blood on its builds page. A variant with more tags swaps Cold Blood for Efficient Strikes.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "More crits on everything, including poisons"
+    },
+    {
+     "level": 11,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "More crits on everything, including poisons"
+    },
+    {
+     "level": 12,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "More crits on everything, including poisons"
+    },
+    {
+     "level": 13,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "More crits on everything, including poisons"
+    },
+    {
+     "level": 14,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "More crits on everything, including poisons"
+    },
+    {
+     "level": 15,
+     "talent": "Ruthlessness",
+     "tree": "Assassination",
+     "why": "Finishers often give a free combo point toward the next one"
+    },
+    {
+     "level": 16,
+     "talent": "Ruthlessness",
+     "tree": "Assassination",
+     "why": "Finishers often give a free combo point toward the next one"
+    },
+    {
+     "level": 17,
+     "talent": "Ruthlessness",
+     "tree": "Assassination",
+     "why": "Finishers often give a free combo point toward the next one"
+    },
+    {
+     "level": 18,
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Slice and Dice lasts much longer, so less time spent refreshing it"
+    },
+    {
+     "level": 19,
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Slice and Dice lasts much longer, so less time spent refreshing it"
+    },
+    {
+     "level": 20,
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Slice and Dice lasts much longer, so less time spent refreshing it"
+    },
+    {
+     "level": 21,
+     "talent": "Vigor",
+     "tree": "Assassination",
+     "why": "More maximum Energy for bigger openers and bursts"
+    },
+    {
+     "level": 22,
+     "talent": "Vigor",
+     "tree": "Assassination",
+     "why": "More maximum Energy for bigger openers and bursts"
+    },
+    {
+     "level": 23,
+     "talent": "Lethality",
+     "tree": "Assassination",
+     "why": "Your crits from combo builders hit much harder"
+    },
+    {
+     "level": 24,
+     "talent": "Lethality",
+     "tree": "Assassination",
+     "why": "Your crits from combo builders hit much harder"
+    },
+    {
+     "level": 25,
+     "talent": "Vile Poisons",
+     "tree": "Assassination",
+     "why": "Poisons deal far more damage and are harder to dispel"
+    },
+    {
+     "level": 26,
+     "talent": "Vile Poisons",
+     "tree": "Assassination",
+     "why": "Poisons deal far more damage and are harder to dispel"
+    },
+    {
+     "level": 27,
+     "talent": "Vile Poisons",
+     "tree": "Assassination",
+     "why": "Poisons deal far more damage and are harder to dispel"
+    },
+    {
+     "level": 28,
+     "talent": "Vile Poisons",
+     "tree": "Assassination",
+     "why": "Poisons deal far more damage and are harder to dispel"
+    },
+    {
+     "level": 29,
+     "talent": "Vile Poisons",
+     "tree": "Assassination",
+     "why": "Poisons deal far more damage and are harder to dispel"
+    },
+    {
+     "level": 30,
+     "talent": "Cold Blood",
+     "tree": "Assassination",
+     "why": "A sure crit on your next big hit or Eviscerate for quick kills"
+    },
+    {
+     "level": 31,
+     "talent": "Relentless Strikes",
+     "tree": "Assassination",
+     "why": "Finishers often give Energy back, so you keep attacking"
+    },
+    {
+     "level": 32,
+     "talent": "Relentless Strikes",
+     "tree": "Assassination",
+     "why": "Finishers often give Energy back, so you keep attacking"
+    },
+    {
+     "level": 33,
+     "talent": "Relentless Strikes",
+     "tree": "Assassination",
+     "why": "Finishers often give Energy back, so you keep attacking"
+    },
+    {
+     "level": 34,
+     "talent": "Relentless Strikes",
+     "tree": "Assassination",
+     "why": "Finishers often give Energy back, so you keep attacking"
+    },
+    {
+     "level": 35,
+     "talent": "Relentless Strikes",
+     "tree": "Assassination",
+     "why": "Finishers often give Energy back, so you keep attacking"
+    },
+    {
+     "level": 36,
+     "talent": "Venom",
+     "tree": "Assassination",
+     "why": "Shank boosts your poison damage and poison chance for a short time"
+    },
+    {
+     "level": 37,
+     "talent": "Seal Fate",
+     "tree": "Assassination",
+     "why": "Crits from builders add an extra combo point, so finishers come faster"
+    },
+    {
+     "level": 38,
+     "talent": "Seal Fate",
+     "tree": "Assassination",
+     "why": "Crits from builders add an extra combo point, so finishers come faster"
+    },
+    {
+     "level": 39,
+     "talent": "Seal Fate",
+     "tree": "Assassination",
+     "why": "Crits from builders add an extra combo point, so finishers come faster"
+    },
+    {
+     "level": 40,
+     "talent": "Mutilate",
+     "tree": "Assassination",
+     "why": "The Assassination capstone: a hard two-dagger hit, stronger on poisoned targets"
+    },
+    {
+     "level": 41,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Eviscerate hits harder, a popular Combat pick for Assassination"
+    },
+    {
+     "level": 42,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Eviscerate hits harder, a popular Combat pick for Assassination"
+    },
+    {
+     "level": 43,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Eviscerate hits harder, a popular Combat pick for Assassination"
+    },
+    {
+     "level": 44,
+     "talent": "Improved Poisons",
+     "tree": "Assassination",
+     "why": "Poisons land more often and use fewer charges"
+    },
+    {
+     "level": 45,
+     "talent": "Improved Poisons",
+     "tree": "Assassination",
+     "why": "Poisons land more often and use fewer charges"
+    },
+    {
+     "level": 46,
+     "talent": "Improved Poisons",
+     "tree": "Assassination",
+     "why": "Poisons land more often and use fewer charges"
+    },
+    {
+     "level": 47,
+     "talent": "Improved Poisons",
+     "tree": "Assassination",
+     "why": "Poisons land more often and use fewer charges"
+    },
+    {
+     "level": 48,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "Backstab, Garrote, Ambush and Mutilate all deal more damage"
+    },
+    {
+     "level": 49,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "Backstab, Garrote, Ambush and Mutilate all deal more damage"
+    },
+    {
+     "level": 50,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "Backstab, Garrote, Ambush and Mutilate all deal more damage"
+    },
+    {
+     "level": 51,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "Backstab, Garrote, Ambush and Mutilate all deal more damage"
+    },
+    {
+     "level": 52,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "Backstab, Garrote, Ambush and Mutilate all deal more damage"
+    },
+    {
+     "level": 53,
+     "talent": "Lightning Reflexes",
+     "tree": "Combat",
+     "why": "More dodge, so you take fewer hits"
+    },
+    {
+     "level": 54,
+     "talent": "Lightning Reflexes",
+     "tree": "Combat",
+     "why": "More dodge, so you take fewer hits"
+    },
+    {
+     "level": 55,
+     "talent": "Puncturing Wounds",
+     "tree": "Combat",
+     "why": "More crits on Backstab and Mutilate, and Backstab can add an extra combo point"
+    },
+    {
+     "level": 56,
+     "talent": "Puncturing Wounds",
+     "tree": "Combat",
+     "why": "More crits on Backstab and Mutilate, and Backstab can add an extra combo point"
+    },
+    {
+     "level": 57,
+     "talent": "Puncturing Wounds",
+     "tree": "Combat",
+     "why": "More crits on Backstab and Mutilate, and Backstab can add an extra combo point"
+    },
+    {
+     "level": 58,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Fewer misses, so fewer wasted attacks"
+    },
+    {
+     "level": 59,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Fewer misses, so fewer wasted attacks"
+    },
+    {
+     "level": 60,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Fewer misses, so fewer wasted attacks"
+    }
+   ],
+   "final_split": "35/11/5"
   }
  ],
  "trees": {

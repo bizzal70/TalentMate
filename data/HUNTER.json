@@ -651,6 +651,333 @@
      "why": "Passive ranged attack power for you and the group"
     }
    ]
+  },
+  {
+   "id": "hunter-mm-leveling",
+   "name": "Marksmanship leveling",
+   "spec": "Marksmanship",
+   "summary": "Ranged crit hunter: hard-hitting shot crits, Trueshot Aura and Sniper Shot, with Rapid Killing and Rapid Recuperation keeping mana up between pulls. Ends built for playing without a pet.",
+   "popularity": "31.4% of Hunter leveling orders on talentsforever.com; the most used level 60 Marksmanship build there is 5/41/5",
+   "sources": [
+    {
+     "name": "Talents Forever - Hunter leveling",
+     "url": "https://talentsforever.com/hunter/leveling"
+    },
+    {
+     "name": "Talents Forever - Hunter builds",
+     "url": "https://talentsforever.com/hunter/builds"
+    }
+   ],
+   "order": "derived",
+   "notes": "Levels 10-29 follow the talentsforever Marksmanship leveling order, which stops at 29 (only 5.3% agree at 20-29; no agreed order after). Levels 30-60 are derived: 30-41 from the talents most taken at 30-39 there (Mortal Shots, Barrage, Rapid Recuperation, Ranged Weapon Specialization) then Sniper Shot, and the rest fills out the site's most used Marksmanship build, 5/41/5. Lone Wolf only helps with no pet out, so it comes last.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "More crit with every attack, the first pick of most Marksmanship hunters (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "More crit with every attack, the first pick of most Marksmanship hunters (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "More crit with every attack, the first pick of most Marksmanship hunters (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "More crit with every attack, the first pick of most Marksmanship hunters (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "More crit with every attack, the first pick of most Marksmanship hunters (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns your Intellect into Attack Power, so more shot damage (1/5)"
+    },
+    {
+     "level": 16,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns your Intellect into Attack Power, so more shot damage (2/5)"
+    },
+    {
+     "level": 17,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns your Intellect into Attack Power, so more shot damage (3/5)"
+    },
+    {
+     "level": 18,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns your Intellect into Attack Power, so more shot damage (4/5)"
+    },
+    {
+     "level": 19,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns your Intellect into Attack Power, so more shot damage (5/5)"
+    },
+    {
+     "level": 20,
+     "talent": "Hawk Eye",
+     "tree": "Marksmanship",
+     "why": "Longer range on shots; more time to shoot before mobs reach you (1/3)"
+    },
+    {
+     "level": 21,
+     "talent": "Hawk Eye",
+     "tree": "Marksmanship",
+     "why": "Longer range on shots; more time to shoot before mobs reach you (2/3)"
+    },
+    {
+     "level": 22,
+     "talent": "Hawk Eye",
+     "tree": "Marksmanship",
+     "why": "Longer range on shots; more time to shoot before mobs reach you (3/3)"
+    },
+    {
+     "level": 23,
+     "talent": "Rapid Killing",
+     "tree": "Marksmanship",
+     "why": "Shorter Rapid Fire cooldown and a harder next shot after each kill (1/2)"
+    },
+    {
+     "level": 24,
+     "talent": "Rapid Killing",
+     "tree": "Marksmanship",
+     "why": "Shorter Rapid Fire cooldown and a harder next shot after each kill (2/2)"
+    },
+    {
+     "level": 25,
+     "talent": "Trueshot Aura",
+     "tree": "Marksmanship",
+     "why": "Ranged Attack Power buff for you and your group"
+    },
+    {
+     "level": 26,
+     "talent": "Mortal Shots",
+     "tree": "Marksmanship",
+     "why": "Ranged crits hit much harder (1/5)"
+    },
+    {
+     "level": 27,
+     "talent": "Mortal Shots",
+     "tree": "Marksmanship",
+     "why": "Ranged crits hit much harder (2/5)"
+    },
+    {
+     "level": 28,
+     "talent": "Mortal Shots",
+     "tree": "Marksmanship",
+     "why": "Ranged crits hit much harder (3/5)"
+    },
+    {
+     "level": 29,
+     "talent": "Mortal Shots",
+     "tree": "Marksmanship",
+     "why": "Ranged crits hit much harder (4/5)"
+    },
+    {
+     "level": 30,
+     "talent": "Mortal Shots",
+     "tree": "Marksmanship",
+     "why": "Ranged crits hit much harder (5/5)"
+    },
+    {
+     "level": 31,
+     "talent": "Barrage",
+     "tree": "Marksmanship",
+     "why": "More damage from Multi-Shot, Aimed Shot and Volley (1/3)"
+    },
+    {
+     "level": 32,
+     "talent": "Barrage",
+     "tree": "Marksmanship",
+     "why": "More damage from Multi-Shot, Aimed Shot and Volley (2/3)"
+    },
+    {
+     "level": 33,
+     "talent": "Barrage",
+     "tree": "Marksmanship",
+     "why": "More damage from Multi-Shot, Aimed Shot and Volley (3/3)"
+    },
+    {
+     "level": 34,
+     "talent": "Rapid Recuperation",
+     "tree": "Marksmanship",
+     "why": "Serpent Sting lets your mana regen keep going while you fight (1/2)"
+    },
+    {
+     "level": 35,
+     "talent": "Rapid Recuperation",
+     "tree": "Marksmanship",
+     "why": "Serpent Sting lets your mana regen keep going while you fight (2/2)"
+    },
+    {
+     "level": 36,
+     "talent": "Ranged Weapon Specialization",
+     "tree": "Marksmanship",
+     "why": "More damage with every ranged weapon attack (1/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Ranged Weapon Specialization",
+     "tree": "Marksmanship",
+     "why": "More damage with every ranged weapon attack (2/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Ranged Weapon Specialization",
+     "tree": "Marksmanship",
+     "why": "More damage with every ranged weapon attack (3/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Ranged Weapon Specialization",
+     "tree": "Marksmanship",
+     "why": "More damage with every ranged weapon attack (4/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Ranged Weapon Specialization",
+     "tree": "Marksmanship",
+     "why": "More damage with every ranged weapon attack (5/5)"
+    },
+    {
+     "level": 41,
+     "talent": "Sniper Shot",
+     "tree": "Marksmanship",
+     "why": "Capstone: long-range opener that also extends the range of your next shots"
+    },
+    {
+     "level": 42,
+     "talent": "Efficiency",
+     "tree": "Marksmanship",
+     "why": "Cheaper shots and stings, so less drinking between pulls (1/5)"
+    },
+    {
+     "level": 43,
+     "talent": "Efficiency",
+     "tree": "Marksmanship",
+     "why": "Cheaper shots and stings, so less drinking between pulls (2/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Efficiency",
+     "tree": "Marksmanship",
+     "why": "Cheaper shots and stings, so less drinking between pulls (3/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Efficiency",
+     "tree": "Marksmanship",
+     "why": "Cheaper shots and stings, so less drinking between pulls (4/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Efficiency",
+     "tree": "Marksmanship",
+     "why": "Cheaper shots and stings, so less drinking between pulls (5/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Improved Stings",
+     "tree": "Marksmanship",
+     "why": "Stronger Serpent Sting, the DoT you open most pulls with (1/3)"
+    },
+    {
+     "level": 48,
+     "talent": "Improved Stings",
+     "tree": "Marksmanship",
+     "why": "Stronger Serpent Sting, the DoT you open most pulls with (2/3)"
+    },
+    {
+     "level": 49,
+     "talent": "Improved Stings",
+     "tree": "Marksmanship",
+     "why": "Stronger Serpent Sting, the DoT you open most pulls with (3/3)"
+    },
+    {
+     "level": 50,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Aspect of the Hawk can proc a faster Auto Shot (1/5)"
+    },
+    {
+     "level": 51,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Aspect of the Hawk can proc a faster Auto Shot (2/5)"
+    },
+    {
+     "level": 52,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Aspect of the Hawk can proc a faster Auto Shot (3/5)"
+    },
+    {
+     "level": 53,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Aspect of the Hawk can proc a faster Auto Shot (4/5)"
+    },
+    {
+     "level": 54,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Aspect of the Hawk can proc a faster Auto Shot (5/5)"
+    },
+    {
+     "level": 55,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track (1/5)"
+    },
+    {
+     "level": 56,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track (2/5)"
+    },
+    {
+     "level": 57,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track (3/5)"
+    },
+    {
+     "level": 58,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track (4/5)"
+    },
+    {
+     "level": 59,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track (5/5)"
+    },
+    {
+     "level": 60,
+     "talent": "Lone Wolf",
+     "tree": "Marksmanship",
+     "why": "Big damage boost, but only while no pet is out"
+    }
+   ]
   }
  ],
  "trees": {

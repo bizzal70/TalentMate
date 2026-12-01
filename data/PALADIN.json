@@ -653,6 +653,330 @@
     }
    ],
    "final_split": "0/35/16"
+  },
+  {
+   "id": "paladin-holy-leveling",
+   "name": "Holy leveling (healer)",
+   "spec": "Holy",
+   "summary": "Healing build with strong mana return and Holy Shock. Solo questing is slower than Retribution because your damage stays low, but you rarely die and you are a wanted healer in dungeon groups.",
+   "popularity": "17.2% of Paladin leveling orders on talentsforever.com lead in Holy",
+   "sources": [
+    {
+     "name": "Talents Forever (Paladin leveling)",
+     "url": "https://talentsforever.com/paladin/leveling"
+    }
+   ],
+   "order": "source",
+   "notes": "Full 10-60 order from the talentsforever.com Holy leveling order (41% agree at 10-19, falling to 15.3% at 50-60, from only 575 builds that reach 60). After Holy Power it spends 11 points in Protection and 8 in Retribution for mana, Strength and defence rather than going deeper in Holy.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 11,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 12,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 13,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 14,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 15,
+     "talent": "Reverence",
+     "tree": "Holy",
+     "why": "Some mana keeps coming back while you cast, so you drink less"
+    },
+    {
+     "level": 16,
+     "talent": "Reverence",
+     "tree": "Holy",
+     "why": "Some mana keeps coming back while you cast, so you drink less"
+    },
+    {
+     "level": 17,
+     "talent": "Healing Light",
+     "tree": "Holy",
+     "why": "All your main heals get stronger"
+    },
+    {
+     "level": 18,
+     "talent": "Healing Light",
+     "tree": "Holy",
+     "why": "All your main heals get stronger"
+    },
+    {
+     "level": 19,
+     "talent": "Healing Light",
+     "tree": "Holy",
+     "why": "All your main heals get stronger"
+    },
+    {
+     "level": 20,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 21,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 22,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 23,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 24,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 25,
+     "talent": "Divine Favor",
+     "tree": "Holy",
+     "why": "Makes your next heal a sure crit, an emergency button"
+    },
+    {
+     "level": 26,
+     "talent": "Infusion of Light",
+     "tree": "Holy",
+     "why": "Crits on Flash of Light or Holy Shock make the next Holy Light much faster"
+    },
+    {
+     "level": 27,
+     "talent": "Infusion of Light",
+     "tree": "Holy",
+     "why": "Crits on Flash of Light or Holy Shock make the next Holy Light much faster"
+    },
+    {
+     "level": 28,
+     "talent": "Oath of Light",
+     "tree": "Holy",
+     "why": "Bind one ally, like the dungeon tank, and your heals on them get bigger"
+    },
+    {
+     "level": 29,
+     "talent": "Divine Precision",
+     "tree": "Holy",
+     "why": "Holy spells miss less, and silences on you end sooner"
+    },
+    {
+     "level": 30,
+     "talent": "Divine Precision",
+     "tree": "Holy",
+     "why": "Holy spells miss less, and silences on you end sooner"
+    },
+    {
+     "level": 31,
+     "talent": "Holy Shock",
+     "tree": "Holy",
+     "why": "Instant heal or damage spell, great on the move and as a finisher"
+    },
+    {
+     "level": 32,
+     "talent": "Boundless Light",
+     "tree": "Holy",
+     "why": "Much higher Holy Shock crit chance on most allies, so more crits and mana back"
+    },
+    {
+     "level": 33,
+     "talent": "Boundless Light",
+     "tree": "Holy",
+     "why": "Much higher Holy Shock crit chance on most allies, so more crits and mana back"
+    },
+    {
+     "level": 34,
+     "talent": "Purifying Power",
+     "tree": "Holy",
+     "why": "Cheaper Cleanse and faster Exorcism and Holy Wrath"
+    },
+    {
+     "level": 35,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 36,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 37,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 38,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 39,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 40,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect from Protection, so a bigger mana pool"
+    },
+    {
+     "level": 41,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect from Protection, so a bigger mana pool"
+    },
+    {
+     "level": 42,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect from Protection, so a bigger mana pool"
+    },
+    {
+     "level": 43,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect from Protection, so a bigger mana pool"
+    },
+    {
+     "level": 44,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect from Protection, so a bigger mana pool"
+    },
+    {
+     "level": 45,
+     "talent": "Light's Vigil",
+     "tree": "Holy",
+     "why": "The Holy capstone: lets one Holy Shock skip its cooldown and heal the group too"
+    },
+    {
+     "level": 46,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so your mana lasts longer"
+    },
+    {
+     "level": 47,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so your mana lasts longer"
+    },
+    {
+     "level": 48,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so your mana lasts longer"
+    },
+    {
+     "level": 49,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so your mana lasts longer"
+    },
+    {
+     "level": 50,
+     "talent": "Purifying Power",
+     "tree": "Holy",
+     "why": "Second point for cheaper Cleanse and faster Exorcism and Holy Wrath"
+    },
+    {
+     "level": 51,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Last point for the full mana saving"
+    },
+    {
+     "level": 52,
+     "talent": "Guardian's Favor",
+     "tree": "Protection",
+     "why": "Blessing of Protection comes back much sooner and Blessing of Freedom lasts longer"
+    },
+    {
+     "level": 53,
+     "talent": "Guardian's Favor",
+     "tree": "Protection",
+     "why": "Blessing of Protection comes back much sooner and Blessing of Freedom lasts longer"
+    },
+    {
+     "level": 54,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "More crit on spells and attacks, which feeds Illumination and Holy Power"
+    },
+    {
+     "level": 55,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "More crit on spells and attacks, which feeds Illumination and Holy Power"
+    },
+    {
+     "level": 56,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "More crit on spells and attacks, which feeds Illumination and Holy Power"
+    },
+    {
+     "level": 57,
+     "talent": "Sacred Duty",
+     "tree": "Protection",
+     "why": "Divine Shield, Divine Protection and Templar's Bulwark come back sooner"
+    },
+    {
+     "level": 58,
+     "talent": "Sacred Duty",
+     "tree": "Protection",
+     "why": "Divine Shield, Divine Protection and Templar's Bulwark come back sooner"
+    },
+    {
+     "level": 59,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "A little more hit chance for the times you fight alone"
+    },
+    {
+     "level": 60,
+     "talent": "Templar's Bulwark",
+     "tree": "Protection",
+     "why": "A big absorb shield on demand, an extra panic button for bad pulls"
+    }
+   ],
+   "final_split": "32/11/8"
   }
  ],
  "trees": {

@@ -655,6 +655,329 @@
      "why": "Sacrifice your demon for a long self-buff when you do not need the pet."
     }
    ]
+  },
+  {
+   "id": "warlock-destruction-leveling",
+   "name": "Destruction leveling",
+   "spec": "Destruction",
+   "summary": "A direct-damage build: fast Shadow Bolts, big crits, Conflagrate and Shadowburn to finish. Suits players who want quick kills and don't mind resting a bit more.",
+   "popularity": "22.8% of Warlock leveling orders on talentsforever.com lead in Destruction",
+   "sources": [
+    {
+     "name": "Talents Forever, Warlock leveling",
+     "url": "https://talentsforever.com/warlock/leveling"
+    }
+   ],
+   "order": "source",
+   "notes": "Full 10-60 order from talentsforever.com (16-31% agree per bracket); ends 5/11/35. After Incinerate at 40 it spends points on survival in Demonology and hit in Affliction.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 11,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 12,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 13,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 14,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 15,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 16,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 17,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 18,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 19,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 20,
+     "talent": "Ruin",
+     "tree": "Destruction",
+     "why": "Much bigger crits on all your Destruction spells."
+    },
+    {
+     "level": 21,
+     "talent": "Ruin",
+     "tree": "Destruction",
+     "why": "Much bigger crits on all your Destruction spells."
+    },
+    {
+     "level": 22,
+     "talent": "Ruin",
+     "tree": "Destruction",
+     "why": "Much bigger crits on all your Destruction spells."
+    },
+    {
+     "level": 23,
+     "talent": "Ruin",
+     "tree": "Destruction",
+     "why": "Much bigger crits on all your Destruction spells."
+    },
+    {
+     "level": 24,
+     "talent": "Ruin",
+     "tree": "Destruction",
+     "why": "Much bigger crits on all your Destruction spells."
+    },
+    {
+     "level": 25,
+     "talent": "Shadowburn",
+     "tree": "Destruction",
+     "why": "An instant finisher for a low-health or fleeing mob; refunds a Soul Shard on a kill."
+    },
+    {
+     "level": 26,
+     "talent": "Conflagrate",
+     "tree": "Destruction",
+     "why": "Instant fire burst that consumes Immolate; great for fast kills."
+    },
+    {
+     "level": 27,
+     "talent": "Agonizing Flames",
+     "tree": "Destruction",
+     "why": "More damage on every Destruction spell."
+    },
+    {
+     "level": 28,
+     "talent": "Agonizing Flames",
+     "tree": "Destruction",
+     "why": "More damage on every Destruction spell."
+    },
+    {
+     "level": 29,
+     "talent": "Agonizing Flames",
+     "tree": "Destruction",
+     "why": "More damage on every Destruction spell."
+    },
+    {
+     "level": 30,
+     "talent": "Fire and Brimstone",
+     "tree": "Destruction",
+     "why": "Conflagrate crits far more often, so it hits very hard."
+    },
+    {
+     "level": 31,
+     "talent": "Fire and Brimstone",
+     "tree": "Destruction",
+     "why": "Conflagrate crits far more often, so it hits very hard."
+    },
+    {
+     "level": 32,
+     "talent": "Fire and Brimstone",
+     "tree": "Destruction",
+     "why": "Conflagrate crits far more often, so it hits very hard."
+    },
+    {
+     "level": 33,
+     "talent": "Bane of Havoc",
+     "tree": "Destruction",
+     "why": "Copies part of your damage onto a second mob when you pull two."
+    },
+    {
+     "level": 34,
+     "talent": "Destructive Reach",
+     "tree": "Destruction",
+     "why": "More range on Destruction spells for safer openers."
+    },
+    {
+     "level": 35,
+     "talent": "Shadow and Flame",
+     "tree": "Destruction",
+     "why": "Conflagrate and Shadowburn boost your next spells, keeping damage high."
+    },
+    {
+     "level": 36,
+     "talent": "Shadow and Flame",
+     "tree": "Destruction",
+     "why": "Conflagrate and Shadowburn boost your next spells, keeping damage high."
+    },
+    {
+     "level": 37,
+     "talent": "Shadow and Flame",
+     "tree": "Destruction",
+     "why": "Conflagrate and Shadowburn boost your next spells, keeping damage high."
+    },
+    {
+     "level": 38,
+     "talent": "Shadow and Flame",
+     "tree": "Destruction",
+     "why": "Conflagrate and Shadowburn boost your next spells, keeping damage high."
+    },
+    {
+     "level": 39,
+     "talent": "Shadow and Flame",
+     "tree": "Destruction",
+     "why": "Conflagrate and Shadowburn boost your next spells, keeping damage high."
+    },
+    {
+     "level": 40,
+     "talent": "Incinerate",
+     "tree": "Destruction",
+     "why": "A strong fire nuke that hits harder on targets with Immolate."
+    },
+    {
+     "level": 41,
+     "talent": "Demonic Embrace",
+     "tree": "Demonology",
+     "why": "More Stamina means more health to Life Tap and to survive bad pulls."
+    },
+    {
+     "level": 42,
+     "talent": "Demonic Embrace",
+     "tree": "Demonology",
+     "why": "More Stamina means more health to Life Tap and to survive bad pulls."
+    },
+    {
+     "level": 43,
+     "talent": "Demonic Embrace",
+     "tree": "Demonology",
+     "why": "More Stamina means more health to Life Tap and to survive bad pulls."
+    },
+    {
+     "level": 44,
+     "talent": "Demonic Embrace",
+     "tree": "Demonology",
+     "why": "More Stamina means more health to Life Tap and to survive bad pulls."
+    },
+    {
+     "level": 45,
+     "talent": "Demonic Embrace",
+     "tree": "Demonology",
+     "why": "More Stamina means more health to Life Tap and to survive bad pulls."
+    },
+    {
+     "level": 46,
+     "talent": "Fel Vitality",
+     "tree": "Demonology",
+     "why": "A tougher pet that can hold mobs longer while you cast."
+    },
+    {
+     "level": 47,
+     "talent": "Fel Vitality",
+     "tree": "Demonology",
+     "why": "A tougher pet that can hold mobs longer while you cast."
+    },
+    {
+     "level": 48,
+     "talent": "Fel Vitality",
+     "tree": "Demonology",
+     "why": "A tougher pet that can hold mobs longer while you cast."
+    },
+    {
+     "level": 49,
+     "talent": "Demonic Aegis",
+     "tree": "Demonology",
+     "why": "Stronger Demon Armor for extra survival."
+    },
+    {
+     "level": 50,
+     "talent": "Destructive Reach",
+     "tree": "Destruction",
+     "why": "Finishes the range talent so every Destruction spell reaches further."
+    },
+    {
+     "level": 51,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More hit, so fewer spells miss on higher-level mobs."
+    },
+    {
+     "level": 52,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More hit, so fewer spells miss on higher-level mobs."
+    },
+    {
+     "level": 53,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More hit, so fewer spells miss on higher-level mobs."
+    },
+    {
+     "level": 54,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More hit, so fewer spells miss on higher-level mobs."
+    },
+    {
+     "level": 55,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More hit, so fewer spells miss on higher-level mobs."
+    },
+    {
+     "level": 56,
+     "talent": "Cataclysm",
+     "tree": "Destruction",
+     "why": "Cheaper Destruction spells, so you Life Tap and drink less."
+    },
+    {
+     "level": 57,
+     "talent": "Cataclysm",
+     "tree": "Destruction",
+     "why": "Cheaper Destruction spells, so you Life Tap and drink less."
+    },
+    {
+     "level": 58,
+     "talent": "Cataclysm",
+     "tree": "Destruction",
+     "why": "Cheaper Destruction spells, so you Life Tap and drink less."
+    },
+    {
+     "level": 59,
+     "talent": "Demonic Aegis",
+     "tree": "Demonology",
+     "why": "Finishes the armor talent for a bit more toughness."
+    },
+    {
+     "level": 60,
+     "talent": "Demonic Sacrifice",
+     "tree": "Demonology",
+     "why": "Sacrifice your pet for a strong personal buff when you want pure damage."
+    }
+   ]
   }
  ],
  "trees": {

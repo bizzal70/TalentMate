@@ -4,15 +4,17 @@ Talent advice for World of Warcraft: Forever. Pick a build for the class you're 
 
 ## How it works
 
-1. Type **/tmate** (or click the minimap button). TalentMate shows the builds for your class: what each suits, how popular it is, and where it comes from. Click **Choose**.
+1. Type **/tmate** (or click the minimap button). TalentMate shows one build for each of your class's three talent trees (for a Paladin: Holy, Protection, Retribution): what it suits, how popular it is, and where it comes from. Click **Choose**.
 2. The window shows your **next talent point**: the talent, its rank (for example rank 3 of 5), which tree, and a short reason. Below it, the next few points coming up.
 3. Spend the point in the game's talent window. TalentMate opens beside it and moves on to the next point as you spend.
 
-When you level up, chat says where the new point goes. The minimap button shows a number while points are waiting.
+When you level up, chat says where the new point goes. The minimap button shows a number while points are waiting. With more than one point waiting, the window lists every one of them in order.
+
+**Respecs:** reset your talents and TalentMate starts your build over from its first point, for as many points as your level gives, and lays them all out in order. Switching between dual-spec talent sets isn't taken for a respec.
 
 ## Builds
 
-Two leveling builds per class, from levels 10 to 60, chosen from the most popular in World of Warcraft: Forever community guides (talentsforever.com's leveling data and Method's Forever guides). Each point has its own reason, written for TalentMate. Each build lists its sources and the date they were checked; where a source didn't give the full order, the build says the rest was worked out from what most players take. Only Forever sources are used, never Classic.
+One leveling build for each talent tree of every class, from levels 10 to 60, chosen from the most popular in World of Warcraft: Forever community guides (talentsforever.com's leveling data and Method's Forever guides). Each point has its own reason, written for TalentMate. Each build lists its sources and the date they were checked; where a source didn't give the full order, the build says the rest was worked out from what most players take. Only Forever sources are used, never Classic.
 
 TalentMate follows what you've actually spent: if you took something else, it says so and carries on with the build from where you are. It never spends or resets points for you.
 
@@ -25,6 +27,7 @@ TalentMate follows what you've actually spent: if you took something else, it sa
 | `/tmate build` | Pick a different build |
 | `/tmate auto` | Open with your talent window on/off |
 | `/tmate tell` | Say the next talent in chat when you level up on/off |
+| `/tmate toast` | The pop-up when a talent point arrives on/off |
 | `/tmate check` | Any talent in your class's builds that your talent tree doesn't have by that name |
 | `/tmate scan` | What the game reports about your talents |
 | `/tmate button` | Show or hide the minimap button |

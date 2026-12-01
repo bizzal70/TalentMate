@@ -659,6 +659,333 @@
      "why": "Mana Shield costs less mana per hit, and Mage Armor resists more."
     }
    ]
+  },
+  {
+   "id": "mage-fire-leveling",
+   "name": "Fire leveling",
+   "spec": "Fire",
+   "summary": "A big-crit burner: faster Fireballs, Ignite and Heating Up Pyroblasts, then Frost points for hit and safety. Suits players who like killing fast over kiting.",
+   "popularity": "22.1% of Mage leveling orders on talentsforever.com lead in Fire",
+   "sources": [
+    {
+     "name": "Talents Forever, Mage leveling",
+     "url": "https://talentsforever.com/mage/leveling"
+    },
+    {
+     "name": "Talents Forever, Mage builds",
+     "url": "https://talentsforever.com/mage/builds"
+    }
+   ],
+   "order": "derived",
+   "notes": "Levels 10-49 follow the talentsforever.com Fire order exactly (4-36% agree per bracket); it has no agreed order after 49, so 50-60 is derived from what the builds that reach those levels take (Frost Channeling 100%, Shatter 100%, Ice Lance 97%, Ice Block 95%) plus Flame Throwing (49%) and Incineration (52% in the 20-29 bracket). Ends 0/30/21. The most used level-60 Fire build is 18/31/2 with Combustion, a common respec at 60.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Shaves cast time off Fireball, your main nuke, so every pull ends faster."
+    },
+    {
+     "level": 11,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Shaves cast time off Fireball, your main nuke, so every pull ends faster."
+    },
+    {
+     "level": 12,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Shaves cast time off Fireball, your main nuke, so every pull ends faster."
+    },
+    {
+     "level": 13,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Shaves cast time off Fireball, your main nuke, so every pull ends faster."
+    },
+    {
+     "level": 14,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Shaves cast time off Fireball, your main nuke, so every pull ends faster."
+    },
+    {
+     "level": 15,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 16,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 17,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 18,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 19,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 20,
+     "talent": "Burning Soul",
+     "tree": "Fire",
+     "why": "Hits stop pushing back your casts, so Fireball still lands when mobs reach you."
+    },
+    {
+     "level": 21,
+     "talent": "Burning Soul",
+     "tree": "Fire",
+     "why": "Hits stop pushing back your casts, so Fireball still lands when mobs reach you."
+    },
+    {
+     "level": 22,
+     "talent": "Burning Soul",
+     "tree": "Fire",
+     "why": "Hits stop pushing back your casts, so Fireball still lands when mobs reach you."
+    },
+    {
+     "level": 23,
+     "talent": "Flame Throwing",
+     "tree": "Fire",
+     "why": "More range on Fire spells lets you open from further away."
+    },
+    {
+     "level": 24,
+     "talent": "Pyroblast",
+     "tree": "Fire",
+     "why": "A huge opener; cast it before the mob arrives for a free chunk of its health."
+    },
+    {
+     "level": 25,
+     "talent": "Improved Scorch",
+     "tree": "Fire",
+     "why": "Scorch makes targets take more Fire damage, boosting all your other Fire spells."
+    },
+    {
+     "level": 26,
+     "talent": "Improved Scorch",
+     "tree": "Fire",
+     "why": "Scorch makes targets take more Fire damage, boosting all your other Fire spells."
+    },
+    {
+     "level": 27,
+     "talent": "Improved Scorch",
+     "tree": "Fire",
+     "why": "Scorch makes targets take more Fire damage, boosting all your other Fire spells."
+    },
+    {
+     "level": 28,
+     "talent": "Heating Up",
+     "tree": "Fire",
+     "why": "Crits speed up your next Pyroblast, so it fits into fights, not just openers."
+    },
+    {
+     "level": 29,
+     "talent": "Master of Elements",
+     "tree": "Fire",
+     "why": "Crits refund mana, so you drink less between pulls."
+    },
+    {
+     "level": 30,
+     "talent": "Master of Elements",
+     "tree": "Fire",
+     "why": "Crits refund mana, so you drink less between pulls."
+    },
+    {
+     "level": 31,
+     "talent": "Master of Elements",
+     "tree": "Fire",
+     "why": "Crits refund mana, so you drink less between pulls."
+    },
+    {
+     "level": 32,
+     "talent": "Critical Mass",
+     "tree": "Fire",
+     "why": "More Fire crit feeds Ignite, Heating Up and Master of Elements all at once."
+    },
+    {
+     "level": 33,
+     "talent": "Critical Mass",
+     "tree": "Fire",
+     "why": "More Fire crit feeds Ignite, Heating Up and Master of Elements all at once."
+    },
+    {
+     "level": 34,
+     "talent": "Critical Mass",
+     "tree": "Fire",
+     "why": "More Fire crit feeds Ignite, Heating Up and Master of Elements all at once."
+    },
+    {
+     "level": 35,
+     "talent": "Fire Power",
+     "tree": "Fire",
+     "why": "More Fire damage for each of your burns on the target; easy to keep high."
+    },
+    {
+     "level": 36,
+     "talent": "Fire Power",
+     "tree": "Fire",
+     "why": "More Fire damage for each of your burns on the target; easy to keep high."
+    },
+    {
+     "level": 37,
+     "talent": "Fire Power",
+     "tree": "Fire",
+     "why": "More Fire damage for each of your burns on the target; easy to keep high."
+    },
+    {
+     "level": 38,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Fewer resisted spells, which matters a lot against higher-level mobs."
+    },
+    {
+     "level": 39,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Fewer resisted spells, which matters a lot against higher-level mobs."
+    },
+    {
+     "level": 40,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Fewer resisted spells, which matters a lot against higher-level mobs."
+    },
+    {
+     "level": 41,
+     "talent": "Frost Warding",
+     "tree": "Frost",
+     "why": "A tougher armor buff, so you survive the hits that do get through."
+    },
+    {
+     "level": 42,
+     "talent": "Frost Warding",
+     "tree": "Frost",
+     "why": "A tougher armor buff, so you survive the hits that do get through."
+    },
+    {
+     "level": 43,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Bigger Frost crits make Frostbolt and Ice Lance a solid backup when mobs resist fire."
+    },
+    {
+     "level": 44,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Bigger Frost crits make Frostbolt and Ice Lance a solid backup when mobs resist fire."
+    },
+    {
+     "level": 45,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Bigger Frost crits make Frostbolt and Ice Lance a solid backup when mobs resist fire."
+    },
+    {
+     "level": 46,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Bigger Frost crits make Frostbolt and Ice Lance a solid backup when mobs resist fire."
+    },
+    {
+     "level": 47,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Bigger Frost crits make Frostbolt and Ice Lance a solid backup when mobs resist fire."
+    },
+    {
+     "level": 48,
+     "talent": "Frostbite",
+     "tree": "Frost",
+     "why": "Chill effects can freeze mobs in place, buying time to finish them."
+    },
+    {
+     "level": 49,
+     "talent": "Frostbite",
+     "tree": "Frost",
+     "why": "Chill effects can freeze mobs in place, buying time to finish them."
+    },
+    {
+     "level": 50,
+     "talent": "Frostbite",
+     "tree": "Frost",
+     "why": "Chill effects can freeze mobs in place, buying time to finish them."
+    },
+    {
+     "level": 51,
+     "talent": "Frost Channeling",
+     "tree": "Frost",
+     "why": "Cheaper Frost spells stretch your mana on long questing sessions."
+    },
+    {
+     "level": 52,
+     "talent": "Frost Channeling",
+     "tree": "Frost",
+     "why": "Cheaper Frost spells stretch your mana on long questing sessions."
+    },
+    {
+     "level": 53,
+     "talent": "Frost Channeling",
+     "tree": "Frost",
+     "why": "Cheaper Frost spells stretch your mana on long questing sessions."
+    },
+    {
+     "level": 54,
+     "talent": "Ice Lance",
+     "tree": "Frost",
+     "why": "An instant hit that hurts a lot on frozen targets; good for finishing runners."
+    },
+    {
+     "level": 55,
+     "talent": "Shatter",
+     "tree": "Frost",
+     "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
+    },
+    {
+     "level": 56,
+     "talent": "Shatter",
+     "tree": "Frost",
+     "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
+    },
+    {
+     "level": 57,
+     "talent": "Shatter",
+     "tree": "Frost",
+     "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
+    },
+    {
+     "level": 58,
+     "talent": "Ice Block",
+     "tree": "Frost",
+     "why": "An emergency escape when a pull goes wrong; wait out the danger, then reset."
+    },
+    {
+     "level": 59,
+     "talent": "Flame Throwing",
+     "tree": "Fire",
+     "why": "Finishes the range talent so every Fire spell reaches further."
+    },
+    {
+     "level": 60,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "A little more crit on Scorch and Fire Blast, your instant and quick finishers."
+    }
+   ]
   }
  ],
  "trees": {

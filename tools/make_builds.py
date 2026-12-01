@@ -41,7 +41,12 @@ def main():
                     maxima[name.lower()] = int(top)
         out.append("")
         out.append("ns.BUILDS.%s = {" % cls)
-        for build in data["builds"]:
+        # One build per talent tree, in the game's tree order.
+        order = list((data.get("trees") or {}).keys())
+        builds = sorted(data["builds"], key=lambda b: order.index(b["spec"]) if b["spec"] in order else 99)
+        for build in builds:
+            if order and build["spec"] not in order:
+                problems.append("%s %s: spec %r isn't one of the trees %s" % (cls, build["id"], build["spec"], order))
             points = build["points"]
             if len(points) != 51:
                 problems.append("%s %s: %d points" % (cls, build["id"], len(points)))

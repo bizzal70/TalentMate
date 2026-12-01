@@ -1,0 +1,714 @@
+{
+ "class": "HUNTER",
+ "checked": "2026-11-30",
+ "builds": [
+  {
+   "id": "hunter-survival-leveling",
+   "name": "Survival leveling",
+   "spec": "Survival",
+   "summary": "The most planned Hunter leveling path in Forever: a melee-leaning Survival hunter using Mongoose Bite, bleeds and traps, with the pet as backup.",
+   "popularity": "46.5% of Hunter leveling orders on talentsforever.com (6/10/35 at 60)",
+   "sources": [
+    {
+     "name": "Talents Forever - Hunter leveling",
+     "url": "https://talentsforever.com/hunter/leveling"
+    }
+   ],
+   "order": "source",
+   "notes": "Most common per-level order on talentsforever.com; agreement per bracket is low (15-48%). Ends with Lone Wolf, which only helps without a pet. Method's hunter guide recommends Beast Mastery and does not cover Survival.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track; easy early gain (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track; easy early gain (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track; easy early gain (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track; easy early gain (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Improved Tracking",
+     "tree": "Survival",
+     "why": "More damage to the creature type you track; easy early gain (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Savage Strikes",
+     "tree": "Survival",
+     "why": "Higher melee ability crit for the melee Survival style (1/2)"
+    },
+    {
+     "level": 16,
+     "talent": "Savage Strikes",
+     "tree": "Survival",
+     "why": "Higher melee ability crit for the melee Survival style (2/2)"
+    },
+    {
+     "level": 17,
+     "talent": "Survivalist",
+     "tree": "Survival",
+     "why": "More total health, so you can stand in melee safely (1/5)"
+    },
+    {
+     "level": 18,
+     "talent": "Survivalist",
+     "tree": "Survival",
+     "why": "More total health, so you can stand in melee safely (2/5)"
+    },
+    {
+     "level": 19,
+     "talent": "Survivalist",
+     "tree": "Survival",
+     "why": "More total health, so you can stand in melee safely (3/5)"
+    },
+    {
+     "level": 20,
+     "talent": "Surefooted",
+     "tree": "Survival",
+     "why": "Hit chance plus shorter slows and snares on you (1/3)"
+    },
+    {
+     "level": 21,
+     "talent": "Surefooted",
+     "tree": "Survival",
+     "why": "Hit chance plus shorter slows and snares on you (2/3)"
+    },
+    {
+     "level": 22,
+     "talent": "Surefooted",
+     "tree": "Survival",
+     "why": "Hit chance plus shorter slows and snares on you (3/3)"
+    },
+    {
+     "level": 23,
+     "talent": "Clever Traps",
+     "tree": "Survival",
+     "why": "Longer Freezing and Frost traps, stronger fire traps (1/2)"
+    },
+    {
+     "level": 24,
+     "talent": "Clever Traps",
+     "tree": "Survival",
+     "why": "Longer Freezing and Frost traps, stronger fire traps (2/2)"
+    },
+    {
+     "level": 25,
+     "talent": "Predator's Edge",
+     "tree": "Survival",
+     "why": "Melee crits hit much harder and off-hand damage goes up (1/5)"
+    },
+    {
+     "level": 26,
+     "talent": "Predator's Edge",
+     "tree": "Survival",
+     "why": "Melee crits hit much harder and off-hand damage goes up (2/5)"
+    },
+    {
+     "level": 27,
+     "talent": "Predator's Edge",
+     "tree": "Survival",
+     "why": "Melee crits hit much harder and off-hand damage goes up (3/5)"
+    },
+    {
+     "level": 28,
+     "talent": "Predator's Edge",
+     "tree": "Survival",
+     "why": "Melee crits hit much harder and off-hand damage goes up (4/5)"
+    },
+    {
+     "level": 29,
+     "talent": "Predator's Edge",
+     "tree": "Survival",
+     "why": "Melee crits hit much harder and off-hand damage goes up (5/5)"
+    },
+    {
+     "level": 30,
+     "talent": "Expose Prey",
+     "tree": "Survival",
+     "why": "Attacks on marked targets can enable Mongoose Bite more often (1/2)"
+    },
+    {
+     "level": 31,
+     "talent": "Expose Prey",
+     "tree": "Survival",
+     "why": "Attacks on marked targets can enable Mongoose Bite more often (2/2)"
+    },
+    {
+     "level": 32,
+     "talent": "Strider Kick",
+     "tree": "Survival",
+     "why": "Melee kick that also gives a short run speed boost"
+    },
+    {
+     "level": 33,
+     "talent": "Resourcefulness",
+     "tree": "Survival",
+     "why": "Cheaper traps and melee, and crits return mana regen (1/2)"
+    },
+    {
+     "level": 34,
+     "talent": "Resourcefulness",
+     "tree": "Survival",
+     "why": "Cheaper traps and melee, and crits return mana regen (2/2)"
+    },
+    {
+     "level": 35,
+     "talent": "Lightning Reflexes",
+     "tree": "Survival",
+     "why": "Large Agility boost: more damage, crit and dodge (1/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Lightning Reflexes",
+     "tree": "Survival",
+     "why": "Large Agility boost: more damage, crit and dodge (2/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Lightning Reflexes",
+     "tree": "Survival",
+     "why": "Large Agility boost: more damage, crit and dodge (3/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Lightning Reflexes",
+     "tree": "Survival",
+     "why": "Large Agility boost: more damage, crit and dodge (4/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Lightning Reflexes",
+     "tree": "Survival",
+     "why": "Large Agility boost: more damage, crit and dodge (5/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (1/5)"
+    },
+    {
+     "level": 41,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (2/5)"
+    },
+    {
+     "level": 42,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (3/5)"
+    },
+    {
+     "level": 43,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (4/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (5/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Lacerating Strikes",
+     "tree": "Survival",
+     "why": "Capstone: Mongoose Bite adds a bleed on the target"
+    },
+    {
+     "level": 46,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (1/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (2/5)"
+    },
+    {
+     "level": 48,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (3/5)"
+    },
+    {
+     "level": 49,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (4/5)"
+    },
+    {
+     "level": 50,
+     "talent": "Survivalist's Discipline",
+     "tree": "Survival",
+     "why": "Traps and Deterrence come back much sooner (1/2)"
+    },
+    {
+     "level": 51,
+     "talent": "Survivalist's Discipline",
+     "tree": "Survival",
+     "why": "Traps and Deterrence come back much sooner (2/2)"
+    },
+    {
+     "level": 52,
+     "talent": "Survival Tactics",
+     "tree": "Survival",
+     "why": "Traps and Feign Death are less likely to miss (1/2)"
+    },
+    {
+     "level": 53,
+     "talent": "Survival Tactics",
+     "tree": "Survival",
+     "why": "Traps and Feign Death are less likely to miss (2/2)"
+    },
+    {
+     "level": 54,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (1/5)"
+    },
+    {
+     "level": 55,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (2/5)"
+    },
+    {
+     "level": 56,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (3/5)"
+    },
+    {
+     "level": 57,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (4/5)"
+    },
+    {
+     "level": 58,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (5/5)"
+    },
+    {
+     "level": 59,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (5/5)"
+    },
+    {
+     "level": 60,
+     "talent": "Lone Wolf",
+     "tree": "Marksmanship",
+     "why": "Last point: big damage bonus when you play without a pet"
+    }
+   ]
+  },
+  {
+   "id": "hunter-bm-leveling",
+   "name": "Beast Mastery leveling",
+   "spec": "Beast Mastery",
+   "summary": "Pet-first hunter: the pet and the Forever Summon Hawk do most of the damage and tanking while you shoot. Easy, safe solo leveling, finished with Marksmanship crit talents.",
+   "popularity": "22.1% of Hunter leveling orders on talentsforever.com; Method's recommended leveling build",
+   "sources": [
+    {
+     "name": "Talents Forever - Hunter leveling",
+     "url": "https://talentsforever.com/hunter/leveling"
+    },
+    {
+     "name": "Method - WoW Forever Hunter leveling guide",
+     "url": "https://www.method.gg/wow-forever/wow-forever-hunter-leveling-guide-and-talents"
+    }
+   ],
+   "order": "source",
+   "notes": "Order from talentsforever.com (31/20/0). Method agrees on 31 BM / 20 MM and the order of key picks, but takes Pathfinding, Unleashed Fury 4/5, Frenzy 4/5 and Efficiency, and skips Improved Stings. Marksmanship (31.4%) is planned more often than BM, but its order is only agreed up to level 29, so it was left out.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Deadly Aspects",
+     "tree": "Beast Mastery",
+     "why": "Hawk and Beast aspects proc extra attack speed; strong early damage (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Focused Fire",
+     "tree": "Beast Mastery",
+     "why": "Flat damage bonus for you and the pet while it is out (1/2)"
+    },
+    {
+     "level": 16,
+     "talent": "Focused Fire",
+     "tree": "Beast Mastery",
+     "why": "Flat damage bonus for you and the pet while it is out (2/2)"
+    },
+    {
+     "level": 17,
+     "talent": "Improved Revive Pet",
+     "tree": "Beast Mastery",
+     "why": "Faster, cheaper pet revives with more health means less downtime (1/2)"
+    },
+    {
+     "level": 18,
+     "talent": "Improved Revive Pet",
+     "tree": "Beast Mastery",
+     "why": "Faster, cheaper pet revives with more health means less downtime (2/2)"
+    },
+    {
+     "level": 19,
+     "talent": "Endurance Training",
+     "tree": "Beast Mastery",
+     "why": "One point to open the next row; a tougher pet holds aggro longer (1/5)"
+    },
+    {
+     "level": 20,
+     "talent": "Unleashed Fury",
+     "tree": "Beast Mastery",
+     "why": "Big pet and hawk damage gain, the core of pet leveling (1/5)"
+    },
+    {
+     "level": 21,
+     "talent": "Unleashed Fury",
+     "tree": "Beast Mastery",
+     "why": "Big pet and hawk damage gain, the core of pet leveling (2/5)"
+    },
+    {
+     "level": 22,
+     "talent": "Unleashed Fury",
+     "tree": "Beast Mastery",
+     "why": "Big pet and hawk damage gain, the core of pet leveling (3/5)"
+    },
+    {
+     "level": 23,
+     "talent": "Unleashed Fury",
+     "tree": "Beast Mastery",
+     "why": "Big pet and hawk damage gain, the core of pet leveling (4/5)"
+    },
+    {
+     "level": 24,
+     "talent": "Unleashed Fury",
+     "tree": "Beast Mastery",
+     "why": "Big pet and hawk damage gain, the core of pet leveling (5/5)"
+    },
+    {
+     "level": 25,
+     "talent": "Bestial Swiftness",
+     "tree": "Beast Mastery",
+     "why": "Faster pet reaches targets sooner; needed for Intimidation"
+    },
+    {
+     "level": 26,
+     "talent": "Ferocity",
+     "tree": "Beast Mastery",
+     "why": "More pet and hawk crits; also needed for Frenzy (1/5)"
+    },
+    {
+     "level": 27,
+     "talent": "Ferocity",
+     "tree": "Beast Mastery",
+     "why": "More pet and hawk crits; also needed for Frenzy (2/5)"
+    },
+    {
+     "level": 28,
+     "talent": "Ferocity",
+     "tree": "Beast Mastery",
+     "why": "More pet and hawk crits; also needed for Frenzy (3/5)"
+    },
+    {
+     "level": 29,
+     "talent": "Ferocity",
+     "tree": "Beast Mastery",
+     "why": "More pet and hawk crits; also needed for Frenzy (4/5)"
+    },
+    {
+     "level": 30,
+     "talent": "Ferocity",
+     "tree": "Beast Mastery",
+     "why": "More pet and hawk crits; also needed for Frenzy (5/5)"
+    },
+    {
+     "level": 31,
+     "talent": "Summon Hawk",
+     "tree": "Beast Mastery",
+     "why": "Forever-only hawk that keeps attacking your target; extra free damage"
+    },
+    {
+     "level": 32,
+     "talent": "Intimidation",
+     "tree": "Beast Mastery",
+     "why": "Pet stun on demand for escapes and interrupts; unlocks Bestial Wrath"
+    },
+    {
+     "level": 33,
+     "talent": "Bestial Discipline",
+     "tree": "Beast Mastery",
+     "why": "Faster pet focus regen, and you keep some mana regen while casting (1/2)"
+    },
+    {
+     "level": 34,
+     "talent": "Bestial Discipline",
+     "tree": "Beast Mastery",
+     "why": "Faster pet focus regen, and you keep some mana regen while casting (2/2)"
+    },
+    {
+     "level": 35,
+     "talent": "Frenzy",
+     "tree": "Beast Mastery",
+     "why": "Pet crits trigger a big attack speed burst; pairs with Ferocity (1/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Frenzy",
+     "tree": "Beast Mastery",
+     "why": "Pet crits trigger a big attack speed burst; pairs with Ferocity (2/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Frenzy",
+     "tree": "Beast Mastery",
+     "why": "Pet crits trigger a big attack speed burst; pairs with Ferocity (3/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Frenzy",
+     "tree": "Beast Mastery",
+     "why": "Pet crits trigger a big attack speed burst; pairs with Ferocity (4/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Frenzy",
+     "tree": "Beast Mastery",
+     "why": "Pet crits trigger a big attack speed burst; pairs with Ferocity (5/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Bestial Wrath",
+     "tree": "Beast Mastery",
+     "why": "Capstone: pet hits far harder for a while and ignores crowd control"
+    },
+    {
+     "level": 41,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (1/5)"
+    },
+    {
+     "level": 42,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (2/5)"
+    },
+    {
+     "level": 43,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (3/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (4/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Lethal Attacks",
+     "tree": "Marksmanship",
+     "why": "Plain crit chance on every attack, good value in any spec (5/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (1/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (2/5)"
+    },
+    {
+     "level": 48,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (3/5)"
+    },
+    {
+     "level": 49,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (4/5)"
+    },
+    {
+     "level": 50,
+     "talent": "Careful Aim",
+     "tree": "Marksmanship",
+     "why": "Turns Intellect into attack power, so mana gear adds damage (5/5)"
+    },
+    {
+     "level": 51,
+     "talent": "Improved Stings",
+     "tree": "Marksmanship",
+     "why": "Stronger Serpent Sting and better Viper Sting for mana (1/3)"
+    },
+    {
+     "level": 52,
+     "talent": "Improved Stings",
+     "tree": "Marksmanship",
+     "why": "Stronger Serpent Sting and better Viper Sting for mana (2/3)"
+    },
+    {
+     "level": 53,
+     "talent": "Improved Stings",
+     "tree": "Marksmanship",
+     "why": "Stronger Serpent Sting and better Viper Sting for mana (3/3)"
+    },
+    {
+     "level": 54,
+     "talent": "Rapid Killing",
+     "tree": "Marksmanship",
+     "why": "Rapid Fire more often, and kills speed up your next shots (1/2)"
+    },
+    {
+     "level": 55,
+     "talent": "Rapid Killing",
+     "tree": "Marksmanship",
+     "why": "Rapid Fire more often, and kills speed up your next shots (2/2)"
+    },
+    {
+     "level": 56,
+     "talent": "Mortal Shots",
+     "tree": "Marksmanship",
+     "why": "Ranged crits hit much harder; pairs with Lethal Attacks (1/5)"
+    },
+    {
+     "level": 57,
+     "talent": "Mortal Shots",
+     "tree": "Marksmanship",
+     "why": "Ranged crits hit much harder; pairs with Lethal Attacks (2/5)"
+    },
+    {
+     "level": 58,
+     "talent": "Mortal Shots",
+     "tree": "Marksmanship",
+     "why": "Ranged crits hit much harder; pairs with Lethal Attacks (3/5)"
+    },
+    {
+     "level": 59,
+     "talent": "Mortal Shots",
+     "tree": "Marksmanship",
+     "why": "Ranged crits hit much harder; pairs with Lethal Attacks (4/5)"
+    },
+    {
+     "level": 60,
+     "talent": "Trueshot Aura",
+     "tree": "Marksmanship",
+     "why": "Passive ranged attack power for you and the group"
+    }
+   ]
+  }
+ ],
+ "trees": {
+  "Beast Mastery": [
+   "Deadly Aspects/5",
+   "Endurance Training/5",
+   "Focused Fire/2",
+   "Improved Aspect of the Monkey/3",
+   "Improved Revive Pet/2",
+   "Pathfinding/2",
+   "Bestial Swiftness/1",
+   "Unleashed Fury/5",
+   "Improved Mend Pet/2",
+   "Ferocity/5",
+   "Summon Hawk/1",
+   "Spirit Bond/2",
+   "Intimidation/1",
+   "Bestial Discipline/2",
+   "Frenzy/5",
+   "Bestial Wrath/1"
+  ],
+  "Marksmanship": [
+   "Hawk Eye/3",
+   "Improved Concussive Shot/5",
+   "Lethal Attacks/5",
+   "Improved Stings/3",
+   "Efficiency/5",
+   "Careful Aim/5",
+   "Rapid Killing/2",
+   "Improved Arcane Shot/5",
+   "Lone Wolf/1",
+   "Trueshot Aura/1",
+   "Mortal Shots/5",
+   "Rapid Recuperation/2",
+   "Barrage/3",
+   "Scatter Shot/1",
+   "Ranged Weapon Specialization/5",
+   "Sniper Shot/1"
+  ],
+  "Survival": [
+   "Improved Tracking/5",
+   "Deflection/5",
+   "Entrapment/5",
+   "Savage Strikes/2",
+   "Survivalist/5",
+   "Improved Wing Clip/3",
+   "Clever Traps/2",
+   "Surefooted/3",
+   "Deterrence/1",
+   "Survival Tactics/2",
+   "Predator's Edge/5",
+   "Counterattack/1",
+   "Resourcefulness/2",
+   "Expose Prey/2",
+   "Survivalist's Discipline/2",
+   "Strider Kick/1",
+   "Lightning Reflexes/5",
+   "Lacerating Strikes/1"
+  ]
+ }
+}

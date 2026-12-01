@@ -1,0 +1,717 @@
+{
+ "class": "PALADIN",
+ "checked": "2026-11-30",
+ "builds": [
+  {
+   "id": "paladin-ret-leveling",
+   "name": "Retribution leveling (two-hander)",
+   "spec": "Retribution",
+   "summary": "Two-handed damage build built on seals and Judgement, with mana talents from Holy and Protection later on. The most common way to level and good for solo questing.",
+   "popularity": "46.8% of Paladin leveling orders on talentsforever.com lead in Retribution",
+   "sources": [
+    {
+     "name": "Talents Forever (Paladin leveling)",
+     "url": "https://talentsforever.com/paladin/leveling"
+    },
+    {
+     "name": "Method WoW Forever Paladin leveling guide",
+     "url": "https://www.method.gg/wow-forever/wow-forever-paladin-leveling-guide-and-talents"
+    }
+   ],
+   "order": "source",
+   "notes": "Full 10-60 order from talentsforever.com (19-49% of builds agree per bracket). Method takes Sanctified Judgement and Pursuit of Justice earlier (Pursuit by 21) and spends the row-three point in Unyielding Faith instead of Vindication; it also offers a Holy-first mana route.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 11,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 12,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 13,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 14,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 15,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown for more damage and seal swaps"
+    },
+    {
+     "level": 16,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown for more damage and seal swaps"
+    },
+    {
+     "level": 17,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 18,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 19,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 20,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Gives back mana or value from Judgement, easing downtime"
+    },
+    {
+     "level": 21,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Gives back mana or value from Judgement, easing downtime"
+    },
+    {
+     "level": 22,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Gives back mana or value from Judgement, easing downtime"
+    },
+    {
+     "level": 23,
+     "talent": "Seal of Command",
+     "tree": "Retribution",
+     "why": "A strong seal for slow two-handers"
+    },
+    {
+     "level": 24,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between quests and mobs"
+    },
+    {
+     "level": 25,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between quests and mobs"
+    },
+    {
+     "level": 26,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Retribution",
+     "why": "More damage with your two-handed weapon"
+    },
+    {
+     "level": 27,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Retribution",
+     "why": "More damage with your two-handed weapon"
+    },
+    {
+     "level": 28,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Retribution",
+     "why": "More damage with your two-handed weapon"
+    },
+    {
+     "level": 29,
+     "talent": "Sacred Arbiter",
+     "tree": "Retribution",
+     "why": "Retribution tier talent that adds damage and unlocks the next row"
+    },
+    {
+     "level": 30,
+     "talent": "Vengeance",
+     "tree": "Retribution",
+     "why": "Damage boost after a crit, up often while fighting"
+    },
+    {
+     "level": 31,
+     "talent": "Vengeance",
+     "tree": "Retribution",
+     "why": "Damage boost after a crit, up often while fighting"
+    },
+    {
+     "level": 32,
+     "talent": "Vengeance",
+     "tree": "Retribution",
+     "why": "Damage boost after a crit, up often while fighting"
+    },
+    {
+     "level": 33,
+     "talent": "Repentance",
+     "tree": "Retribution",
+     "why": "A crowd control for adds, and needed for the capstone"
+    },
+    {
+     "level": 34,
+     "talent": "Vindication",
+     "tree": "Retribution",
+     "why": "One point to reach tier six"
+    },
+    {
+     "level": 35,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 36,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 37,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 38,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 39,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 40,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 41,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 42,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 43,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 44,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 45,
+     "talent": "Unsealed Wrath",
+     "tree": "Retribution",
+     "why": "The Retribution capstone, a strong new attack"
+    },
+    {
+     "level": 46,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Stronger seals, your main damage source"
+    },
+    {
+     "level": 47,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Stronger seals, your main damage source"
+    },
+    {
+     "level": 48,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Stronger seals, your main damage source"
+    },
+    {
+     "level": 49,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Stronger seals, your main damage source"
+    },
+    {
+     "level": 50,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 51,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 52,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 53,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 54,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 55,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Last point to max Improved Seals"
+    },
+    {
+     "level": 56,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so fewer swings and seals miss"
+    },
+    {
+     "level": 57,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so fewer swings and seals miss"
+    },
+    {
+     "level": 58,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so fewer swings and seals miss"
+    },
+    {
+     "level": 59,
+     "talent": "Holy Conduit",
+     "tree": "Holy",
+     "why": "Holy mana talent for less downtime"
+    },
+    {
+     "level": 60,
+     "talent": "Holy Conduit",
+     "tree": "Holy",
+     "why": "Holy mana talent for less downtime"
+    }
+   ],
+   "final_split": "12/8/31"
+  },
+  {
+   "id": "paladin-prot-leveling",
+   "name": "Protection leveling (shield)",
+   "spec": "Protection",
+   "summary": "Shield tank build that pulls several mobs and wears them down with Holy Shield and block effects. Very safe for solo play and ready to tank dungeons.",
+   "popularity": "36% of Paladin leveling orders on talentsforever.com lead in Protection",
+   "sources": [
+    {
+     "name": "Talents Forever (Paladin leveling)",
+     "url": "https://talentsforever.com/paladin/leveling"
+    }
+   ],
+   "order": "source",
+   "notes": "Full 10-60 order from talentsforever.com (11-41% agree per bracket; 40-49 is only 10.6%). Method names Protection only as a dual-spec option and gives no order for it.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 11,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 12,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 13,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 14,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 15,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so attacks and seals land"
+    },
+    {
+     "level": 16,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so attacks and seals land"
+    },
+    {
+     "level": 17,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so attacks and seals land"
+    },
+    {
+     "level": 18,
+     "talent": "Sacred Duty",
+     "tree": "Protection",
+     "why": "Shorter cooldowns on your bubbles and Templar's Bulwark"
+    },
+    {
+     "level": 19,
+     "talent": "Sacred Duty",
+     "tree": "Protection",
+     "why": "Shorter cooldowns on your bubbles and Templar's Bulwark"
+    },
+    {
+     "level": 20,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "Needs Redoubt; makes your shield blocks worth more"
+    },
+    {
+     "level": 21,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "Needs Redoubt; makes your shield blocks worth more"
+    },
+    {
+     "level": 22,
+     "talent": "Templar's Bulwark",
+     "tree": "Protection",
+     "why": "A defensive cooldown for tough pulls"
+    },
+    {
+     "level": 23,
+     "talent": "Toughness",
+     "tree": "Protection",
+     "why": "More armor so you take less melee damage"
+    },
+    {
+     "level": 24,
+     "talent": "Toughness",
+     "tree": "Protection",
+     "why": "More armor so you take less melee damage"
+    },
+    {
+     "level": 25,
+     "talent": "Improved Righteous Fury",
+     "tree": "Protection",
+     "why": "Stronger threat and protection while Righteous Fury is on"
+    },
+    {
+     "level": 26,
+     "talent": "Improved Righteous Fury",
+     "tree": "Protection",
+     "why": "Stronger threat and protection while Righteous Fury is on"
+    },
+    {
+     "level": 27,
+     "talent": "Improved Righteous Fury",
+     "tree": "Protection",
+     "why": "Stronger threat and protection while Righteous Fury is on"
+    },
+    {
+     "level": 28,
+     "talent": "Swift Judgement",
+     "tree": "Protection",
+     "why": "Needs Templar's Bulwark; speeds up your Judgement"
+    },
+    {
+     "level": 29,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "More Defense, fewer hits land"
+    },
+    {
+     "level": 30,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "More Defense, fewer hits land"
+    },
+    {
+     "level": 31,
+     "talent": "Holy Shield",
+     "tree": "Protection",
+     "why": "Block more and hurt anything that hits you, your main AoE tool"
+    },
+    {
+     "level": 32,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 33,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 34,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 35,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 36,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 37,
+     "talent": "Iron Creed",
+     "tree": "Protection",
+     "why": "Protection tier talent for more survival"
+    },
+    {
+     "level": 38,
+     "talent": "Iron Creed",
+     "tree": "Protection",
+     "why": "Protection tier talent for more survival"
+    },
+    {
+     "level": 39,
+     "talent": "Iron Creed",
+     "tree": "Protection",
+     "why": "Protection tier talent for more survival"
+    },
+    {
+     "level": 40,
+     "talent": "Deflection",
+     "tree": "Retribution",
+     "why": "Parry chance from Retribution"
+    },
+    {
+     "level": 41,
+     "talent": "Deflection",
+     "tree": "Retribution",
+     "why": "Parry chance from Retribution"
+    },
+    {
+     "level": 42,
+     "talent": "Deflection",
+     "tree": "Retribution",
+     "why": "Parry chance from Retribution"
+    },
+    {
+     "level": 43,
+     "talent": "Deflection",
+     "tree": "Retribution",
+     "why": "Parry chance from Retribution"
+    },
+    {
+     "level": 44,
+     "talent": "Deflection",
+     "tree": "Retribution",
+     "why": "Parry chance from Retribution"
+    },
+    {
+     "level": 45,
+     "talent": "Shieldsworn",
+     "tree": "Protection",
+     "why": "The Protection capstone, needs Holy Shield"
+    },
+    {
+     "level": 46,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown"
+    },
+    {
+     "level": 47,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown"
+    },
+    {
+     "level": 48,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks"
+    },
+    {
+     "level": 49,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks"
+    },
+    {
+     "level": 50,
+     "talent": "Toughness",
+     "tree": "Protection",
+     "why": "A bit more armor"
+    },
+    {
+     "level": 51,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "Finish Anticipation for more Defense"
+    },
+    {
+     "level": 52,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "Finish Anticipation for more Defense"
+    },
+    {
+     "level": 53,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "Finish Anticipation for more Defense"
+    },
+    {
+     "level": 54,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Max out Conviction"
+    },
+    {
+     "level": 55,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Better Judgement value for less downtime"
+    },
+    {
+     "level": 56,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Better Judgement value for less downtime"
+    },
+    {
+     "level": 57,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Better Judgement value for less downtime"
+    },
+    {
+     "level": 58,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between pulls"
+    },
+    {
+     "level": 59,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between pulls"
+    },
+    {
+     "level": 60,
+     "talent": "Sacred Arbiter",
+     "tree": "Retribution",
+     "why": "Retribution tier talent with the last point"
+    }
+   ],
+   "final_split": "0/35/16"
+  }
+ ],
+ "trees": {
+  "Holy": [
+   "Spiritual Focus/5",
+   "Divine Strength/5",
+   "Healing Light/3",
+   "Reverence/2",
+   "Improved Seals/5",
+   "Purifying Power/2",
+   "Divine Favor/1",
+   "Illumination/5",
+   "Holy Conduit/2",
+   "Divine Precision/2",
+   "Infusion of Light/2",
+   "Oath of Light/1",
+   "Consecrated Ground/2",
+   "Holy Shock/1",
+   "Boundless Light/2",
+   "Holy Power/5",
+   "Light's Vigil/1"
+  ],
+  "Protection": [
+   "Divine Intellect/5",
+   "Redoubt/5",
+   "Precision/3",
+   "Guardian's Favor/2",
+   "Sacred Duty/2",
+   "Templar's Bulwark/1",
+   "Improved Hammer of Justice/3",
+   "Shield Specialization/2",
+   "Toughness/5",
+   "Swift Judgement/1",
+   "Improved Righteous Fury/3",
+   "Anticipation/5",
+   "Stoicism/2",
+   "Holy Shield/1",
+   "Reckoning/5",
+   "Iron Creed/3",
+   "Shieldsworn/1"
+  ],
+  "Retribution": [
+   "Deflection/5",
+   "Benediction/5",
+   "Improved Judgement/2",
+   "Conviction/3",
+   "Sanctified Judgement/3",
+   "Vindication/3",
+   "Unyielding Faith/2",
+   "Seal of Command/1",
+   "Pursuit of Justice/2",
+   "Eye for an Eye/2",
+   "Sacred Arbiter/1",
+   "Two-Handed Weapon Specialization/3",
+   "Turn Evil/2",
+   "Repentance/1",
+   "Vengeance/3",
+   "Champion of the Light/5",
+   "Unsealed Wrath/1"
+  ]
+ }
+}

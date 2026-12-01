@@ -1,0 +1,731 @@
+{
+ "class": "WARRIOR",
+ "checked": "2026-11-30",
+ "builds": [
+  {
+   "id": "warrior-prot-leveling",
+   "name": "Protection leveling (sword and board)",
+   "spec": "Protection",
+   "summary": "Tanky one-hander and shield build that kills steadily with Revenge and Thunder Clap and rarely needs to stop and eat. Suits solo questing and anyone who wants to tank dungeons on the way.",
+   "popularity": "57.6% of Warrior leveling orders on talentsforever.com lead in Protection",
+   "sources": [
+    {
+     "name": "Talents Forever (Warrior leveling)",
+     "url": "https://talentsforever.com/warrior/leveling"
+    },
+    {
+     "name": "Talents Forever (Warrior builds)",
+     "url": "https://talentsforever.com/warrior/builds"
+    },
+    {
+     "name": "Method WoW Forever Warrior leveling guide",
+     "url": "https://www.method.gg/wow-forever/wow-forever-warrior-leveling-guide-and-talents"
+    }
+   ],
+   "order": "derived",
+   "notes": "Levels 10-39 are the talentsforever.com leveling order (24-34% of builds agree per bracket). It has no agreed order after 39; levels 40-60 follow its 40-49 most-taken list (Shield Slam 98%, Cruelty 69%, Improved Shield Wall 61%, Deflection 54%) and finish as its #1 level 60 build 7/5/39. Method takes Improved Thunder Clap and Improved Bloodrage before Improved Revenge.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 11,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 12,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 13,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 14,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 15,
+     "talent": "Improved Revenge",
+     "tree": "Protection",
+     "why": "Revenge is your main hit while blocking; this makes it land much harder"
+    },
+    {
+     "level": 16,
+     "talent": "Improved Revenge",
+     "tree": "Protection",
+     "why": "Revenge is your main hit while blocking; this makes it land much harder"
+    },
+    {
+     "level": 17,
+     "talent": "Improved Revenge",
+     "tree": "Protection",
+     "why": "Revenge is your main hit while blocking; this makes it land much harder"
+    },
+    {
+     "level": 18,
+     "talent": "Improved Thunder Clap",
+     "tree": "Protection",
+     "why": "Cheaper Thunder Clap for pulling two or three mobs at once"
+    },
+    {
+     "level": 19,
+     "talent": "Improved Thunder Clap",
+     "tree": "Protection",
+     "why": "Cheaper Thunder Clap for pulling two or three mobs at once"
+    },
+    {
+     "level": 20,
+     "talent": "Improved Thunder Clap",
+     "tree": "Protection",
+     "why": "Cheaper Thunder Clap for pulling two or three mobs at once"
+    },
+    {
+     "level": 21,
+     "talent": "Improved Bloodrage",
+     "tree": "Protection",
+     "why": "Extra Rage from Bloodrage to open fights without waiting"
+    },
+    {
+     "level": 22,
+     "talent": "Improved Bloodrage",
+     "tree": "Protection",
+     "why": "Extra Rage from Bloodrage to open fights without waiting"
+    },
+    {
+     "level": 23,
+     "talent": "Master of Defense",
+     "tree": "Protection",
+     "why": "Needs Shield Specialization; more survival while you hold a shield"
+    },
+    {
+     "level": 24,
+     "talent": "Master of Defense",
+     "tree": "Protection",
+     "why": "Needs Shield Specialization; more survival while you hold a shield"
+    },
+    {
+     "level": 25,
+     "talent": "Defiance",
+     "tree": "Protection",
+     "why": "More threat in Defensive Stance, so dungeon mobs stay on you"
+    },
+    {
+     "level": 26,
+     "talent": "Defiance",
+     "tree": "Protection",
+     "why": "More threat in Defensive Stance, so dungeon mobs stay on you"
+    },
+    {
+     "level": 27,
+     "talent": "Defiance",
+     "tree": "Protection",
+     "why": "More threat in Defensive Stance, so dungeon mobs stay on you"
+    },
+    {
+     "level": 28,
+     "talent": "Last Stand",
+     "tree": "Protection",
+     "why": "Emergency health button for pulls that go wrong"
+    },
+    {
+     "level": 29,
+     "talent": "Vanguard",
+     "tree": "Protection",
+     "why": "Lets Charge work in Defensive Stance, so no stance dancing to open"
+    },
+    {
+     "level": 30,
+     "talent": "Concussion Blow",
+     "tree": "Protection",
+     "why": "A stun to stop casters and runners, and some extra damage"
+    },
+    {
+     "level": 31,
+     "talent": "Focused Rage",
+     "tree": "Protection",
+     "why": "Cuts Rage costs so you can keep pressing buttons"
+    },
+    {
+     "level": 32,
+     "talent": "Focused Rage",
+     "tree": "Protection",
+     "why": "Cuts Rage costs so you can keep pressing buttons"
+    },
+    {
+     "level": 33,
+     "talent": "Focused Rage",
+     "tree": "Protection",
+     "why": "Cuts Rage costs so you can keep pressing buttons"
+    },
+    {
+     "level": 34,
+     "talent": "Improved Shield Wall",
+     "tree": "Protection",
+     "why": "Longer Shield Wall for bad pulls"
+    },
+    {
+     "level": 35,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 36,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 37,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 38,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 39,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 40,
+     "talent": "Shield Slam",
+     "tree": "Protection",
+     "why": "The Protection capstone: a strong shield hit that becomes a core button"
+    },
+    {
+     "level": 41,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 42,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 43,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 44,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 45,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 46,
+     "talent": "Improved Shield Wall",
+     "tree": "Protection",
+     "why": "Second point for an even longer Shield Wall"
+    },
+    {
+     "level": 47,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 48,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 49,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 50,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 51,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 52,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "More Defense, so fewer hits land and crits drop off"
+    },
+    {
+     "level": 53,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "More Defense, so fewer hits land and crits drop off"
+    },
+    {
+     "level": 54,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "More Defense, so fewer hits land and crits drop off"
+    },
+    {
+     "level": 55,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "More Defense, so fewer hits land and crits drop off"
+    },
+    {
+     "level": 56,
+     "talent": "Anticipation",
+     "tree": "Protection",
+     "why": "More Defense, so fewer hits land and crits drop off"
+    },
+    {
+     "level": 57,
+     "talent": "Improved Sunder Armor",
+     "tree": "Protection",
+     "why": "Cheaper Sunder for better threat on group pulls"
+    },
+    {
+     "level": 58,
+     "talent": "Improved Sunder Armor",
+     "tree": "Protection",
+     "why": "Cheaper Sunder for better threat on group pulls"
+    },
+    {
+     "level": 59,
+     "talent": "Improved Charge",
+     "tree": "Arms",
+     "why": "More Rage from Charge so pulls open with a burst"
+    },
+    {
+     "level": 60,
+     "talent": "Improved Charge",
+     "tree": "Arms",
+     "why": "More Rage from Charge so pulls open with a burst"
+    }
+   ],
+   "final_split": "7/5/39"
+  },
+  {
+   "id": "warrior-arms-leveling",
+   "name": "Arms leveling (two-hander)",
+   "spec": "Arms",
+   "summary": "Big two-handed weapon build that hits hard with Overpower, bleeds and later Mortal Strike. Suits players who like damage and fast kills, especially when grouped.",
+   "popularity": "18.5% of Warrior leveling orders on talentsforever.com lead in Arms (Fury is 23.9%, but its order only agrees to level 29)",
+   "sources": [
+    {
+     "name": "Talents Forever (Warrior leveling)",
+     "url": "https://talentsforever.com/warrior/leveling"
+    },
+    {
+     "name": "Talents Forever (Warrior builds)",
+     "url": "https://talentsforever.com/warrior/builds"
+    },
+    {
+     "name": "Method WoW Forever Warrior leveling guide",
+     "url": "https://www.method.gg/wow-forever/wow-forever-warrior-leveling-guide-and-talents"
+    }
+   ],
+   "order": "derived",
+   "notes": "Levels 10-39 are the talentsforever.com Arms leveling order (18-32% agree per bracket); 40-60 follow its 40-49 most-taken list (Mortal Strike 97%, Cruelty 96%, Unbridled Wrath 43%) and the #3 level 60 build 32/18/0 Fury side. Method lists Arms and Protection as its two leveling builds and also takes Enrage. That level 60 build skips Deflection and takes Improved Heroic Strike 3 and Spearing Strike instead.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Improved Rend",
+     "tree": "Arms",
+     "why": "Rend ticks much harder, good early damage on every mob"
+    },
+    {
+     "level": 11,
+     "talent": "Improved Rend",
+     "tree": "Arms",
+     "why": "Rend ticks much harder, good early damage on every mob"
+    },
+    {
+     "level": 12,
+     "talent": "Improved Rend",
+     "tree": "Arms",
+     "why": "Rend ticks much harder, good early damage on every mob"
+    },
+    {
+     "level": 13,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance to unlock tier two and take fewer hits"
+    },
+    {
+     "level": 14,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance to unlock tier two and take fewer hits"
+    },
+    {
+     "level": 15,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you swap stances for Overpower"
+    },
+    {
+     "level": 16,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you swap stances for Overpower"
+    },
+    {
+     "level": 17,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you swap stances for Overpower"
+    },
+    {
+     "level": 18,
+     "talent": "Improved Overpower",
+     "tree": "Arms",
+     "why": "Overpower crits far more often, a big hit after a dodge"
+    },
+    {
+     "level": 19,
+     "talent": "Improved Overpower",
+     "tree": "Arms",
+     "why": "Overpower crits far more often, a big hit after a dodge"
+    },
+    {
+     "level": 20,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "One more point to reach the next tier"
+    },
+    {
+     "level": 21,
+     "talent": "Deep Wounds",
+     "tree": "Arms",
+     "why": "Your crits leave a bleed for free extra damage"
+    },
+    {
+     "level": 22,
+     "talent": "Deep Wounds",
+     "tree": "Arms",
+     "why": "Your crits leave a bleed for free extra damage"
+    },
+    {
+     "level": 23,
+     "talent": "Deep Wounds",
+     "tree": "Arms",
+     "why": "Your crits leave a bleed for free extra damage"
+    },
+    {
+     "level": 24,
+     "talent": "Anger Management",
+     "tree": "Arms",
+     "why": "Slow free Rage over time so you are never empty"
+    },
+    {
+     "level": 25,
+     "talent": "Impale",
+     "tree": "Arms",
+     "why": "Bigger crits on your abilities"
+    },
+    {
+     "level": 26,
+     "talent": "Impale",
+     "tree": "Arms",
+     "why": "Bigger crits on your abilities"
+    },
+    {
+     "level": 27,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Arms",
+     "why": "More damage with the two-hander you are already using"
+    },
+    {
+     "level": 28,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Arms",
+     "why": "More damage with the two-hander you are already using"
+    },
+    {
+     "level": 29,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Arms",
+     "why": "More damage with the two-hander you are already using"
+    },
+    {
+     "level": 30,
+     "talent": "Sweeping Strikes",
+     "tree": "Arms",
+     "why": "Hit a second mob with your attacks, great on double pulls"
+    },
+    {
+     "level": 31,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 32,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 33,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 34,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 35,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 36,
+     "talent": "Bloodthrill",
+     "tree": "Arms",
+     "why": "Arms tier talent that adds damage and opens the next row"
+    },
+    {
+     "level": 37,
+     "talent": "Bloodthrill",
+     "tree": "Arms",
+     "why": "Arms tier talent that adds damage and opens the next row"
+    },
+    {
+     "level": 38,
+     "talent": "Improved Slam",
+     "tree": "Arms",
+     "why": "Faster Slam that no longer resets your swing, a good filler"
+    },
+    {
+     "level": 39,
+     "talent": "Improved Slam",
+     "tree": "Arms",
+     "why": "Faster Slam that no longer resets your swing, a good filler"
+    },
+    {
+     "level": 40,
+     "talent": "Mortal Strike",
+     "tree": "Arms",
+     "why": "The Arms capstone: your strongest hit, use it on cooldown"
+    },
+    {
+     "level": 41,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and more Deep Wounds"
+    },
+    {
+     "level": 42,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and more Deep Wounds"
+    },
+    {
+     "level": 43,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and more Deep Wounds"
+    },
+    {
+     "level": 44,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and more Deep Wounds"
+    },
+    {
+     "level": 45,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and more Deep Wounds"
+    },
+    {
+     "level": 46,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 47,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 48,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 49,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 50,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 51,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Damage boost after being crit, up most of the time while leveling"
+    },
+    {
+     "level": 52,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Damage boost after being crit, up most of the time while leveling"
+    },
+    {
+     "level": 53,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Damage boost after being crit, up most of the time while leveling"
+    },
+    {
+     "level": 54,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Damage boost after being crit, up most of the time while leveling"
+    },
+    {
+     "level": 55,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Damage boost after being crit, up most of the time while leveling"
+    },
+    {
+     "level": 56,
+     "talent": "Reckless Swings",
+     "tree": "Fury",
+     "why": "Fury tier talent that adds damage"
+    },
+    {
+     "level": 57,
+     "talent": "Improved Execute",
+     "tree": "Fury",
+     "why": "Cheaper Execute to finish mobs quickly"
+    },
+    {
+     "level": 58,
+     "talent": "Improved Execute",
+     "tree": "Fury",
+     "why": "Cheaper Execute to finish mobs quickly"
+    },
+    {
+     "level": 59,
+     "talent": "Improved Heroic Strike",
+     "tree": "Arms",
+     "why": "Cheaper Heroic Strike to dump spare Rage"
+    },
+    {
+     "level": 60,
+     "talent": "Improved Heroic Strike",
+     "tree": "Arms",
+     "why": "Cheaper Heroic Strike to dump spare Rage"
+    }
+   ],
+   "final_split": "33/18/0"
+  }
+ ],
+ "trees": {
+  "Arms": [
+   "Improved Heroic Strike/3",
+   "Deflection/5",
+   "Improved Rend/3",
+   "Improved Charge/2",
+   "Improved Tactical Mastery/3",
+   "Improved Overpower/2",
+   "Anger Management/1",
+   "Deep Wounds/3",
+   "Spearing Strike/1",
+   "Two-Handed Weapon Specialization/3",
+   "Impale/2",
+   "Bloodthrill/2",
+   "Sweeping Strikes/1",
+   "Weaponmaster/5",
+   "Improved Slam/2",
+   "Improved Hamstring/3",
+   "Mortal Strike/1"
+  ],
+  "Fury": [
+   "Booming Voice/5",
+   "Cruelty/5",
+   "Lingering Rage/5",
+   "Unbridled Wrath/5",
+   "Furious Precision/3",
+   "Piercing Howl/1",
+   "Blood Craze/3",
+   "Enrage/5",
+   "Dual Wield Specialization/5",
+   "Reckless Swings/1",
+   "Improved Execute/2",
+   "Improved Berserker Rage/2",
+   "Death Wish/1",
+   "Gore Drinker/2",
+   "Improved Intercept/2",
+   "Improved Whirlwind/2",
+   "Flurry/3",
+   "Bloodthirst/1"
+  ],
+  "Protection": [
+   "Improved Bloodrage/2",
+   "Shield Specialization/5",
+   "Iron Will/5",
+   "Anticipation/5",
+   "Improved Revenge/3",
+   "Improved Thunder Clap/3",
+   "Last Stand/1",
+   "Master of Defense/2",
+   "Improved Disarm/3",
+   "Defiance/3",
+   "Improved Sunder Armor/3",
+   "Vanguard/1",
+   "Improved Shield Bash/2",
+   "Improved Shield Wall/2",
+   "Concussion Blow/1",
+   "Focused Rage/3",
+   "Bastion/5",
+   "Shield Slam/1"
+  ]
+ }
+}

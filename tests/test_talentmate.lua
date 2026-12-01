@@ -1,0 +1,180 @@
+-- TalentMate against a fake Mage with Forever's Frost build (Builds.lua).
+local function check(cond, what) if not cond then error("CHECK FAILED: " .. what, 2) end; io.write("pass  ", what, "\n") end
+
+LEVEL = 12
+UnitLevel = function() return LEVEL end
+UnitClass = function() return "Mage", "MAGE", 8 end
+
+-- The game's talents, by the older talent functions: tree -> { { name, rank, max } }.
+TREES = { "Arcane", "Fire", "Frost" }
+TALENTS = { Arcane = {}, Fire = {}, Frost = {} }
+
+local ns = LoadAddon(ADDON_DIR, "TalentMate")
+-- Every talent the Mage builds name, at rank 0, in the tree each build says.
+for _, build in ipairs(ns.BUILDS.MAGE) do
+    for _, point in ipairs(build.points) do
+        local list = TALENTS[point.tree]
+        local found
+        for _, t in ipairs(list) do if t[1] == point.talent then found = t end end
+        if not found then list[#list + 1] = { point.talent, 0, point.max or 5 } end
+    end
+end
+local function Set(name, rank)
+    for _, tree in ipairs(TREES) do
+        for _, t in ipairs(TALENTS[tree]) do if t[1] == name then t[2] = rank end end
+    end
+end
+GetNumTalentTabs = function() return 3 end
+GetTalentTabInfo = function(tab) return 100 + tab, TREES[tab] end
+GetNumTalents = function(tab) return #TALENTS[TREES[tab]] end
+GetTalentInfo = function(tab, index)
+    local t = TALENTS[TREES[tab]][index]
+    if t then return t[1], "icon", 1, 1, t[2], t[3] end
+end
+
+Fire("ADDON_LOADED", "TalentMate")
+Fire("PLAYER_LOGIN")
+for _, fn in ipairs(AFTERS) do fn() end
+AFTERS = {}
+local function Said(from) return table.concat(PRINTED, " | ", from + 1) end
+
+-- The data: every class's builds are 51 points, levels 10 to 60, with a reason each.
+local classes = 0
+for class, builds in pairs(ns.BUILDS) do
+    classes = classes + 1
+    for _, build in ipairs(builds) do
+        local ok = #build.points == 51 and build.points[1].level == 10 and build.points[51].level == 60
+        for _, point in ipairs(build.points) do
+            if not (point.talent and point.talent ~= "" and point.why and point.why ~= "") then ok = false end
+        end
+        check(ok and #(build.sources or {}) > 0, class .. " " .. build.name .. ": 51 points with reasons and sources")
+    end
+end
+check(classes >= 1, "builds for " .. classes .. " classes")
+
+-- Reading the talents.
+local talents = ns.ReadTalents()
+check(talents.source == "talentinfo" and #talents.list > 10 and talents.unspent == 3, "talents read: " .. #talents.list .. ", " .. tostring(talents.unspent) .. " to spend at level 12")
+check(PRINTED[#PRINTED]:find("Pick a talent build", 1, true), "first login says what TalentMate does")
+
+-- Picking a build.
+ns.ShowWindow()
+local window = ns.Window()
+check(window:IsShown() and window.heading:GetText():find("PICK A BUILD FOR YOUR MAGE", 1, true), "without a build, the window offers the Mage builds")
+local frost = ns.BUILDS.MAGE[1]
+check(frost.spec == "Frost", "the first Mage build is Frost")
+local before = #PRINTED
+ns.ChooseBuild(frost.id)
+check(ns.char.build == frost.id and Said(before):find("Next: Improved Frostbolt (rank 1", 1, true), "choosing Frost says the next talent: " .. Said(before))
+
+-- The advice follows what's been spent.
+Set("Improved Frostbolt", 2)
+local advice = ns.Now()
+check(advice.next.talent == "Improved Frostbolt" and advice.next.rank == 3 and advice.onPlan == 2, "two ranks in: next is rank 3")
+check(#advice.upcoming == 4 and advice.unspent == 1, "with four more coming up, and one point to spend")
+check(advice.next.why and advice.next.why ~= "", "and a reason")
+ns.RefreshWindow()
+check(window.card.talent:GetText() == "Improved Frostbolt" and window.card.where:GetText():find("Rank 3", 1, true), "the window shows it: " .. window.card.where:GetText())
+check(window.status:GetText():find("1 point to spend", 1, true), "and the point to spend")
+
+-- A point spent off the build is pointed out; the advice carries on.
+local other
+for _, t in ipairs(TALENTS.Fire) do other = other or t[1] end
+if other then
+    local plannedFire = 0
+    for _, point in ipairs(frost.points) do if point.talent == other then plannedFire = plannedFire + 1 end end
+    Set(other, plannedFire + 1)
+    advice = ns.Now()
+    local listed = false
+    for _, extra in ipairs(advice.extra) do if extra.name == other then listed = true end end
+    check(listed and advice.next.talent == "Improved Frostbolt", "a point outside the build is listed, and the next point is unchanged")
+    Set(other, 0)
+end
+
+-- A build talent the game doesn't have by that name.
+local renamed = frost.points[51].talent
+local saved
+for _, tree in ipairs(TREES) do
+    for index, t in ipairs(TALENTS[tree]) do
+        if t[1] == renamed then saved = { tree, index, t }; table.remove(TALENTS[tree], index); break end
+    end
+    if saved then break end
+end
+advice = ns.Now()
+local missing = false
+for _, name in ipairs(advice.missing) do if name == renamed then missing = true end end
+check(missing, "a talent missing from the game's tree is reported: " .. renamed)
+table.insert(TALENTS[saved[1]], saved[2], saved[3])
+-- A near spelling is matched (one letter off).
+saved[3][1] = renamed:sub(1, -2) .. "x"
+advice = ns.Now()
+check(#advice.missing == 0, "a name a letter off is still matched")
+saved[3][1] = renamed
+
+-- Level up: chat says the next talent.
+LEVEL = 13
+before = #PRINTED
+Fire("PLAYER_LEVEL_UP")
+for _, fn in ipairs(AFTERS) do fn() end
+AFTERS = {}
+check(Said(before):find("New talent point: put it in Improved Frostbolt (rank 3 of 5", 1, true), "levelling up says where the point goes: " .. Said(before))
+ns.db.levelUpTell = false
+before = #PRINTED
+Fire("PLAYER_LEVEL_UP")
+for _, fn in ipairs(AFTERS) do fn() end
+AFTERS = {}
+check(not Said(before):find("New talent point", 1, true), "and can be turned off")
+ns.db.levelUpTell = true
+
+-- With the game's talent window: opens beside it and closes with it.
+window:Hide()
+PlayerSpellsFrame = CreateFrame("Frame")
+local watcher
+for _, frame in ipairs(Frames()) do
+    if frame.__scripts.OnUpdate and not frame.__name then watcher = watcher or frame end
+end
+PlayerSpellsFrame:Show()
+for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame.__scripts.OnUpdate, frame, 1) end end
+check(window:IsShown(), "opening the talent window opens TalentMate")
+PlayerSpellsFrame:Hide()
+for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame.__scripts.OnUpdate, frame, 1) end end
+check(not window:IsShown(), "and closing it closes TalentMate")
+ns.ShowWindow()
+PlayerSpellsFrame:Show()
+for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame.__scripts.OnUpdate, frame, 1) end end
+PlayerSpellsFrame:Hide()
+for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame.__scripts.OnUpdate, frame, 1) end end
+check(window:IsShown(), "but one you opened yourself stays open")
+
+-- The trait system (Forever's talent frame): nodes, ranks and trees.
+GetNumTalentTabs = nil
+C_ClassTalents = { GetActiveConfigID = function() return 7 end }
+local NODES = {
+    [11] = { name = "Improved Frostbolt", rank = 4, max = 5, group = 303 },
+    [12] = { name = "Frostbite", rank = 1, max = 3, group = 303 },
+    [13] = { name = "Arcane Subtlety", rank = 0, max = 2, group = 301 },
+}
+C_Traits = {
+    GetConfigInfo = function() return { treeIDs = { 70 } } end,
+    GetGroupDisplayInfoByTreeID = function() return { { groupID = 301, displayName = "Arcane" }, { groupID = 302, displayName = "Fire" }, { groupID = 303, displayName = "Frost" } } end,
+    GetTreeNodes = function() return { 11, 12, 13 } end,
+    GetNodeInfo = function(_, id) local n = NODES[id]; return { ID = id, activeRank = n.rank, maxRanks = n.max, entryIDs = { id * 10 }, groupIDs = { n.group }, isVisible = true } end,
+    GetEntryInfo = function(_, entryID) return { definitionID = entryID } end,
+    GetDefinitionInfo = function(definitionID) return { overrideName = NODES[definitionID / 10].name } end,
+    GetTreeCurrencyInfo = function() return { { quantity = 2 } } end,
+}
+talents = ns.ReadTalents()
+check(talents.source == "traits" and #talents.list == 3 and talents.byName[ns.Plain("Frostbite")].tree == "Frost"
+    and talents.spent == 5 and talents.unspent == 2, "talents read from the trait system, with trees, ranks and points to spend")
+
+-- Slash commands.
+before = #PRINTED
+SlashCmdList.TALENTMATE("scan")
+check(Said(before):find("Read 3 talents", 1, true), "/tmate scan says what the game reports: " .. Said(before))
+before = #PRINTED
+SlashCmdList.TALENTMATE("next")
+check(Said(before):find("Next point:", 1, true), "/tmate next")
+SlashCmdList.TALENTMATE("build")
+check(ns.char.build == nil and window.heading:GetText():find("PICK A BUILD", 1, true), "/tmate build goes back to picking")
+TalentMate_OnAddonCompartmentClick()
+check(not window:IsShown(), "the addon menu entry closes it")

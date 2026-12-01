@@ -1,0 +1,724 @@
+{
+ "class": "DRUID",
+ "checked": "2026-11-30",
+ "builds": [
+  {
+   "id": "druid-feral-leveling",
+   "name": "Feral leveling",
+   "spec": "Feral Combat",
+   "summary": "Cat Form damage with Bear Form for tough pulls and dungeons; bleeds plus Rend and Tear do the work. The fastest and most popular druid leveling spec.",
+   "popularity": "41% of Druid leveling orders on talentsforever.com (9/32/10 at 60); Method's primary leveling build",
+   "sources": [
+    {
+     "name": "Talents Forever - Druid leveling",
+     "url": "https://talentsforever.com/druid/leveling"
+    },
+    {
+     "name": "Method - WoW Forever Druid leveling guide",
+     "url": "https://www.method.gg/wow-forever/wow-forever-druid-leveling-guide-and-talents"
+    }
+   ],
+   "order": "source",
+   "notes": "Order from talentsforever.com; bracket agreement is low (10-22%) until level 50. Method agrees on Shifting Power as capstone, Genesis into Nature's Majesty/Reach, and Heart of the Wild. Many popular variants take Furor instead of Feral Instinct.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Feral Instinct",
+     "tree": "Feral Combat",
+     "why": "Stronger Swipe for groups, and better Prowl stealth (1/3)"
+    },
+    {
+     "level": 16,
+     "talent": "Feral Instinct",
+     "tree": "Feral Combat",
+     "why": "Stronger Swipe for groups, and better Prowl stealth (2/3)"
+    },
+    {
+     "level": 17,
+     "talent": "Feral Instinct",
+     "tree": "Feral Combat",
+     "why": "Stronger Swipe for groups, and better Prowl stealth (3/3)"
+    },
+    {
+     "level": 18,
+     "talent": "Feral Swiftness",
+     "tree": "Feral Combat",
+     "why": "Faster Cat Form running and extra dodge (1/2)"
+    },
+    {
+     "level": 19,
+     "talent": "Feral Swiftness",
+     "tree": "Feral Combat",
+     "why": "Faster Cat Form running and extra dodge (2/2)"
+    },
+    {
+     "level": 20,
+     "talent": "Savage Fury",
+     "tree": "Feral Combat",
+     "why": "More damage from Claw, Rake, Shred, Maul and Swipe; needed for Lacerate (1/2)"
+    },
+    {
+     "level": 21,
+     "talent": "Savage Fury",
+     "tree": "Feral Combat",
+     "why": "More damage from Claw, Rake, Shred, Maul and Swipe; needed for Lacerate (2/2)"
+    },
+    {
+     "level": 22,
+     "talent": "Sharpened Claws",
+     "tree": "Feral Combat",
+     "why": "Higher crit in Cat and Bear; needed for Blood Frenzy (1/2)"
+    },
+    {
+     "level": 23,
+     "talent": "Sharpened Claws",
+     "tree": "Feral Combat",
+     "why": "Higher crit in Cat and Bear; needed for Blood Frenzy (2/2)"
+    },
+    {
+     "level": 24,
+     "talent": "Feral Charge",
+     "tree": "Feral Combat",
+     "why": "Gap closer that roots the target and interrupts casts"
+    },
+    {
+     "level": 25,
+     "talent": "Blood Frenzy",
+     "tree": "Feral Combat",
+     "why": "Bear crits give extra rage, plus more feral damage (1/2)"
+    },
+    {
+     "level": 26,
+     "talent": "Blood Frenzy",
+     "tree": "Feral Combat",
+     "why": "Bear crits give extra rage, plus more feral damage (2/2)"
+    },
+    {
+     "level": 27,
+     "talent": "Predatory Strikes",
+     "tree": "Feral Combat",
+     "why": "Large attack power boost in forms that scales with level (1/3)"
+    },
+    {
+     "level": 28,
+     "talent": "Predatory Strikes",
+     "tree": "Feral Combat",
+     "why": "Large attack power boost in forms that scales with level (2/3)"
+    },
+    {
+     "level": 29,
+     "talent": "Predatory Strikes",
+     "tree": "Feral Combat",
+     "why": "Large attack power boost in forms that scales with level (3/3)"
+    },
+    {
+     "level": 30,
+     "talent": "Lacerate",
+     "tree": "Feral Combat",
+     "why": "Bleed attack that stacks and feeds Rend and Tear"
+    },
+    {
+     "level": 31,
+     "talent": "Predatory Discipline",
+     "tree": "Feral Combat",
+     "why": "Changes how Ferocious Bite uses energy; needed for Shifting Power"
+    },
+    {
+     "level": 32,
+     "talent": "Leader of the Pack",
+     "tree": "Feral Combat",
+     "why": "Crit aura for you and the party in forms; needed for Primal Bite"
+    },
+    {
+     "level": 33,
+     "talent": "Natural Instinct",
+     "tree": "Feral Combat",
+     "why": "Bigger melee crits and some spell healing from Intellect (1/2)"
+    },
+    {
+     "level": 34,
+     "talent": "Natural Instinct",
+     "tree": "Feral Combat",
+     "why": "Bigger melee crits and some spell healing from Intellect (2/2)"
+    },
+    {
+     "level": 35,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (1/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (2/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (3/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (4/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (5/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Primal Bite",
+     "tree": "Feral Combat",
+     "why": "Strong bite with high threat, useful in Bear"
+    },
+    {
+     "level": 41,
+     "talent": "Shifting Power",
+     "tree": "Feral Combat",
+     "why": "Capstone: trade mana for energy to keep attacking in Cat"
+    },
+    {
+     "level": 42,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (1/5)"
+    },
+    {
+     "level": 43,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (2/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (3/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (4/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (5/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (1/5)"
+    },
+    {
+     "level": 48,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (2/5)"
+    },
+    {
+     "level": 49,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (3/5)"
+    },
+    {
+     "level": 50,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (1/5)"
+    },
+    {
+     "level": 51,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (2/5)"
+    },
+    {
+     "level": 52,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (3/5)"
+    },
+    {
+     "level": 53,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (4/5)"
+    },
+    {
+     "level": 54,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (5/5)"
+    },
+    {
+     "level": 55,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (4/5)"
+    },
+    {
+     "level": 56,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (5/5)"
+    },
+    {
+     "level": 57,
+     "talent": "Nature's Majesty",
+     "tree": "Balance",
+     "why": "More crit chance for spells and melee (1/2)"
+    },
+    {
+     "level": 58,
+     "talent": "Nature's Majesty",
+     "tree": "Balance",
+     "why": "More crit chance for spells and melee (2/2)"
+    },
+    {
+     "level": 59,
+     "talent": "Nature's Reach",
+     "tree": "Balance",
+     "why": "Hit chance and longer Balance spell range (1/2)"
+    },
+    {
+     "level": 60,
+     "talent": "Nature's Reach",
+     "tree": "Balance",
+     "why": "Hit chance and longer Balance spell range (2/2)"
+    }
+   ]
+  },
+  {
+   "id": "druid-balance-leveling",
+   "name": "Balance leveling",
+   "spec": "Balance",
+   "summary": "Ranged caster using Wrath, Starfire, Moonfire and Insect Swarm, ending in Moonkin Form, with Restoration points for mana and self-heals. Suits players who like to kill from range.",
+   "popularity": "33.8% of Druid leveling orders on talentsforever.com; final build is the site's top Leveling-tagged Balance build (31/0/20)",
+   "sources": [
+    {
+     "name": "Talents Forever - Druid leveling",
+     "url": "https://talentsforever.com/druid/leveling"
+    },
+    {
+     "name": "Talents Forever - Druid builds",
+     "url": "https://talentsforever.com/druid/builds"
+    },
+    {
+     "name": "Method - WoW Forever Druid leveling guide",
+     "url": "https://www.method.gg/wow-forever/wow-forever-druid-leveling-guide-and-talents"
+    }
+   ],
+   "order": "derived",
+   "notes": "Levels 10-28 follow the talentsforever leveling order; the rest is derived from the 31/0/20 leveling build, because the site's level 30-49 Balance order was made on older trees (it lists the removed Moonfury). Dreamstate 5/5 is mainly the gate to Moonkin Form. Method calls Balance a weaker leveler than Feral.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Moonglow",
+     "tree": "Balance",
+     "why": "Damaging spells cost a lot less mana (1/3)"
+    },
+    {
+     "level": 16,
+     "talent": "Moonglow",
+     "tree": "Balance",
+     "why": "Damaging spells cost a lot less mana (2/3)"
+    },
+    {
+     "level": 17,
+     "talent": "Moonglow",
+     "tree": "Balance",
+     "why": "Damaging spells cost a lot less mana (3/3)"
+    },
+    {
+     "level": 18,
+     "talent": "Moon and Stars",
+     "tree": "Balance",
+     "why": "Stronger Moonfire and steadier Starfire casts; needed for Vengeance (1/2)"
+    },
+    {
+     "level": 19,
+     "talent": "Moon and Stars",
+     "tree": "Balance",
+     "why": "Stronger Moonfire and steadier Starfire casts; needed for Vengeance (2/2)"
+    },
+    {
+     "level": 20,
+     "talent": "Nature's Majesty",
+     "tree": "Balance",
+     "why": "More crit chance for spells and melee (1/2)"
+    },
+    {
+     "level": 21,
+     "talent": "Nature's Majesty",
+     "tree": "Balance",
+     "why": "More crit chance for spells and melee (2/2)"
+    },
+    {
+     "level": 22,
+     "talent": "Nature's Reach",
+     "tree": "Balance",
+     "why": "Hit chance and longer Balance spell range (1/2)"
+    },
+    {
+     "level": 23,
+     "talent": "Nature's Reach",
+     "tree": "Balance",
+     "why": "Hit chance and longer Balance spell range (2/2)"
+    },
+    {
+     "level": 24,
+     "talent": "Nature's Splendor",
+     "tree": "Balance",
+     "why": "Longer Moonfire, Insect Swarm and HoTs for more value per cast"
+    },
+    {
+     "level": 25,
+     "talent": "Insect Swarm",
+     "tree": "Balance",
+     "why": "Extra damage-over-time spell that also lowers enemy hit"
+    },
+    {
+     "level": 26,
+     "talent": "Vengeance",
+     "tree": "Balance",
+     "why": "Arcane and Nature crits hit much harder (1/5)"
+    },
+    {
+     "level": 27,
+     "talent": "Vengeance",
+     "tree": "Balance",
+     "why": "Arcane and Nature crits hit much harder (2/5)"
+    },
+    {
+     "level": 28,
+     "talent": "Vengeance",
+     "tree": "Balance",
+     "why": "Arcane and Nature crits hit much harder (3/5)"
+    },
+    {
+     "level": 29,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (1/5)"
+    },
+    {
+     "level": 30,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (2/5)"
+    },
+    {
+     "level": 31,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (3/5)"
+    },
+    {
+     "level": 32,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (4/5)"
+    },
+    {
+     "level": 33,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (5/5)"
+    },
+    {
+     "level": 34,
+     "talent": "Nature's Grace",
+     "tree": "Balance",
+     "why": "Spell crits speed up your next casts"
+    },
+    {
+     "level": 35,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (1/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (2/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (3/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (4/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (5/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Moonkin Form",
+     "tree": "Balance",
+     "why": "Capstone form: more spell damage and armor for solo play"
+    },
+    {
+     "level": 41,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (1/5)"
+    },
+    {
+     "level": 42,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (2/5)"
+    },
+    {
+     "level": 43,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (3/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (4/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (5/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (1/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (2/5)"
+    },
+    {
+     "level": 48,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (3/5)"
+    },
+    {
+     "level": 49,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (4/5)"
+    },
+    {
+     "level": 50,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (5/5)"
+    },
+    {
+     "level": 51,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (1/3)"
+    },
+    {
+     "level": 52,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (2/3)"
+    },
+    {
+     "level": 53,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (3/3)"
+    },
+    {
+     "level": 54,
+     "talent": "Gift of Nature",
+     "tree": "Restoration",
+     "why": "All heals stronger, good for self-healing between fights (1/5)"
+    },
+    {
+     "level": 55,
+     "talent": "Gift of Nature",
+     "tree": "Restoration",
+     "why": "All heals stronger, good for self-healing between fights (2/5)"
+    },
+    {
+     "level": 56,
+     "talent": "Bloom",
+     "tree": "Restoration",
+     "why": "Expiring Rejuvenation or Regrowth gives a bonus heal"
+    },
+    {
+     "level": 57,
+     "talent": "Improved Rejuvenation",
+     "tree": "Restoration",
+     "why": "Stronger Rejuvenation for cheap self-healing (1/3)"
+    },
+    {
+     "level": 58,
+     "talent": "Improved Rejuvenation",
+     "tree": "Restoration",
+     "why": "Stronger Rejuvenation for cheap self-healing (2/3)"
+    },
+    {
+     "level": 59,
+     "talent": "Improved Rejuvenation",
+     "tree": "Restoration",
+     "why": "Stronger Rejuvenation for cheap self-healing (3/3)"
+    },
+    {
+     "level": 60,
+     "talent": "Swiftmend",
+     "tree": "Restoration",
+     "why": "Instant heal that uses up a HoT, good for emergencies"
+    }
+   ]
+  }
+ ],
+ "trees": {
+  "Balance": [
+   "Starlight Wrath/5",
+   "Genesis/5",
+   "Moonglow/3",
+   "Moon and Stars/2",
+   "Nature's Majesty/2",
+   "Nature's Reach/2",
+   "Improved Entangling Roots/3",
+   "Nature's Splendor/1",
+   "Insect Swarm/1",
+   "Vengeance/5",
+   "Improved Starfire/2",
+   "Overgrowth/2",
+   "Nature's Grace/1",
+   "Eclipse/3",
+   "Dreamstate/5",
+   "Moonkin Form/1"
+  ],
+  "Feral Combat": [
+   "Ferocity/5",
+   "Furor/5",
+   "Feral Swiftness/2",
+   "Feral Instinct/3",
+   "Brutal Impact/2",
+   "Thick Hide/3",
+   "Shredding Attacks/3",
+   "Savage Fury/2",
+   "Feral Charge/1",
+   "Sharpened Claws/2",
+   "Predatory Strikes/3",
+   "Lacerate/1",
+   "Predatory Discipline/1",
+   "Blood Frenzy/2",
+   "Leader of the Pack/1",
+   "Natural Instinct/2",
+   "Rend and Tear/5",
+   "Natural Reaction/5",
+   "Primal Bite/1",
+   "Shifting Power/1"
+  ],
+  "Restoration": [
+   "Nature's Focus/5",
+   "Heart of the Wild/5",
+   "Naturalist/5",
+   "Reflection/3",
+   "Natural Shapeshifter/3",
+   "Subtlety/3",
+   "Gift of Nature/5",
+   "Bloom/1",
+   "Tranquil Spirit/5",
+   "Improved Rejuvenation/3",
+   "Swiftmend/1",
+   "Nature's Swiftness/1",
+   "Living Spirit/3",
+   "Improved Tranquility/2",
+   "Improved Regrowth/5",
+   "Wild Growth/1"
+  ]
+ }
+}

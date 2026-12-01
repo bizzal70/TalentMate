@@ -132,6 +132,8 @@ SlashCmdList.TALENTMATE = function(message)
     elseif command == "build" then
         ns.char.build = nil
         ns.ShowWindow()
+    elseif command == "frames" then
+        ns.FramesReport()
     elseif command == "scan" then
         ns.Scan()
     elseif command == "check" then
@@ -172,13 +174,44 @@ end
 -- With the game's talent window: TalentMate opens beside it, and closes
 -- with it if it opened that way. Watched, not hooked: nothing is attached
 -- to Blizzard's frames (gamepad mode blocks addons that do).
-local TALENT_FRAMES = { "PlayerSpellsFrame", "ClassTalentFrame", "PlayerTalentFrame", "TalentFrame" }
+-- Only the talents themselves: Forever's PlayerSpellsFrame also holds the
+-- spellbook and professions, and TalentMate must not open with those. When
+-- it can't tell which part is showing, it doesn't open by itself.
+local function Visible(frame)
+    return type(frame) == "table" and frame.IsVisible ~= nil and frame:IsVisible() == true
+end
+local TALENT_PARTS = { "TalentsFrame", "ClassTalentsFrame", "TalentFrame", "TalentsTab" }
+local TALENT_ONLY = { "ClassTalentFrame", "PlayerTalentFrame", "TalentFrame" }
 function ns.TalentFrameShown()
-    for _, name in ipairs(TALENT_FRAMES) do
-        local frame = _G[name]
-        if type(frame) == "table" and frame.IsShown and frame:IsShown() then return true end
+    local spells = _G.PlayerSpellsFrame
+    if Visible(spells) then
+        for _, key in ipairs(TALENT_PARTS) do
+            if type(spells[key]) == "table" then return Visible(spells[key]) end
+        end
+    end
+    for _, name in ipairs(TALENT_ONLY) do
+        if Visible(_G[name]) then return true end
     end
     return false
+end
+
+-- /tmate frames: which parts of the game's spells window are showing, to
+-- check the talent window is told apart from the spellbook.
+function ns.FramesReport()
+    local spells = _G.PlayerSpellsFrame
+    if type(spells) ~= "table" then
+        ns.Print("No PlayerSpellsFrame. Talent windows open: " .. tostring(ns.TalentFrameShown()))
+        return
+    end
+    local parts = {}
+    for key, value in pairs(spells) do
+        if type(key) == "string" and type(value) == "table" and value.IsVisible and key:match("^%u") then
+            parts[#parts + 1] = key .. (Visible(value) and " (showing)" or "")
+        end
+    end
+    table.sort(parts)
+    ns.Print("Spells window " .. (Visible(spells) and "open" or "closed") .. "; parts: " .. table.concat(parts, ", ")
+        .. ". Talents showing: " .. tostring(ns.TalentFrameShown()) .. ".")
 end
 
 local watcher = CreateFrame("Frame")

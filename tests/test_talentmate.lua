@@ -137,6 +137,17 @@ ns.db.levelUpTell = true
 -- With the game's talent window: opens beside it and closes with it.
 window:Hide()
 PlayerSpellsFrame = CreateFrame("Frame")
+PlayerSpellsFrame.TalentsFrame = CreateFrame("Frame")
+PlayerSpellsFrame.SpellBookFrame = CreateFrame("Frame")
+-- The spellbook (or professions) tab: TalentMate stays shut.
+PlayerSpellsFrame.TalentsFrame:Hide()
+PlayerSpellsFrame:Show()
+for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame.__scripts.OnUpdate, frame, 1) end end
+check(not window:IsShown(), "the spellbook or professions tab doesn't open TalentMate")
+PlayerSpellsFrame:Hide()
+for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame.__scripts.OnUpdate, frame, 1) end end
+PlayerSpellsFrame.SpellBookFrame:Hide()
+PlayerSpellsFrame.TalentsFrame:Show()
 local watcher
 for _, frame in ipairs(Frames()) do
     if frame.__scripts.OnUpdate and not frame.__name then watcher = watcher or frame end

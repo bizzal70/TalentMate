@@ -6,7 +6,7 @@ Talent advice for World of Warcraft: Forever. Pick a build for the class you're 
 
 1. Type **/tmate** (or click the minimap button). TalentMate shows one build for each of your class's three talent trees (for a Paladin: Holy, Protection, Retribution): what it suits, how popular it is, and where it comes from. Click **Choose**.
 2. The window shows your **next talent point**: the talent, its rank (for example rank 3 of 5), which tree, and a short reason. Below it, the next few points coming up.
-3. Spend the point in the game's talent window. TalentMate opens beside it and moves on to the next point as you spend.
+3. Spend the point in the game's talent window. TalentMate opens beside it (only with your talents, not the spellbook or professions) and moves on to the next point as you spend.
 
 When you level up, chat says where the new point goes. The minimap button shows a number while points are waiting. With more than one point waiting, the window lists every one of them in order.
 
@@ -30,6 +30,7 @@ TalentMate follows what you've actually spent: if you took something else, it sa
 | `/tmate toast` | The pop-up when a talent point arrives on/off |
 | `/tmate check` | Any talent in your class's builds that your talent tree doesn't have by that name |
 | `/tmate scan` | What the game reports about your talents |
+| `/tmate frames` | Which part of the game's spells window is showing (talents, spellbook, professions) |
 | `/tmate button` | Show or hide the minimap button |
 | `/tmate errors` | Any errors TalentMate hit, ready to copy into a bug report |
 

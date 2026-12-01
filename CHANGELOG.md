@@ -1,5 +1,10 @@
 # TalentMate
 
+## 0.2.2
+
+- The next-point card's line fits on a handheld's larger text ("Rank 2 of 2 · Protection tree"; it ran past the edge on the Legion Go).
+- Sources show the site names only: "From Talents Forever and Method, checked 30 Nov 2026".
+
 ## 0.2.1
 
 - **Builds checked again:** the 11 builds whose community order stopped partway were researched a second time across more Forever guides (Method, Warcraft Tavern, talentsforever's builds). Fixed: all three Warrior builds' later levels; Rogue Combat now ends with Cold Blood; Hunter Marksmanship keeps its pet (no Lone Wolf while leveling); Mage Fire now reaches Combustion; Priest Holy ends with Holy Binding; Druid Balance gets Moonkin Form at 40 (Moonfury is gone from Forever). Two talent descriptions were corrected (Enrage, Improved Shield Wall).

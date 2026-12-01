@@ -241,3 +241,10 @@ SlashCmdList.TALENTMATE("build")
 check(ns.char.build == nil and window.heading:GetText():find("PICK A TALENT TREE", 1, true), "/tmate build goes back to picking")
 TalentMate_OnAddonCompartmentClick()
 check(not window:IsShown(), "the addon menu entry closes it")
+
+-- Sources read by site name, each once.
+do
+    local text = ns.SourcesText({ sources = { { name = "Talents Forever (Paladin leveling)" }, { name = "Talents Forever, Paladin builds" },
+        { name = "Method WoW Forever Paladin leveling guide" }, { name = "Kami-Labs, WoW Forever Holy Priest levelling build" } }, checked = "2026-11-30" })
+    check(text == "From Talents Forever, Method and Kami Labs, checked 30 Nov 2026", "sources by site name, each once: " .. text)
+end

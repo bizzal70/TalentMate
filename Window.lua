@@ -65,11 +65,21 @@ local function NiceDate(date)
     return ("%d %s %s"):format(tonumber(d), MONTHS[tonumber(m)] or m, y)
 end
 
--- "From Talents Forever and Method, checked 30 Nov 2026": each site once.
+-- "From Talents Forever and Method, checked 30 Nov 2026": each site once,
+-- by its name alone (not the page's).
+local SITES = { "Talents Forever", "Method", "Warcraft Tavern", "Wowhead", "Icy Veins", "Mobalytics", "Kami Labs", "WoW Forever Builds" }
+local function SiteName(name)
+    name = tostring(name or ""):gsub("^Kami%-Labs", "Kami Labs")
+    for _, site in ipairs(SITES) do
+        if name:lower():find(site:lower(), 1, true) == 1 then return site end
+    end
+    name = name:gsub("%s*%b()", "")
+    return name:match("^(.-)%s+%-%s") or name:match("^(.-),") or name
+end
 local function SourcesText(build)
     local names, seen = {}, {}
     for _, source in ipairs(build.sources or {}) do
-        local site = tostring(source.name):match("^(.-)%s+%-%s") or tostring(source.name):match("^(.-),") or tostring(source.name)
+        local site = SiteName(source.name)
         site = site:gsub("^%s+", ""):gsub("%s+$", "")
         if not seen[site] then seen[site] = true; names[#names + 1] = site end
     end
@@ -77,6 +87,8 @@ local function SourcesText(build)
     local list = #names == 1 and names[1] or (table.concat(names, ", ", 1, #names - 1) .. " and " .. names[#names])
     return "From " .. list .. (build.checked and build.checked ~= "" and (", checked " .. NiceDate(build.checked)) or "")
 end
+
+ns.SourcesText = SourcesText
 
 -- How many of the class's levelers take this tree, as a number (or nil).
 local function Popularity(build)
@@ -182,8 +194,8 @@ local function ShowPlan(y, advice, build)
         card.talent:SetText(nextStep.talent)
         card.icon:SetTexture(nextStep.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
         card.icon:Show()
-        card.where:SetText(("Rank %d%s  ·  %s tree  ·  level %d in the build"):format(
-            nextStep.rank, nextStep.max and (" of " .. nextStep.max) or "", nextStep.tree or "?", nextStep.level))
+        card.where:SetText(("Rank %d%s  ·  %s tree"):format(
+            nextStep.rank, nextStep.max and (" of " .. nextStep.max) or "", nextStep.tree or "?"))
         -- The rank is shown above it, so a trailing "(1/2)" in a reason goes.
         card.why:SetText((tostring(nextStep.why or ""):gsub("%s*%(%d+/%d+%)%s*$", "")))
     else
@@ -415,6 +427,8 @@ local function Create()
     card.where = Label(card, "GameFontHighlightSmall")
     card.where:SetTextColor(ACCENT_R, ACCENT_G, ACCENT_B)
     card.where:SetPoint("TOPLEFT", 66, -32)
+    card.where:SetPoint("RIGHT", card, "RIGHT", -8, 0)
+    card.talent:SetPoint("RIGHT", card, "RIGHT", -8, 0)
     card.pips = {}
     for index = 1, 5 do
         local pip = card:CreateTexture(nil, "ARTWORK")

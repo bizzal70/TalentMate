@@ -2,11 +2,12 @@
 ## Title: TalentMate
 ## Notes: Pick a talent build for your class, made from World of Warcraft: Forever community guides, and see which talent to take with each new point, and why. Type /tmate.
 ## Author: bizzal70
-## Version: 0.2.3
+## Version: 0.2.4
 ## SavedVariables: TalentMateDB
 ## SavedVariablesPerCharacter: TalentMateCharDB
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 ## AddonCompartmentFunc: TalentMate_OnAddonCompartmentClick
+## X-Curse-Project-ID: 1843941
 
 ErrorLog.lua
 Talents.lua

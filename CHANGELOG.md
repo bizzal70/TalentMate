@@ -1,5 +1,9 @@
 # TalentMate
 
+## 0.2.4
+
+- **On CurseForge:** the first upload.
+
 ## 0.2.3
 
 - **Opens with your talents only:** Forever's spells window also holds the spellbook and professions, and TalentMate popped up with those too. It now opens only when the talents themselves are showing (and stays shut if it can't tell). `/tmate frames` shows which part of that window the game reports, to check.

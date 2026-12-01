@@ -8,6 +8,7 @@ Run:  python tools/make_builds.py
 """
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -73,7 +74,9 @@ def main():
             for point in points:
                 top = maxima.get(point["talent"].lower())
                 out.append("            { level = %d, talent = %s, tree = %s, why = %s%s }," % (
-                    point["level"], lua(point["talent"]), lua(point.get("tree", "")), lua(point.get("why", "")),
+                    # The rank shows beside it, so a trailing "(1/2)" in a reason goes.
+                    point["level"], lua(point["talent"]), lua(point.get("tree", "")),
+                    lua(re.sub(r"\s*\(\d+/\d+\)\s*$", "", point.get("why", ""))),
                     (", max = %d" % top) if top else ""))
             out.append("        },")
             out.append("    },")

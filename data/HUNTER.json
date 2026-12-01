@@ -656,7 +656,7 @@
    "id": "hunter-mm-leveling",
    "name": "Marksmanship leveling",
    "spec": "Marksmanship",
-   "summary": "Ranged crit hunter: hard-hitting shot crits, Trueshot Aura and Sniper Shot, with Rapid Killing and Rapid Recuperation keeping mana up between pulls. Ends built for playing without a pet.",
+   "summary": "Ranged crit hunter: hard-hitting shot crits, Trueshot Aura and Sniper Shot, with Rapid Killing and Rapid Recuperation keeping mana up between pulls. Keeps the pet out to hold mobs while you shoot.",
    "popularity": "31.4% of Hunter leveling orders on talentsforever.com; the most used level 60 Marksmanship build there is 5/41/5",
    "sources": [
     {
@@ -666,10 +666,26 @@
     {
      "name": "Talents Forever - Hunter builds",
      "url": "https://talentsforever.com/hunter/builds"
+    },
+    {
+     "name": "Warcraft Tavern - Hunter leveling (Forever)",
+     "url": "https://www.warcrafttavern.com/forever/guides/hunter-leveling/"
+    },
+    {
+     "name": "Warcraft Tavern - Marksmanship Hunter (Forever)",
+     "url": "https://www.warcrafttavern.com/forever/guides/marksmanship-hunter/"
+    },
+    {
+     "name": "Icy Veins - WoW Forever Marksmanship Hunter leveling",
+     "url": "https://www.icy-veins.com/wow-forever/marksmanship-hunter-leveling"
+    },
+    {
+     "name": "Method WoW Forever Hunter leveling guide",
+     "url": "https://www.method.gg/wow-forever/wow-forever-hunter-leveling-guide-and-talents"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-29 follow the talentsforever Marksmanship leveling order, which stops at 29 (only 5.3% agree at 20-29; no agreed order after). Levels 30-60 are derived: 30-41 from the talents most taken at 30-39 there (Mortal Shots, Barrage, Rapid Recuperation, Ranged Weapon Specialization) then Sniper Shot, and the rest fills out the site's most used Marksmanship build, 5/41/5. Lone Wolf only helps with no pet out, so it comes last.",
+   "notes": "Levels 10-29 follow the talentsforever Marksmanship leveling order, which stops at 29 (only 5.3% agree at 20-29). 30-60 are derived: 30-39 from its most taken at 30-39 (Mortal Shots 92%, Barrage 66%, Ranged Weapon Specialization 59%, Rapid Recuperation 58%), then the rest of its most used Marksmanship build 5/41/5. Pass 2 (2026-11-30): that 5/41/5 is tagged PvE and is played without a pet; talentsforever's Leveling list has no Marksmanship-led build. Forever leveling guides advise against Lone Wolf while leveling (Warcraft Tavern: the pet holds mobs in solo play; Icy Veins and Mobalytics snippets agree), so the level 60 Lone Wolf point became Improved Arcane Shot 1/5, a talent Warcraft Tavern's Forever MM build takes (its own swap, Efficiency, is already 5/5 here). Sniper Shot moved from 41 to 40, the level Warcraft Tavern lists it at; the last Ranged Weapon Specialization point moved to 41. Method levels as Beast Mastery and only dips 20 points into Marksmanship. No source gives a full 10-60 Marksmanship order, so it stays derived. Players who want Lone Wolf can swap Improved Arcane Shot for it at 60.",
    "points": [
     {
      "level": 10,
@@ -853,15 +869,15 @@
     },
     {
      "level": 40,
-     "talent": "Ranged Weapon Specialization",
+     "talent": "Sniper Shot",
      "tree": "Marksmanship",
-     "why": "More damage with every ranged weapon attack (5/5)"
+     "why": "Capstone at 40: long-range opener that also extends the range of your next shots"
     },
     {
      "level": 41,
-     "talent": "Sniper Shot",
+     "talent": "Ranged Weapon Specialization",
      "tree": "Marksmanship",
-     "why": "Capstone: long-range opener that also extends the range of your next shots"
+     "why": "More damage with every ranged weapon attack (5/5)"
     },
     {
      "level": 42,
@@ -973,9 +989,9 @@
     },
     {
      "level": 60,
-     "talent": "Lone Wolf",
+     "talent": "Improved Arcane Shot",
      "tree": "Marksmanship",
-     "why": "Big damage boost, but only while no pet is out"
+     "why": "Arcane Shot comes back sooner; keeps your pet instead of Lone Wolf (1/5)"
     }
    ]
   }

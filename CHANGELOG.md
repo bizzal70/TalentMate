@@ -1,5 +1,11 @@
 # TalentMate
 
+## 0.2.1
+
+- **Builds checked again:** the 11 builds whose community order stopped partway were researched a second time across more Forever guides (Method, Warcraft Tavern, talentsforever's builds). Fixed: all three Warrior builds' later levels; Rogue Combat now ends with Cold Blood; Hunter Marksmanship keeps its pet (no Lone Wolf while leveling); Mage Fire now reaches Combustion; Priest Holy ends with Holy Binding; Druid Balance gets Moonkin Form at 40 (Moonfury is gone from Forever). Two talent descriptions were corrected (Enrage, Improved Shield Wall).
+- **Tidier picker:** each tree shows how many of your class's levelers take it, the most popular is marked, and sources read "From Talents Forever and Method, checked 30 Nov 2026".
+- The points per tree moved to their own line under the progress bar (they overlapped the title), and reasons no longer repeat the rank ("(1/2)").
+
 ## 0.2.0
 
 - **One build for each talent tree:** pick the tree you want (for a Paladin: Holy, Protection or Retribution), listed in the game's tree order. All nine classes have a build for all three trees, from Forever community guides.

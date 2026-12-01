@@ -20,10 +20,18 @@
     {
      "name": "Method, WoW Forever Mage leveling guide",
      "url": "https://www.method.gg/wow-forever/wow-forever-mage-leveling-guide-and-talents"
+    },
+    {
+     "name": "Talents Forever, Frost Mage builds",
+     "url": "https://talentsforever.com/mage/builds/frost"
+    },
+    {
+     "name": "Kami-Labs, WoW Forever Frost Mage levelling build",
+     "url": "https://kami-labs.fr/en/wow-forever/build-mage-givre-leveling-wow-forever/"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-39 follow the talentsforever.com Frost order exactly; it has no agreed order after 39, so 40-60 is derived from what those builds take most (Ice Barrier 97%, Permafrost, Improved Cone of Cold) and the leveling-tagged 0/5/46 build. Method instead takes Precision early and spends the last ~17 points in Arcane (Improved Channeling, Arcane Concentration...); the most-used level-60 Frost build is 18/0/33.",
+   "notes": "Levels 10-39 follow the talentsforever.com Frost order exactly; it has no agreed order after 39, so 40-60 is derived from what those builds take most (Ice Barrier 97%, Permafrost, Improved Cone of Cold) and the leveling-tagged 0/5/46 build. Method instead takes Precision early and spends the last ~17 points in Arcane (Improved Channeling, Arcane Concentration...); the most-used level-60 Frost build is 18/0/33. Second pass (30 Nov 2026): confirmed, no change. The 40-60 picks give exactly the 0/5/46 build, the most Leveling-tagged Frost build on talentsforever (17 tags), and match its 40-49 data (Ice Barrier 97%, Permafrost 62%, Improved Cone of Cold 58%). Kami-Labs (12 Nov) also takes Ice Barrier, Improved Cone of Cold, Frost Channeling and Improved Blizzard at 40-49 but spends 50-60 in Arcane (39/0/12), like Method's Arcane finish. No Forever source gives a full 10-60 order, so it stays derived.",
    "points": [
     {
      "level": 10,
@@ -664,7 +672,7 @@
    "id": "mage-fire-leveling",
    "name": "Fire leveling",
    "spec": "Fire",
-   "summary": "A big-crit burner: faster Fireballs, Ignite and Heating Up Pyroblasts, then Frost points for hit and safety. Suits players who like killing fast over kiting.",
+   "summary": "A big-crit burner: faster Fireballs, Ignite and Heating Up Pyroblasts, Combustion at 52, then Frost points for hit, Shatter and safety. Suits players who like killing fast over kiting.",
    "popularity": "22.1% of Mage leveling orders on talentsforever.com lead in Fire",
    "sources": [
     {
@@ -674,10 +682,18 @@
     {
      "name": "Talents Forever, Mage builds",
      "url": "https://talentsforever.com/mage/builds"
+    },
+    {
+     "name": "Talents Forever, Fire Mage builds",
+     "url": "https://talentsforever.com/mage/builds/fire"
+    },
+    {
+     "name": "Kami-Labs, WoW Forever Fire Mage levelling build",
+     "url": "https://kami-labs.fr/en/wow-forever/build-mage-feu-leveling-wow-forever/"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-49 follow the talentsforever.com Fire order exactly (4-36% agree per bracket); it has no agreed order after 49, so 50-60 is derived from what the builds that reach those levels take (Frost Channeling 100%, Shatter 100%, Ice Lance 97%, Ice Block 95%) plus Flame Throwing (49%) and Incineration (52% in the 20-29 bracket). Ends 0/30/21. The most used level-60 Fire build is 18/31/2 with Combustion, a common respec at 60.",
+   "notes": "Levels 10-49 follow the talentsforever.com Fire order exactly (4-36% agree per bracket); it has no agreed order after 49. Second pass (30 Nov 2026): the old 50-60 never reached Combustion although it had 30 Fire points. Combustion is in the most used level-60 Fire build (18/31/2), the Leveling-tagged 18/33/0 and Kami-Labs' 10-60 Fire levelling build (31 Fire with Combustion, bracket order only), so 50-52 now finish Flame Throwing, take Incineration as the 30th Fire point and then Combustion; the third Frostbite rank was dropped for it. 53-60 keep what the builds reaching those levels take (Ice Lance 97%, Frost Channeling 100%, Ice Block 95%, Shatter 100%). 38-42 were re-ordered to match the source (Precision 2, Frost Warding 2, Precision 3rd). Ends 0/31/20. Kami-Labs instead puts the late points in Arcane (17/31/3); a respec to 18/31/2 at 60 is common.",
    "points": [
     {
      "level": 10,
@@ -761,7 +777,7 @@
      "level": 23,
      "talent": "Flame Throwing",
      "tree": "Fire",
-     "why": "More range on Fire spells lets you open from further away."
+     "why": "Longer Fire spell range, so you open pulls from further away."
     },
     {
      "level": 24,
@@ -861,9 +877,9 @@
     },
     {
      "level": 40,
-     "talent": "Precision",
+     "talent": "Frost Warding",
      "tree": "Frost",
-     "why": "Fewer resisted spells, which matters a lot against higher-level mobs."
+     "why": "A tougher armor buff, so you survive the hits that do get through."
     },
     {
      "level": 41,
@@ -873,9 +889,9 @@
     },
     {
      "level": 42,
-     "talent": "Frost Warding",
+     "talent": "Precision",
      "tree": "Frost",
-     "why": "A tougher armor buff, so you survive the hits that do get through."
+     "why": "Fewer resisted spells, which matters a lot against higher-level mobs."
     },
     {
      "level": 43,
@@ -921,69 +937,69 @@
     },
     {
      "level": 50,
-     "talent": "Frostbite",
-     "tree": "Frost",
-     "why": "Chill effects can freeze mobs in place, buying time to finish them."
+     "talent": "Flame Throwing",
+     "tree": "Fire",
+     "why": "Longer Fire spell range, so you open pulls from further away."
     },
     {
      "level": 51,
-     "talent": "Frost Channeling",
-     "tree": "Frost",
-     "why": "Cheaper Frost spells stretch your mana on long questing sessions."
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "More crit on Scorch and Fire Blast; also the 30th Fire point that opens Combustion."
     },
     {
      "level": 52,
-     "talent": "Frost Channeling",
-     "tree": "Frost",
-     "why": "Cheaper Frost spells stretch your mana on long questing sessions."
+     "talent": "Combustion",
+     "tree": "Fire",
+     "why": "Fire's capstone: each Fire hit adds crit until you crit a few times, a big burst for hard pulls."
     },
     {
      "level": 53,
-     "talent": "Frost Channeling",
-     "tree": "Frost",
-     "why": "Cheaper Frost spells stretch your mana on long questing sessions."
-    },
-    {
-     "level": 54,
      "talent": "Ice Lance",
      "tree": "Frost",
      "why": "An instant hit that hurts a lot on frozen targets; good for finishing runners."
     },
     {
-     "level": 55,
-     "talent": "Shatter",
+     "level": 54,
+     "talent": "Frost Channeling",
      "tree": "Frost",
-     "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
+     "why": "Cheaper Frost spells stretch your mana on long questing sessions."
+    },
+    {
+     "level": 55,
+     "talent": "Frost Channeling",
+     "tree": "Frost",
+     "why": "Cheaper Frost spells stretch your mana on long questing sessions."
     },
     {
      "level": 56,
-     "talent": "Shatter",
+     "talent": "Frost Channeling",
      "tree": "Frost",
-     "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
+     "why": "Cheaper Frost spells stretch your mana on long questing sessions."
     },
     {
      "level": 57,
-     "talent": "Shatter",
-     "tree": "Frost",
-     "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
-    },
-    {
-     "level": 58,
      "talent": "Ice Block",
      "tree": "Frost",
      "why": "An emergency escape when a pull goes wrong; wait out the danger, then reset."
     },
     {
+     "level": 58,
+     "talent": "Shatter",
+     "tree": "Frost",
+     "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
+    },
+    {
      "level": 59,
-     "talent": "Flame Throwing",
-     "tree": "Fire",
-     "why": "Finishes the range talent so every Fire spell reaches further."
+     "talent": "Shatter",
+     "tree": "Frost",
+     "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
     },
     {
      "level": 60,
-     "talent": "Incineration",
-     "tree": "Fire",
-     "why": "A little more crit on Scorch and Fire Blast, your instant and quick finishers."
+     "talent": "Shatter",
+     "tree": "Frost",
+     "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
     }
    ]
   }

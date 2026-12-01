@@ -58,10 +58,29 @@ local function ClassName()
     return name or "?"
 end
 
+local MONTHS = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" }
+local function NiceDate(date)
+    local y, m, d = tostring(date or ""):match("^(%d+)-(%d+)-(%d+)")
+    if not y then return date end
+    return ("%d %s %s"):format(tonumber(d), MONTHS[tonumber(m)] or m, y)
+end
+
+-- "From Talents Forever and Method, checked 30 Nov 2026": each site once.
 local function SourcesText(build)
-    local names = {}
-    for _, source in ipairs(build.sources or {}) do names[#names + 1] = source.name end
-    return #names > 0 and ("From " .. table.concat(names, ", ") .. (build.checked and (", checked " .. build.checked) or "")) or ""
+    local names, seen = {}, {}
+    for _, source in ipairs(build.sources or {}) do
+        local site = tostring(source.name):match("^(.-)%s+%-%s") or tostring(source.name):match("^(.-),") or tostring(source.name)
+        site = site:gsub("^%s+", ""):gsub("%s+$", "")
+        if not seen[site] then seen[site] = true; names[#names + 1] = site end
+    end
+    if #names == 0 then return "" end
+    local list = #names == 1 and names[1] or (table.concat(names, ", ", 1, #names - 1) .. " and " .. names[#names])
+    return "From " .. list .. (build.checked and build.checked ~= "" and (", checked " .. NiceDate(build.checked)) or "")
+end
+
+-- How many of the class's levelers take this tree, as a number (or nil).
+local function Popularity(build)
+    return tonumber(tostring(build.popularity or ""):match("^%s*(%d+%.?%d*)%%"))
 end
 
 ---------------------------------------------------------------------------
@@ -112,7 +131,12 @@ local function ShowPicker(y)
         end
         row.icon:SetTexture(capstone and capstone.icon or "Interface\\Icons\\INV_Misc_Book_09")
         row.name:SetText(build.spec)
-        row.meta:SetText(build.name .. ((build.popularity and build.popularity ~= "") and ("  ·  " .. build.popularity) or ""))
+        -- Short: how popular, and which is the most popular.
+        local share, top = Popularity(build), 0
+        for _, other in ipairs(builds) do top = math.max(top, Popularity(other) or 0) end
+        local meta = share and ("%d%% of %s levelers"):format(math.floor(share + 0.5), ClassName()) or "Leveling build"
+        if share and share == top then meta = meta .. "  ·  |cff50d050Most popular|r" end
+        row.meta:SetText(meta)
         row.summary:SetText(build.summary or "")
         row.sources:SetText(SourcesText(build))
         local inner = -50
@@ -160,7 +184,8 @@ local function ShowPlan(y, advice, build)
         card.icon:Show()
         card.where:SetText(("Rank %d%s  ·  %s tree  ·  level %d in the build"):format(
             nextStep.rank, nextStep.max and (" of " .. nextStep.max) or "", nextStep.tree or "?", nextStep.level))
-        card.why:SetText(nextStep.why or "")
+        -- The rank is shown above it, so a trailing "(1/2)" in a reason goes.
+        card.why:SetText((tostring(nextStep.why or ""):gsub("%s*%(%d+/%d+%)%s*$", "")))
     else
         card.talent:SetText("Build complete")
         card.icon:SetTexture("Interface\\Icons\\Achievement_General")
@@ -293,7 +318,7 @@ function ns.RefreshWindow()
         local share = advice.total > 0 and (advice.onPlan / advice.total) or 0
         window.bar.fill:SetWidth(math.max(1, (INNER - 2) * share))
         window.bar.text:SetText(("%d of %d points on the build"):format(advice.onPlan, advice.total))
-        y = y - 14
+        y = y - 30
     end
     -- After a respec: a line saying it's starting over, until the points are spent.
     local respec = ns.char.respec
@@ -360,8 +385,7 @@ local function Create()
     -- Points per tree (spent / the build's), and a bar for the build so far.
     window.split = Label(window, "GameFontHighlightSmall")
     window.split:SetTextColor(ACCENT_R, ACCENT_G, ACCENT_B)
-    window.split:SetPoint("TOPRIGHT", -PAD, -38)
-    window.split:SetJustifyH("RIGHT")
+    window.split:SetPoint("TOPLEFT", PAD, -72)
     local bar = CreateFrame("Frame", nil, window)
     bar:SetSize(INNER, 12)
     bar:SetPoint("TOPLEFT", PAD, -56)

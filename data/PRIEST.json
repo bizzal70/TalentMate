@@ -670,10 +670,18 @@
     {
      "name": "Talents Forever, Priest builds",
      "url": "https://talentsforever.com/priest/builds"
+    },
+    {
+     "name": "Talents Forever, Holy Priest builds",
+     "url": "https://talentsforever.com/priest/builds/holy"
+    },
+    {
+     "name": "Kami-Labs, WoW Forever Holy Priest levelling build",
+     "url": "https://kami-labs.fr/en/wow-forever/build-pretre-sacre-leveling-wow-forever/"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-39 follow the talentsforever.com Holy order exactly (8-24% agree per bracket); it has no agreed order after 39, so 40-60 is derived from what the builds that reach those levels take (Prayer of Mending 97%, Twin Disciplines 93%, Litany of Light 81%, Mental Strength 62%) and the most used level-60 Holy build, 19/32/0. Ends 19/32/0.",
+   "notes": "Levels 10-39 follow the talentsforever.com Holy order exactly (8-24% agree per bracket); it has no agreed order after 39, so 40-60 is derived from what the builds that reach those levels take (Prayer of Mending 97%, Twin Disciplines 93%, Litany of Light 81%, Mental Strength 62%). Second pass (30 Nov 2026): 40-59 confirmed; Kami-Labs' Forever Holy levelling build (12 Nov, brackets only) also ends 32 Holy with Litany of Light, Spiritual Healing and Prayer of Mending, plus Twin Disciplines, Mental Strength, Meditation and Inner Focus. Level 60 changed from Mental Agility (45% of Holy builds) to Holy Binding (62%), making the final build exactly 18/33/0, the most PvE-tagged Holy build on talentsforever. Method's Priest guide levels as Shadow and gives no Holy order.",
    "points": [
     {
      "level": 10,
@@ -977,9 +985,9 @@
     },
     {
      "level": 60,
-     "talent": "Mental Agility",
-     "tree": "Discipline",
-     "why": "Slightly cheaper Smite, Holy Fire and instant spells."
+     "talent": "Holy Binding",
+     "tree": "Holy",
+     "why": "Flash Heal on a group member also heals you, so you stay up without spending a cast on yourself."
     }
    ]
   }

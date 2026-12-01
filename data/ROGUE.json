@@ -20,10 +20,18 @@
     {
      "name": "Method WoW Forever Rogue leveling guide",
      "url": "https://www.method.gg/wow-forever/wow-forever-rogue-leveling-guide-and-talents"
+    },
+    {
+     "name": "Method WoW Forever Rogue leveling order (via Timesaver)",
+     "url": "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue/subtlety"
+    },
+    {
+     "name": "Kami Labs Subtlety Rogue leveling 10-60 (Mobalytics order)",
+     "url": "https://kami-labs.fr/en/wow-forever/build-voleur-finesse-leveling-wow-forever/"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-39 are the talentsforever.com Subtlety order (9-45% agree per bracket; 10-19 is only 9.3%). After 39 there is no agreed order; 40-60 follow its 40-49 most-taken list (Death Mark 93%, Malice 83%, Coup de Grace 62%, Efficient Strikes 55%) and finish as the most used Subtlety level 60 build 12/8/31. Method suggests Subtlety mainly for group play.",
+   "notes": "Levels 10-39 are the talentsforever.com Subtlety order (9-45% agree per bracket; 10-19 is only 9.3%). 40-60 are derived from its 40-49 most-taken list (Death Mark 93%, Malice 83%, Coup de Grace 62%, Efficient Strikes 55%) and finish as the most used Subtlety level 60 build 12/8/31 (decoded from its link; it is also Leveling-tagged). Pass 2 (2026-11-30): confirmed, no change. The Mobalytics order (via Kami Labs) also takes Death Mark, Efficient Strikes, Coup de Grace, Precision, Malice and Improved Slice and Dice after 40, but adds Deflection, Riposte and Composure instead of Ruthlessness and Blood Splatter (31/14/6). Method's full order (via Timesaver) is a different 9/21/21 Combat hybrid with no Boot Knife or Death Mark, and Method suggests Subtlety mainly for group play. Order stays derived.",
    "points": [
     {
      "level": 10,
@@ -338,8 +346,8 @@
    "id": "rogue-combat-leveling",
    "name": "Combat leveling (swords or maces)",
    "spec": "Combat",
-   "summary": "Steady melee build built around Sinister Strike, Riposte and Blade Flurry, with Adrenaline Rush at 40. Works with any weapon and is the easiest solo leveling choice.",
-   "popularity": "33.9% of Rogue leveling orders on talentsforever.com lead in Combat; its 15/36/0 is the #1 level 60 Rogue build",
+   "summary": "Steady melee build built around Sinister Strike, Riposte and Blade Flurry, with Adrenaline Rush at 40 and Cold Blood at 60. Works with any weapon and is the easiest solo leveling choice.",
+   "popularity": "33.9% of Rogue leveling orders on talentsforever.com lead in Combat; Combat 15/36/0 and 16/35/0 builds fill most of its Leveling-tagged level 60 list",
    "sources": [
     {
      "name": "Talents Forever (Rogue leveling)",
@@ -352,10 +360,18 @@
     {
      "name": "Method WoW Forever Rogue leveling guide",
      "url": "https://www.method.gg/wow-forever/wow-forever-rogue-leveling-guide-and-talents"
+    },
+    {
+     "name": "Method WoW Forever Rogue leveling order (via Timesaver)",
+     "url": "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue/combat"
+    },
+    {
+     "name": "Kami Labs Combat Rogue leveling 10-60 (Mobalytics order)",
+     "url": "https://kami-labs.fr/en/wow-forever/build-voleur-combat-leveling-wow-forever/"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-39 are the talentsforever.com Combat order (9-19% agree per bracket, low agreement). 40-60 follow its 40-49 most-taken list (Adrenaline Rush 96%, Malice 86%, Hack and Slash 83%, Weapon Expertise 38%) and finish as the #1 level 60 build 15/36/0. Method recommends Combat for solo play and dips Assassination for Cold Blood, which that build skips.",
+   "notes": "Levels 10-39 are the talentsforever.com Combat order (9-19% agree per bracket, low agreement). 40-60 are derived. Pass 2 (2026-11-30): talentsforever still has no order after 39 (40-49 most taken: Adrenaline Rush 96%, Malice 86%, Hack and Slash 83%, Weapon Expertise 38%), which 40-49 keeps. Method's full 10-60 order (updated 2026-11-03, via Timesaver) and the Mobalytics order (via Kami Labs) both finish 16/35/0 with Cold Blood, as Method's guide text says, and talentsforever lists several Leveling-tagged 16/35/0 Cold Blood builds. So the end changed from 15/36/0: Weapon Expertise drops to 1/2 and Cold Blood is the last point (60), after Malice, Improved Slice and Dice, Ruthlessness, Vigor, Lethality. Both guides start differently from talentsforever (Remorseless Attacks at 10-11, no Composure), so 10-39 stays as is and order stays derived. The #1 talentsforever build (15/36/0) skips Cold Blood for a second Weapon Expertise point.",
    "points": [
     {
      "level": 10,
@@ -595,25 +611,25 @@
      "level": 49,
      "talent": "Weapon Expertise",
      "tree": "Combat",
-     "why": "Needs Precision; more weapon skill so fewer misses"
+     "why": "Needs Precision; fewer of your attacks get dodged or parried"
     },
     {
      "level": 50,
-     "talent": "Weapon Expertise",
-     "tree": "Combat",
-     "why": "Needs Precision; more weapon skill so fewer misses"
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Longer Slice and Dice for more uptime"
     },
     {
      "level": 51,
-     "talent": "Ruthlessness",
+     "talent": "Improved Slice and Dice",
      "tree": "Assassination",
-     "why": "Finishers can give a free combo point"
+     "why": "Longer Slice and Dice for more uptime"
     },
     {
      "level": 52,
-     "talent": "Ruthlessness",
+     "talent": "Improved Slice and Dice",
      "tree": "Assassination",
-     "why": "Finishers can give a free combo point"
+     "why": "Longer Slice and Dice for more uptime"
     },
     {
      "level": 53,
@@ -623,21 +639,21 @@
     },
     {
      "level": 54,
-     "talent": "Improved Slice and Dice",
+     "talent": "Ruthlessness",
      "tree": "Assassination",
-     "why": "Longer Slice and Dice for more uptime"
+     "why": "Finishers can give a free combo point"
     },
     {
      "level": 55,
-     "talent": "Improved Slice and Dice",
+     "talent": "Ruthlessness",
      "tree": "Assassination",
-     "why": "Longer Slice and Dice for more uptime"
+     "why": "Finishers can give a free combo point"
     },
     {
      "level": 56,
-     "talent": "Improved Slice and Dice",
+     "talent": "Vigor",
      "tree": "Assassination",
-     "why": "Longer Slice and Dice for more uptime"
+     "why": "More maximum energy for bigger bursts"
     },
     {
      "level": 57,
@@ -647,9 +663,9 @@
     },
     {
      "level": 58,
-     "talent": "Vigor",
+     "talent": "Lethality",
      "tree": "Assassination",
-     "why": "More maximum energy for bigger bursts"
+     "why": "Needs Malice; bigger crits on Sinister Strike"
     },
     {
      "level": 59,
@@ -659,12 +675,12 @@
     },
     {
      "level": 60,
-     "talent": "Lethality",
+     "talent": "Cold Blood",
      "tree": "Assassination",
-     "why": "Needs Malice; bigger crits on Sinister Strike"
+     "why": "A sure crit on your next big hit or Eviscerate, the dip the guides aim for"
     }
    ],
-   "final_split": "15/36/0"
+   "final_split": "16/35/0"
   },
   {
    "id": "rogue-assassination-leveling",
@@ -680,10 +696,22 @@
     {
      "name": "Talents Forever (Rogue builds)",
      "url": "https://talentsforever.com/rogue/builds"
+    },
+    {
+     "name": "Method WoW Forever Rogue leveling guide",
+     "url": "https://www.method.gg/wow-forever/wow-forever-rogue-leveling-guide-and-talents"
+    },
+    {
+     "name": "Method WoW Forever Rogue leveling order (via Timesaver)",
+     "url": "https://timesaver.gg/tools/wow-forever/talent-calculator/rogue/assassination"
+    },
+    {
+     "name": "Kami Labs Assassination Rogue leveling 10-60 (Mobalytics order)",
+     "url": "https://kami-labs.fr/en/wow-forever/build-voleur-assassinat-leveling-wow-forever/"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-39 are the talentsforever.com Assassination leveling order (9-26% agree per bracket, low agreement). It has no agreed order after 39; levels 40-60 follow its 40-49 most-taken list in that order (Mutilate 97%, Coup de Grace 65%, Improved Poisons 49%, Opportunity 47%) and finish as the 35/11/5 Assassination build with Cold Blood on its builds page. A variant with more tags swaps Cold Blood for Efficient Strikes.",
+   "notes": "Levels 10-39 are the talentsforever.com Assassination leveling order (9-26% agree per bracket, low agreement). 40-60 follow its 40-49 most-taken list in that order (Mutilate 97%, Coup de Grace 65%, Improved Poisons 49%, Opportunity 47%) and finish as its PvE-tagged 35/11/5 Assassination build with Cold Blood (decoded from its link). Pass 2 (2026-11-30): confirmed, no change. Mobalytics (via Kami Labs, 34/12/5) and Method (via Timesaver, 31/16/4) also finish with Opportunity, Precision and Improved Poisons; Mobalytics also takes Mutilate in 40-49, while Method waits until 56. Method takes Puncturing Wounds for dagger users, as this build does. Both guides start with Remorseless Attacks at 10-11, which the talentsforever order skips; 10-39 is kept. talentsforever's top Assassination build (32/8/11) has no tags and looks PvP-leaning. Order stays derived.",
    "points": [
     {
      "level": 10,

@@ -20,10 +20,22 @@
     {
      "name": "Method WoW Forever Warrior leveling guide",
      "url": "https://www.method.gg/wow-forever/wow-forever-warrior-leveling-guide-and-talents"
+    },
+    {
+     "name": "Mobalytics WoW Forever Warrior leveling guide (order as shown in Kami Labs calculator)",
+     "url": "https://mobalytics.gg/wow-forever/classes/warrior-leveling-guide"
+    },
+    {
+     "name": "Kami Labs Protection Warrior levelling build (WoW Forever)",
+     "url": "https://kami-labs.fr/en/wow-forever/build-guerrier-protection-leveling-wow-forever/"
+    },
+    {
+     "name": "Warcraft Tavern WoW Forever Warrior leveling guide",
+     "url": "https://www.warcrafttavern.com/forever/guides/warrior-leveling/"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-39 are the talentsforever.com leveling order (24-34% of builds agree per bracket). It has no agreed order after 39; levels 40-60 follow its 40-49 most-taken list (Shield Slam 98%, Cruelty 69%, Improved Shield Wall 61%, Deflection 54%) and finish as its #1 level 60 build 7/5/39. Method takes Improved Thunder Clap and Improved Bloodrage before Improved Revenge.",
+   "notes": "Levels 10-39 are the talentsforever.com leveling order (24-34% of builds agree per bracket). Second pass: Mobalytics (via Kami Labs, 12 Nov 2026) and Warcraft Tavern both give full 10-60 Protection orders; both take Shield Slam at 40, Cruelty 41-45, Lingering Rage 46-50 and Enrage 51-55 (15 points in Fury), so 46-55 now follow them instead of Improved Shield Wall, Deflection and Anticipation. 56-60 use talentsforever's 40-49 most-taken picks (Improved Shield Wall 61%, Deflection 54%); the guides split here (Mobalytics Improved Rend and Deflection, Warcraft Tavern Anticipation and Deflection). Doubt: talentsforever players at 40-49 favour Improved Shield Wall and Deflection over Lingering Rage, and its #1 level 60 build is 7/5/39.",
    "points": [
     {
      "level": 10,
@@ -173,7 +185,7 @@
      "level": 34,
      "talent": "Improved Shield Wall",
      "tree": "Protection",
-     "why": "Longer Shield Wall for bad pulls"
+     "why": "Shield Wall comes back much sooner for bad pulls"
     },
     {
      "level": 35,
@@ -243,96 +255,96 @@
     },
     {
      "level": 46,
-     "talent": "Improved Shield Wall",
-     "tree": "Protection",
-     "why": "Second point for an even longer Shield Wall"
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
     },
     {
      "level": 47,
-     "talent": "Deflection",
-     "tree": "Arms",
-     "why": "Parry chance from Arms, cheap survival with spare points"
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
     },
     {
      "level": 48,
-     "talent": "Deflection",
-     "tree": "Arms",
-     "why": "Parry chance from Arms, cheap survival with spare points"
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
     },
     {
      "level": 49,
-     "talent": "Deflection",
-     "tree": "Arms",
-     "why": "Parry chance from Arms, cheap survival with spare points"
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
     },
     {
      "level": 50,
-     "talent": "Deflection",
-     "tree": "Arms",
-     "why": "Parry chance from Arms, cheap survival with spare points"
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
     },
     {
      "level": 51,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 52,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 53,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 54,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 55,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 56,
+     "talent": "Improved Shield Wall",
+     "tree": "Protection",
+     "why": "Shield Wall comes back much sooner for bad pulls"
+    },
+    {
+     "level": 57,
      "talent": "Deflection",
      "tree": "Arms",
      "why": "Parry chance from Arms, cheap survival with spare points"
     },
     {
-     "level": 52,
-     "talent": "Anticipation",
-     "tree": "Protection",
-     "why": "More Defense, so fewer hits land and crits drop off"
-    },
-    {
-     "level": 53,
-     "talent": "Anticipation",
-     "tree": "Protection",
-     "why": "More Defense, so fewer hits land and crits drop off"
-    },
-    {
-     "level": 54,
-     "talent": "Anticipation",
-     "tree": "Protection",
-     "why": "More Defense, so fewer hits land and crits drop off"
-    },
-    {
-     "level": 55,
-     "talent": "Anticipation",
-     "tree": "Protection",
-     "why": "More Defense, so fewer hits land and crits drop off"
-    },
-    {
-     "level": 56,
-     "talent": "Anticipation",
-     "tree": "Protection",
-     "why": "More Defense, so fewer hits land and crits drop off"
-    },
-    {
-     "level": 57,
-     "talent": "Improved Sunder Armor",
-     "tree": "Protection",
-     "why": "Cheaper Sunder for better threat on group pulls"
-    },
-    {
      "level": 58,
-     "talent": "Improved Sunder Armor",
-     "tree": "Protection",
-     "why": "Cheaper Sunder for better threat on group pulls"
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
     },
     {
      "level": 59,
-     "talent": "Improved Charge",
+     "talent": "Deflection",
      "tree": "Arms",
-     "why": "More Rage from Charge so pulls open with a burst"
+     "why": "Parry chance from Arms, cheap survival with spare points"
     },
     {
      "level": 60,
-     "talent": "Improved Charge",
+     "talent": "Deflection",
      "tree": "Arms",
-     "why": "More Rage from Charge so pulls open with a burst"
+     "why": "Parry chance from Arms, cheap survival with spare points"
     }
    ],
-   "final_split": "7/5/39"
+   "final_split": "4/15/32"
   },
   {
    "id": "warrior-arms-leveling",
@@ -352,10 +364,22 @@
     {
      "name": "Method WoW Forever Warrior leveling guide",
      "url": "https://www.method.gg/wow-forever/wow-forever-warrior-leveling-guide-and-talents"
+    },
+    {
+     "name": "Mobalytics WoW Forever Warrior leveling guide (order as shown in Kami Labs calculator)",
+     "url": "https://mobalytics.gg/wow-forever/classes/warrior-leveling-guide"
+    },
+    {
+     "name": "Kami Labs Arms Warrior levelling build (WoW Forever)",
+     "url": "https://kami-labs.fr/en/wow-forever/build-guerrier-armes-leveling-wow-forever/"
+    },
+    {
+     "name": "Warcraft Tavern WoW Forever Warrior leveling guide",
+     "url": "https://www.warcrafttavern.com/forever/guides/warrior-leveling/"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-39 are the talentsforever.com Arms leveling order (18-32% agree per bracket); 40-60 follow its 40-49 most-taken list (Mortal Strike 97%, Cruelty 96%, Unbridled Wrath 43%) and the #3 level 60 build 32/18/0 Fury side. Method lists Arms and Protection as its two leveling builds and also takes Enrage. That level 60 build skips Deflection and takes Improved Heroic Strike 3 and Spearing Strike instead.",
+   "notes": "Levels 10-39 are the talentsforever.com Arms leveling order (18-32% agree per bracket). Second pass: Mobalytics (via Kami Labs) and Warcraft Tavern give full 10-60 Arms orders (both 32/19/0, Deep Wounds at 20, Mortal Strike at 40); both confirm Mortal Strike, then Cruelty 5, Unbridled Wrath 5, Enrage 5 and Reckless Swings, as here. Changed 57-60: Improved Execute and Improved Heroic Strike are in neither guide, so they became Lingering Rage 3 (Warcraft Tavern takes 3, Mobalytics 2) and Piercing Howl (Mobalytics). Method agrees on Unbridled Wrath then Enrage. Doubt: both guides take Spearing Strike, Improved Charge and full Deflection where talentsforever's 10-39 order takes Improved Tactical Mastery and Anger Management; talentsforever's 40-49 data also shows Booming Voice at 27%.",
    "points": [
     {
      "level": 10,
@@ -607,64 +631,64 @@
      "level": 51,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Damage boost after being crit, up most of the time while leveling"
+     "why": "Getting hit often gives you 10% more damage, up most of the time while leveling"
     },
     {
      "level": 52,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Damage boost after being crit, up most of the time while leveling"
+     "why": "Getting hit often gives you 10% more damage, up most of the time while leveling"
     },
     {
      "level": 53,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Damage boost after being crit, up most of the time while leveling"
+     "why": "Getting hit often gives you 10% more damage, up most of the time while leveling"
     },
     {
      "level": 54,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Damage boost after being crit, up most of the time while leveling"
+     "why": "Getting hit often gives you 10% more damage, up most of the time while leveling"
     },
     {
      "level": 55,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Damage boost after being crit, up most of the time while leveling"
+     "why": "Getting hit often gives you 10% more damage, up most of the time while leveling"
     },
     {
      "level": 56,
      "talent": "Reckless Swings",
      "tree": "Fury",
-     "why": "Fury tier talent that adds damage"
+     "why": "A button that adds Rage to your next few swings"
     },
     {
      "level": 57,
-     "talent": "Improved Execute",
+     "talent": "Lingering Rage",
      "tree": "Fury",
-     "why": "Cheaper Execute to finish mobs quickly"
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
     },
     {
      "level": 58,
-     "talent": "Improved Execute",
+     "talent": "Lingering Rage",
      "tree": "Fury",
-     "why": "Cheaper Execute to finish mobs quickly"
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
     },
     {
      "level": 59,
-     "talent": "Improved Heroic Strike",
-     "tree": "Arms",
-     "why": "Cheaper Heroic Strike to dump spare Rage"
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
     },
     {
      "level": 60,
-     "talent": "Improved Heroic Strike",
-     "tree": "Arms",
-     "why": "Cheaper Heroic Strike to dump spare Rage"
+     "talent": "Piercing Howl",
+     "tree": "Fury",
+     "why": "Slows every mob around you, handy for runners and escapes"
     }
    ],
-   "final_split": "33/18/0"
+   "final_split": "31/20/0"
   },
   {
    "id": "warrior-fury-leveling",
@@ -680,10 +704,22 @@
     {
      "name": "Talents Forever (Warrior builds)",
      "url": "https://talentsforever.com/warrior/builds"
+    },
+    {
+     "name": "Warcraft Tavern WoW Forever Warrior leveling guide",
+     "url": "https://www.warcrafttavern.com/forever/guides/warrior-leveling/"
+    },
+    {
+     "name": "Mobalytics WoW Forever Warrior leveling guide (order as shown in Kami Labs calculator)",
+     "url": "https://mobalytics.gg/wow-forever/classes/warrior-leveling-guide"
+    },
+    {
+     "name": "Kami Labs Fury Warrior levelling build (WoW Forever)",
+     "url": "https://kami-labs.fr/en/wow-forever/build-guerrier-fureur-leveling-wow-forever/"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-29 are the talentsforever.com Fury leveling order (63.5% agree at 10-19, only 5.2% at 20-29). It has no agreed order after 29; levels 30-39 follow its 30-39 most-taken list (Blood Craze 92%, Enrage 84%, Death Wish 76%, Flurry 53%) and 40-60 finish as the Leveling-tagged Fury build 11/40/0 on its builds page. The most popular Fury level 60 build is 17/33/0, which skips Blood Craze and takes Arms talents instead.",
+   "notes": "Levels 10-29 are the talentsforever.com Fury leveling order (63.5% agree at 10-19, only 5.2% at 20-29); 30-39 are its 30-39 most-taken talents (Blood Craze 92%, Enrage 84%, Death Wish 76%, Flurry 53%). Second pass: Warcraft Tavern and Mobalytics (via Kami Labs) give full 10-60 Fury orders, both 11/40/0 with the same Fury talents as this build; Warcraft Tavern's final build is identical. They take Reckless Swings and Gore Drinker in the 20s-30s, so those moved up to 41-43 (were 43 and 48-49), and 46-60 now match Warcraft Tavern exactly (Improved Execute, Improved Berserker Rage, Deflection, Improved Charge before Improved Tactical Mastery, Anger Management last). Doubt: both guides take Enrage and Blood Craze at 20-24 and Furious Precision at 43-45, unlike talentsforever's weakly agreed 20-29 order (kept); Mobalytics takes Improved Overpower instead of Improved Charge.",
    "points": [
     {
      "level": 10,
@@ -821,31 +857,31 @@
      "level": 32,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+     "why": "Getting hit often gives you 10% more damage, which happens all the time while questing"
     },
     {
      "level": 33,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+     "why": "Getting hit often gives you 10% more damage, which happens all the time while questing"
     },
     {
      "level": 34,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+     "why": "Getting hit often gives you 10% more damage, which happens all the time while questing"
     },
     {
      "level": 35,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+     "why": "Getting hit often gives you 10% more damage, which happens all the time while questing"
     },
     {
      "level": 36,
      "talent": "Enrage",
      "tree": "Fury",
-     "why": "Getting hit often gives you a damage boost, which happens all the time while questing"
+     "why": "Getting hit often gives you 10% more damage, which happens all the time while questing"
     },
     {
      "level": 37,
@@ -873,57 +909,57 @@
     },
     {
      "level": 41,
-     "talent": "Improved Whirlwind",
+     "talent": "Reckless Swings",
      "tree": "Fury",
-     "why": "Whirlwind comes back sooner and hits harder, good on two or three mobs"
+     "why": "A button that adds Rage to your next few swings"
     },
     {
      "level": 42,
+     "talent": "Gore Drinker",
+     "tree": "Fury",
+     "why": "Your Rage cooldowns make the next swings heal you, more staying power"
+    },
+    {
+     "level": 43,
+     "talent": "Gore Drinker",
+     "tree": "Fury",
+     "why": "Your Rage cooldowns make the next swings heal you, more staying power"
+    },
+    {
+     "level": 44,
      "talent": "Improved Whirlwind",
      "tree": "Fury",
      "why": "Whirlwind comes back sooner and hits harder, good on two or three mobs"
     },
     {
-     "level": 43,
-     "talent": "Reckless Swings",
-     "tree": "Fury",
-     "why": "A button that tops up Rage over your next few swings"
-    },
-    {
-     "level": 44,
-     "talent": "Improved Execute",
-     "tree": "Fury",
-     "why": "Cheaper Execute so you finish mobs faster"
-    },
-    {
      "level": 45,
-     "talent": "Improved Execute",
+     "talent": "Improved Whirlwind",
      "tree": "Fury",
-     "why": "Cheaper Execute so you finish mobs faster"
+     "why": "Whirlwind comes back sooner and hits harder, good on two or three mobs"
     },
     {
      "level": 46,
-     "talent": "Improved Berserker Rage",
+     "talent": "Improved Execute",
      "tree": "Fury",
-     "why": "Berserker Rage gives instant Rage and breaks slows"
+     "why": "Cheaper Execute so you finish mobs faster"
     },
     {
      "level": 47,
+     "talent": "Improved Execute",
+     "tree": "Fury",
+     "why": "Cheaper Execute so you finish mobs faster"
+    },
+    {
+     "level": 48,
      "talent": "Improved Berserker Rage",
      "tree": "Fury",
      "why": "Berserker Rage gives instant Rage and breaks slows"
     },
     {
-     "level": 48,
-     "talent": "Gore Drinker",
-     "tree": "Fury",
-     "why": "Your Rage cooldowns make the next swings heal you, more staying power"
-    },
-    {
      "level": 49,
-     "talent": "Gore Drinker",
+     "talent": "Improved Berserker Rage",
      "tree": "Fury",
-     "why": "Your Rage cooldowns make the next swings heal you, more staying power"
+     "why": "Berserker Rage gives instant Rage and breaks slows"
     },
     {
      "level": 50,
@@ -957,15 +993,15 @@
     },
     {
      "level": 55,
-     "talent": "Improved Tactical Mastery",
+     "talent": "Improved Charge",
      "tree": "Arms",
-     "why": "Keep more Rage when you change stances"
+     "why": "More Rage from Charge so every pull opens with a burst"
     },
     {
      "level": 56,
-     "talent": "Improved Tactical Mastery",
+     "talent": "Improved Charge",
      "tree": "Arms",
-     "why": "Keep more Rage when you change stances"
+     "why": "More Rage from Charge so every pull opens with a burst"
     },
     {
      "level": 57,
@@ -975,15 +1011,15 @@
     },
     {
      "level": 58,
-     "talent": "Improved Charge",
+     "talent": "Improved Tactical Mastery",
      "tree": "Arms",
-     "why": "More Rage from Charge so every pull opens with a burst"
+     "why": "Keep more Rage when you change stances"
     },
     {
      "level": 59,
-     "talent": "Improved Charge",
+     "talent": "Improved Tactical Mastery",
      "tree": "Arms",
-     "why": "More Rage from Charge so every pull opens with a burst"
+     "why": "Keep more Rage when you change stances"
     },
     {
      "level": 60,

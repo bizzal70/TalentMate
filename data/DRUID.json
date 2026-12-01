@@ -333,8 +333,8 @@
    "id": "druid-balance-leveling",
    "name": "Balance leveling",
    "spec": "Balance",
-   "summary": "Ranged caster using Wrath, Starfire, Moonfire and Insect Swarm, ending in Moonkin Form, with Restoration points for mana and self-heals. Suits players who like to kill from range.",
-   "popularity": "33.8% of Druid leveling orders on talentsforever.com; final build is the site's top Leveling-tagged Balance build (31/0/20)",
+   "summary": "Ranged caster using Wrath, Starfire, Moonfire and Insect Swarm, with Eclipse and Moonkin Form at 40, then Restoration points for damage and mana. Suits players who like to kill from range.",
+   "popularity": "33.8% of Druid leveling orders on talentsforever.com lead in Balance",
    "sources": [
     {
      "name": "Talents Forever - Druid leveling",
@@ -347,10 +347,14 @@
     {
      "name": "Method - WoW Forever Druid leveling guide",
      "url": "https://www.method.gg/wow-forever/wow-forever-druid-leveling-guide-and-talents"
+    },
+    {
+     "name": "Talents Forever, Balance Druid builds",
+     "url": "https://talentsforever.com/druid/builds/balance"
     }
    ],
    "order": "derived",
-   "notes": "Levels 10-28 follow the talentsforever leveling order; the rest is derived from the 31/0/20 leveling build, because the site's level 30-49 Balance order was made on older trees (it lists the removed Moonfury). Dreamstate 5/5 is mainly the gate to Moonkin Form. Method calls Balance a weaker leveler than Feral.",
+   "notes": "Second pass (30 Nov 2026), rebuilt: levels 10-34 follow the talentsforever.com Balance order (13-35% agree per bracket) and 40-55 keep its later sequence (Moonkin Form, Improved Starfire, Nature's Focus, Naturalist, Reflection), a few levels earlier, which the first pass cut at 28 although its 29-34 picks (Vengeance 5/5, Nature's Grace, Eclipse) are all in the current trees and taken by 93%, 92% and 89% of Balance builds. Only the source's spare points are derived: Moonfury (removed) at 35-39 becomes Dreamstate 5/5, the gate to Moonkin Form, which therefore comes at 40 instead of 45; the 3 extra Improved Starfire ranks (now 2 max) and Subtlety 2/3 become Genesis 5/5 (73% of Balance builds) at 56-60. Ends 38/0/13: the most used Balance build (38/0/13) except Nature's Focus, which the leveling order takes, in place of Heart of the Wild. The first pass's 31/0/20 skipped Eclipse and 2 Vengeance ranks. Kami-Labs' Balance page uses old talents (Improved Wrath, Improved Moonfire) and was not used; Method gives priorities only and calls Feral the smoother leveler.",
    "points": [
     {
      "level": 10,
@@ -468,39 +472,39 @@
     },
     {
      "level": 29,
-     "talent": "Genesis",
+     "talent": "Vengeance",
      "tree": "Balance",
-     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (1/5)"
+     "why": "Arcane and Nature crits hit much harder (4/5)"
     },
     {
      "level": 30,
-     "talent": "Genesis",
+     "talent": "Vengeance",
      "tree": "Balance",
-     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (2/5)"
+     "why": "Arcane and Nature crits hit much harder (5/5)"
     },
     {
      "level": 31,
-     "talent": "Genesis",
-     "tree": "Balance",
-     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (3/5)"
-    },
-    {
-     "level": 32,
-     "talent": "Genesis",
-     "tree": "Balance",
-     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (4/5)"
-    },
-    {
-     "level": 33,
-     "talent": "Genesis",
-     "tree": "Balance",
-     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (5/5)"
-    },
-    {
-     "level": 34,
      "talent": "Nature's Grace",
      "tree": "Balance",
      "why": "Spell crits speed up your next casts"
+    },
+    {
+     "level": 32,
+     "talent": "Eclipse",
+     "tree": "Balance",
+     "why": "Wrath crits more and speeds up your next two Starfires, a strong Wrath-then-Starfire rhythm (1/3)"
+    },
+    {
+     "level": 33,
+     "talent": "Eclipse",
+     "tree": "Balance",
+     "why": "Wrath crits more and speeds up your next two Starfires, a strong Wrath-then-Starfire rhythm (2/3)"
+    },
+    {
+     "level": 34,
+     "talent": "Eclipse",
+     "tree": "Balance",
+     "why": "Wrath crits more and speeds up your next two Starfires, a strong Wrath-then-Starfire rhythm (3/3)"
     },
     {
      "level": 35,
@@ -540,123 +544,123 @@
     },
     {
      "level": 41,
-     "talent": "Heart of the Wild",
-     "tree": "Restoration",
-     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (1/5)"
+     "talent": "Improved Starfire",
+     "tree": "Balance",
+     "why": "Starfire can stun the target, so fewer hits land on you while you cast (1/2)"
     },
     {
      "level": 42,
-     "talent": "Heart of the Wild",
-     "tree": "Restoration",
-     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (2/5)"
+     "talent": "Improved Starfire",
+     "tree": "Balance",
+     "why": "Starfire can stun the target, so fewer hits land on you while you cast (2/2)"
     },
     {
      "level": 43,
-     "talent": "Heart of the Wild",
+     "talent": "Nature's Focus",
      "tree": "Restoration",
-     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (3/5)"
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (1/5)"
     },
     {
      "level": 44,
-     "talent": "Heart of the Wild",
+     "talent": "Nature's Focus",
      "tree": "Restoration",
-     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (4/5)"
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (2/5)"
     },
     {
      "level": 45,
-     "talent": "Heart of the Wild",
+     "talent": "Nature's Focus",
      "tree": "Restoration",
-     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (5/5)"
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (3/5)"
     },
     {
      "level": 46,
-     "talent": "Naturalist",
+     "talent": "Nature's Focus",
      "tree": "Restoration",
-     "why": "More damage on everything, plus faster Healing Touch (1/5)"
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (4/5)"
     },
     {
      "level": 47,
-     "talent": "Naturalist",
+     "talent": "Nature's Focus",
      "tree": "Restoration",
-     "why": "More damage on everything, plus faster Healing Touch (2/5)"
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (5/5)"
     },
     {
      "level": 48,
      "talent": "Naturalist",
      "tree": "Restoration",
-     "why": "More damage on everything, plus faster Healing Touch (3/5)"
+     "why": "More damage on everything, plus faster Healing Touch (1/5)"
     },
     {
      "level": 49,
      "talent": "Naturalist",
      "tree": "Restoration",
-     "why": "More damage on everything, plus faster Healing Touch (4/5)"
+     "why": "More damage on everything, plus faster Healing Touch (2/5)"
     },
     {
      "level": 50,
      "talent": "Naturalist",
      "tree": "Restoration",
-     "why": "More damage on everything, plus faster Healing Touch (5/5)"
+     "why": "More damage on everything, plus faster Healing Touch (3/5)"
     },
     {
      "level": 51,
-     "talent": "Reflection",
+     "talent": "Naturalist",
      "tree": "Restoration",
-     "why": "Keep part of your mana regen while casting (1/3)"
+     "why": "More damage on everything, plus faster Healing Touch (4/5)"
     },
     {
      "level": 52,
-     "talent": "Reflection",
+     "talent": "Naturalist",
      "tree": "Restoration",
-     "why": "Keep part of your mana regen while casting (2/3)"
+     "why": "More damage on everything, plus faster Healing Touch (5/5)"
     },
     {
      "level": 53,
      "talent": "Reflection",
      "tree": "Restoration",
-     "why": "Keep part of your mana regen while casting (3/3)"
+     "why": "Keep part of your mana regen while casting (1/3)"
     },
     {
      "level": 54,
-     "talent": "Gift of Nature",
+     "talent": "Reflection",
      "tree": "Restoration",
-     "why": "All heals stronger, good for self-healing between fights (1/5)"
+     "why": "Keep part of your mana regen while casting (2/3)"
     },
     {
      "level": 55,
-     "talent": "Gift of Nature",
+     "talent": "Reflection",
      "tree": "Restoration",
-     "why": "All heals stronger, good for self-healing between fights (2/5)"
+     "why": "Keep part of your mana regen while casting (3/3)"
     },
     {
      "level": 56,
-     "talent": "Bloom",
-     "tree": "Restoration",
-     "why": "Expiring Rejuvenation or Regrowth gives a bonus heal"
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Moonfire and Insect Swarm tick harder, as do your HoTs between fights (1/5)"
     },
     {
      "level": 57,
-     "talent": "Improved Rejuvenation",
-     "tree": "Restoration",
-     "why": "Stronger Rejuvenation for cheap self-healing (1/3)"
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Moonfire and Insect Swarm tick harder, as do your HoTs between fights (2/5)"
     },
     {
      "level": 58,
-     "talent": "Improved Rejuvenation",
-     "tree": "Restoration",
-     "why": "Stronger Rejuvenation for cheap self-healing (2/3)"
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Moonfire and Insect Swarm tick harder, as do your HoTs between fights (3/5)"
     },
     {
      "level": 59,
-     "talent": "Improved Rejuvenation",
-     "tree": "Restoration",
-     "why": "Stronger Rejuvenation for cheap self-healing (3/3)"
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Moonfire and Insect Swarm tick harder, as do your HoTs between fights (4/5)"
     },
     {
      "level": 60,
-     "talent": "Swiftmend",
-     "tree": "Restoration",
-     "why": "Instant heal that uses up a HoT, good for emergencies"
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Moonfire and Insect Swarm tick harder, as do your HoTs between fights (5/5)"
     }
    ]
   },

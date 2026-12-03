@@ -6,7 +6,7 @@ Talent advice for World of Warcraft: Forever. Pick a build for the class you're 
 
 1. Type **/tmate** (or click the minimap button). TalentMate shows one build for each of your class's three talent trees (for a Paladin: Holy, Protection, Retribution): what it suits, how popular it is, and where it comes from. Click **Choose**.
 2. The window shows your **next talent point**: the talent, its rank (for example rank 3 of 5), which tree, and a short reason. Below it, the next few points coming up.
-3. Spend the point in the game's talent window. TalentMate opens beside it (only with your talents, not the spellbook or professions) and moves on to the next point as you spend.
+3. Open your talents as always: TalentMate's window opens in place of the game's, with the three trees, your build and the next point. Place the next point, or all of them in your build's order, then press **Learn**. Nothing is final until then.
 
 When you level up, chat says where the new point goes. The minimap button shows a number while points are waiting. With more than one point waiting, the window lists every one of them in order.
 
@@ -16,13 +16,14 @@ When you level up, chat says where the new point goes. The minimap button shows 
 
 One leveling build for each talent tree of every class, from levels 10 to 60, chosen from the most popular in World of Warcraft: Forever community guides (talentsforever.com's leveling data and Method's Forever guides). Each point has its own reason, written for TalentMate. Each build lists its sources and the date they were checked; where a source didn't give the full order, the build says the rest was worked out from what most players take. Only Forever sources are used, never Classic.
 
-TalentMate follows what you've actually spent: if you took something else, it says so and carries on with the build from where you are. It never spends or resets points for you.
+TalentMate follows what you've actually spent: if you took something else, it says so and carries on with the build from where you are. It never learns or resets anything unless you press it.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `/tmate` | Your build, the next talent and why (or pick a build) |
+| `/tmate window` | TalentMate's own talent window, or the game's with the small advice window beside it |
 | `/tmate next` | The next talent, in chat |
 | `/tmate build` | Pick a different build |
 | `/tmate auto` | Open with your talent window on/off |

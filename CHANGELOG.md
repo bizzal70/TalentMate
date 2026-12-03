@@ -1,9 +1,10 @@
 # TalentMate
 
-## 1.0.0-test1
+## 1.0.0
 
-- A talent window of its own, in place of the game's: the three trees, your build, the next point and why, and learning, in one pane.
-- Place points one at a time or all in your build's order, undo, then Learn.
+- **A talent window of its own,** in place of the game's: the three trees, your build, the next point and why, and learning, in one window, for mouse, touch or controller.
+- **Place points** one at a time or all in your build's order, or pick any talent yourself. Nothing is final until you press Learn; close the window before that and the points are put back.
+- **The whole build to level 60,** one row per talent with the levels you get it at, and its talents marked on the trees.
 - With dual specialization, a build for each set.
 - The spellbook and other players' talents stay the game's. `/tmate window` brings the game's talent window back.
 

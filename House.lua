@@ -459,7 +459,7 @@ function H.PadAttach()
     local ok, err = pcall(manager.FrameShown, manager, frame)
     registered = ok
     H.padLog = ok and "registered" or ("failed: " .. tostring(err))
-    H.PadWide(H.sizeButton, H.gameButton, H.closeButton, H.bugButton, H.saveButton, H.groupButtons[1], H.groupButtons[2], H.useButton)
+    H.PadWide(H.sizeButton, H.gameButton, H.closeButton, H.groupButtons[1], H.groupButtons[2], H.useButton)
     H.PadRefresh(H.FirstTarget())
 end
 
@@ -790,12 +790,12 @@ events:SetScript("OnEvent", function(_, event, arg, arg2)
         H.NewGroup()
         H.dirty = true
     elseif event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN" then
-        -- For the test version: which call the game refused.
+        -- Kept for a bug report: which call the game refused.
         if arg == addonName then
             ns.db.blocked = type(ns.db.blocked) == "table" and ns.db.blocked or {}
             table.insert(ns.db.blocked, { date and date("%Y-%m-%d %H:%M") or "?", event, tostring(arg2), tostring(H.Current()) })
             while #ns.db.blocked > 20 do table.remove(ns.db.blocked, 1) end
-            if open then H.Say("The game blocked " .. tostring(arg2) .. ". (Noted for the bug report.)", true) end
+            if open then H.Say("The game didn't allow that.", true) end
         end
     elseif event == "DISPLAY_SIZE_CHANGED" or event == "UI_SCALE_CHANGED" then
         if open then H.Layout() end

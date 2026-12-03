@@ -18,3 +18,7 @@ Same as the other addons (see RangeShade's CLAUDE.md): no local `.git`, `python 
 - `Talents.lua` reads the character's talents from the trait system (C_Traits: config, tree, nodes, entry, definition name; the tree's groups are the three trees), else GetTalentInfo. Unverified in game (2026-11-30): `/tmate scan` shows what it read.
 - `Plan.lua`: step N of a build is done when the character has as many ranks in that talent as the build has given it by step N; the first step not done is the next point. Names matched ignoring case and punctuation, else a unique near spelling.
 - The game's talent window is watched (polled), never hooked or anchored to (gamepad mode blocks addons that touch Blizzard frames).
+
+## The window (1.0)
+
+`Tree.lua` reads and changes the trait config; `House.lua` is the shell, `HouseTree.lua` the trees, `HousePlan.lua` the build. The game's PlayerSpellsFrame waits see-through and is closed when it opens on your own talents out of combat; spellbook, inspecting and combat stay the game's. Points are staged, then committed by Learn. The test recorder (Debug.lua, tools/state.py) is on the branch `test-recorder`; `tests/run.py` fails when any of it is here. A `v*` tag uploads to CurseForge.

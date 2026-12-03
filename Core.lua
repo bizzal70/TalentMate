@@ -244,6 +244,7 @@ frame:SetScript("OnEvent", function(self, event, arg)
     if event == "ADDON_LOADED" then
         if arg ~= addonName then return end
         TalentMateDB = type(TalentMateDB) == "table" and TalentMateDB or {}
+        TalentMateDB.debugLog, TalentMateDB.debugState = nil, nil   -- left by the test versions
         TalentMateCharDB = type(TalentMateCharDB) == "table" and TalentMateCharDB or {}
         ns.db, ns.char = TalentMateDB, TalentMateCharDB
         for key, value in pairs(ACCOUNT_DEFAULTS) do

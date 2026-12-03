@@ -91,7 +91,7 @@ end
 ns.SourcesText = SourcesText
 
 -- How many of the class's levelers take this tree, as a number (or nil).
-local function Popularity(build)
+function ns.Popularity(build)
     return tonumber(tostring(build.popularity or ""):match("^%s*(%d+%.?%d*)%%"))
 end
 
@@ -144,8 +144,8 @@ local function ShowPicker(y)
         row.icon:SetTexture(capstone and capstone.icon or "Interface\\Icons\\INV_Misc_Book_09")
         row.name:SetText(build.spec)
         -- Short: how popular, and which is the most popular.
-        local share, top = Popularity(build), 0
-        for _, other in ipairs(builds) do top = math.max(top, Popularity(other) or 0) end
+        local share, top = ns.Popularity(build), 0
+        for _, other in ipairs(builds) do top = math.max(top, ns.Popularity(other) or 0) end
         local meta = share and ("%d%% of %s levelers"):format(math.floor(share + 0.5), ClassName()) or "Leveling build"
         if share and share == top then meta = meta .. "  ·  |cff50d050Most popular|r" end
         row.meta:SetText(meta)
@@ -463,7 +463,7 @@ local function Create()
     window.message:SetTextColor(TEXT_R, TEXT_G, TEXT_B)
 
     window.change = Button(window, 120, 26, "Change build", function()
-        ns.char.build = nil
+        ns.SetBuildID(nil)
         ns.RefreshWindow()
     end)
     window.auto = Button(window, 170, 26, "", function()

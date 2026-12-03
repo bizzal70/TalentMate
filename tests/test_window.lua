@@ -1,0 +1,219 @@
+-- The talent window (House*.lua) against a fake of the game's talent trees.
+local function check(cond, what) if not cond then error("CHECK FAILED: " .. what, 2) end; io.write("pass  ", what, "\n") end
+local function RunAfters() local list = AFTERS; AFTERS = {}; for _, fn in ipairs(list) do fn() end end
+
+LEVEL = 14
+UnitLevel = function() return LEVEL end
+UnitClass = function() return "Warlock", "WARLOCK", 9 end
+CreateFrame("Frame")
+getmetatable(UIParent).__index = getmetatable(UIParent).__index
+
+-- Three trees, made from what the Warlock builds name.
+local GROUPS = { { 1, "Affliction" }, { 2, "Demonology" }, { 3, "Destruction" } }
+local NODES, SET, STAGED, POINTS, ACTIVE, SETS = {}, { [1] = {}, [2] = {} }, {}, 5, 1, 1
+local commits, rollbacks, shutCommit, changeOK = 0, 0, false, true
+local function Cfg(group) return 100 + group end
+local function Rank(config, id) return (SET[config - 100][id] or 0) + (config == Cfg(ACTIVE) and STAGED[id] or 0) end
+local function StagedCount() local n = 0; for _, v in pairs(STAGED) do n = n + v end return n end
+local function Spent(config, group) local n = 0; for id, node in pairs(NODES) do if node.group == group then n = n + Rank(config, id) end end return n end
+local function Open(config, node)
+    if Spent(config, node.group) < (node.row - 1) * 5 then return false end
+    return true
+end
+C_Traits = {
+    GetConfigInfo = function(id) return { ID = id, treeIDs = { 9 } } end,
+    GetTreeNodes = function() local list = {}; for id in pairs(NODES) do list[#list + 1] = id end table.sort(list); return list end,
+    GetGroupDisplayInfoByTreeID = function() local list = {}; for i, g in ipairs(GROUPS) do list[i] = { groupID = g[1], displayName = g[2], icon = 1, orderIndex = i } end return list end,
+    GetNodeInfo = function(config, id)
+        local node = NODES[id]
+        local rank = Rank(config, id)
+        return { ID = id, isVisible = true, posX = node.group * 3000 + node.col * 600, posY = node.row * 600, entryIDs = { id }, currentRank = rank, activeRank = rank,
+            maxRanks = node.max, groupIDs = { node.group }, canPurchaseRank = rank < node.max and Open(config, node) and POINTS > StagedCount(), isAvailable = Open(config, node),
+            meetsEdgeRequirements = true, visibleEdges = node.edge and { { targetNode = node.edge, isActive = false } } or {}, conditionIDs = node.row > 1 and { node.group * 100 + node.row } or {} }
+    end,
+    GetEntryInfo = function(_, id) return { definitionID = id } end,
+    GetDefinitionInfo = function(id) return { spellID = id } end,
+    GetConditionInfo = function(config, cond)
+        local group, row = math.floor(cond / 100), cond % 100
+        local needs = (row - 1) * 5 - Spent(config, group)
+        return { isMet = needs <= 0, isGate = true, spentAmountRequired = needs }
+    end,
+    GetTreeCurrencyInfo = function(config) return { { traitCurrencyID = 1, quantity = config == Cfg(ACTIVE) and POINTS - StagedCount() or 0, spent = 0 } } end,
+    ConfigHasStagedChanges = function(config) return config == Cfg(ACTIVE) and StagedCount() > 0 end,
+    PurchaseRank = function(config, id)
+        assert(config == Cfg(ACTIVE))
+        if not C_Traits.GetNodeInfo(config, id).canPurchaseRank then return false end
+        STAGED[id] = (STAGED[id] or 0) + 1
+        Fire("TRAIT_NODE_CHANGED", id); Fire("TRAIT_CONFIG_UPDATED", config)
+        return true
+    end,
+    RefundRank = function(_, id) if (STAGED[id] or 0) <= 0 then return false end STAGED[id] = STAGED[id] - 1; if STAGED[id] == 0 then STAGED[id] = nil end Fire("TRAIT_NODE_CHANGED", id) return true end,
+    RollbackConfig = function() rollbacks = rollbacks + 1; STAGED = {}; return true end,
+}
+local function Finish()
+    for id, n in pairs(STAGED) do SET[ACTIVE][id] = (SET[ACTIVE][id] or 0) + n end
+    POINTS = POINTS - StagedCount(); STAGED = {}
+    Fire("TRAIT_CONFIG_UPDATED", Cfg(ACTIVE))
+end
+C_ClassTalents = {
+    GetActiveConfigID = function() return Cfg(ACTIVE) end,
+    CanChangeTalents = function() if changeOK then return true, true end return false, false, "You can't do that here." end,
+    CommitConfig = function() commits = commits + 1; return not shutCommit end,
+}
+C_SpecializationInfo = { GetActiveSpecGroup = function() return ACTIVE end, GetCombatConfigIDForSpecGroup = function(g) return Cfg(g) end,
+    SetActiveSpecGroup = function(g) ACTIVE = g; Fire("ACTIVE_TALENT_GROUP_CHANGED", g) end }
+GetNumSpecGroups = function() return SETS end
+local names = {}
+C_Spell = { GetSpellName = function(id) return names[id] end, GetSpellTexture = function() return 5 end }
+local function Game(name)
+    local f = CreateFrame("Frame", name)
+    f.__shown = false
+    f.SetAlpha = function(self, a) self.alpha = a end
+    return f
+end
+
+ADDON_VERSION = "1.0.0-test1"
+local ns = LoadAddon(ADDON_DIR, "TalentMate")
+local H = ns.H
+do
+    local id, seen = 0, {}
+    for _, build in ipairs(ns.BUILDS.WARLOCK) do
+        for _, point in ipairs(build.points) do
+            if not seen[point.talent] then
+                seen[point.talent] = true
+                id = id + 1
+                local group
+                for _, g in ipairs(GROUPS) do if g[2] == point.tree then group = g[1] end end
+                names[id] = point.talent
+                NODES[id] = { group = group, col = id % 4, row = math.max(1, math.floor((point.level - 10) / 5) + 1), max = tonumber(point.max) or 5 }
+            end
+        end
+    end
+end
+Fire("ADDON_LOADED", "TalentMate")
+Fire("PLAYER_LOGIN")
+RunAfters()
+
+-- The game's window: never seen on your own talents; the spellbook is.
+PlayerSpellsFrame = Game("PlayerSpellsFrame")
+PlayerSpellsFrame.TalentsFrame, PlayerSpellsFrame.SpellBookFrame = Game(), Game()
+PlayerSpellsFrame.inspectUnit, PlayerSpellsFrame.inspectString = false, false
+local hidden = 0
+HideUIPanel = function(f) hidden = hidden + 1; f.__shown = false end
+Fire("ADDON_LOADED", "Blizzard_PlayerSpells")
+check(PlayerSpellsFrame.alpha == 0, "the game's window waits see-through")
+PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = true, true
+H.WatchGame()
+check(PlayerSpellsFrame.alpha == 1 and hidden == 0 and not H.Frame(), "the spellbook shows as ever")
+PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = false, false
+H.WatchGame()
+check(PlayerSpellsFrame.alpha == 0, "and see-through again once closed")
+local function PressN() PlayerSpellsFrame.__shown, PlayerSpellsFrame.TalentsFrame.__shown = true, true; H.WatchGame() end
+PressN()
+check(hidden == 1 and not PlayerSpellsFrame:IsShown() and PlayerSpellsFrame.alpha == 0 and H.Frame():IsShown(), "the talents key opens this window instead, the game's never seen")
+PressN()
+check(not H.Frame():IsShown(), "and pressed again closes it")
+IN_COMBAT = true
+PressN()
+check(PlayerSpellsFrame:IsShown() and PlayerSpellsFrame.alpha == 1 and not H.Frame():IsShown(), "in combat the game's own window opens")
+IN_COMBAT = false
+PlayerSpellsFrame.__shown = false
+H.WatchGame()
+PlayerSpellsFrame.inspectUnit = "target"
+PressN()
+check(PlayerSpellsFrame:IsShown() and PlayerSpellsFrame.alpha == 1 and not H.Frame():IsShown(), "another player's talents stay in the game's window")
+PlayerSpellsFrame.inspectUnit, PlayerSpellsFrame.__shown = false, false
+H.WatchGame()
+H.UseGame()
+PressN()
+check(PlayerSpellsFrame:IsShown() and not H.Frame():IsShown(), "Game's window: the game's opens, that once")
+PlayerSpellsFrame.__shown = false
+H.WatchGame()
+PressN()
+check(H.Frame():IsShown(), "and this one the time after")
+
+-- No build yet: the builds to pick from.
+check(H.picking and H.Current() == "builds" and H.FirstBuild(), "with no build, the builds to pick from")
+local demo
+for _, build in ipairs(ns.BUILDS.WARLOCK) do if build.spec == "Demonology" then demo = build end end
+H.PickBuild(demo.id)
+check(not H.picking and ns.BuildID() == demo.id and H.Current() == "plan", "picking one follows it")
+local tree = H.Tree()
+check(#tree.trees == 3 and tree.unspent == 5, "three trees, five points to spend")
+
+-- Placing, undoing, learning.
+local function IdOf(name) for id, n in pairs(names) do if n == name then return id end end end
+local first = IdOf(demo.points[1].talent)
+H.TakeNext(false)
+check(STAGED[first] == 1 and #H.placed == 1 and H.Tree().unspent == 4, "place the next point: " .. names[first])
+H.PressNode(H.Tree().byID[first])
+check(STAGED[first] == 2 and #H.placed == 2, "pressing a talent places a point")
+H.PutBackNode(H.Tree().byID[first])
+check(STAGED[first] == 1 and #H.placed == 1, "right-click puts one back")
+H.TakeNext(true)
+check(StagedCount() == 5 and #H.placed == 5 and H.Tree().unspent == 0, "place all: five, in the build's order")
+H.UndoLast()
+check(StagedCount() == 4, "undo last")
+H.UndoAll()
+check(StagedCount() == 0 and #H.placed == 0 and rollbacks == 1, "undo all")
+local deep
+for id, node in pairs(NODES) do if node.row > 1 then deep = id end end
+H.PressNode(H.Tree().byID[deep])
+check(StagedCount() == 0 and ns.WhyNot(H.Tree(), H.Tree().byID[deep]):find("more point", 1, true), "a talent further down says what it needs: " .. ns.WhyNot(H.Tree(), H.Tree().byID[deep]))
+H.TakeNext(true)
+local before = ns.char.lastSpent
+RunAfters()
+check(ns.char.lastSpent == before and not ns.char.respec, "placed points aren't noted as spent")
+H.Learn()
+check(commits == 1 and H.Learning(), "learn asks the game once")
+H.Learn()
+check(commits == 1, "and not again while it answers")
+H.PressNode(H.Tree().byID[first])
+check(StagedCount() == 5, "nothing is placed meanwhile")
+Finish()
+check(not H.Learning() and #H.placed == 0, "learned")
+H.Refresh()
+check(H.Tree().unspent == 0 and not H.Tree().staged, "none left")
+RunAfters()
+
+-- Stopped by moving.
+POINTS = 2
+H.Refresh()
+H.TakeNext(false)
+H.Learn()
+Fire("CONFIG_COMMIT_FAILED", 101)
+check(not H.Learning() and #H.placed == 1 and StagedCount() == 1, "stopped: the point is still placed")
+
+-- Closed without learning: put back.
+local said = #PRINTED
+H.Close()
+H.Frame().__scripts.OnHide(H.Frame())
+check(StagedCount() == 0 and #H.placed == 0 and PRINTED[#PRINTED]:find("put back", 1, true) and #PRINTED == said + 1, "closed with a point placed: put back, and says so")
+RunAfters()
+check(not ns.char.respec, "which isn't a respec")
+
+-- Not now.
+H.Open()
+changeOK = false
+H.TakeNext(false)
+check(StagedCount() == 0, "nothing placed where talents can't be changed")
+changeOK = true
+
+-- Two sets of talents.
+SETS = 2
+H.Refresh()
+H.ShowGroup(2)
+check(H.group == 2 and not H.Active() and H.picking, "the second set: only looked at, with its own build to pick")
+H.PickBuild(ns.BUILDS.WARLOCK[1].id)
+check(ns.BuildID(2) == ns.BUILDS.WARLOCK[1].id and ns.BuildID(1) == demo.id, "a build each")
+H.TakeNext(false)
+check(StagedCount() == 0, "nothing is placed in a set not in use")
+H.UseSet()
+check(ACTIVE == 2 and H.Active() and ns.ChosenBuild().id == ns.BUILDS.WARLOCK[1].id, "use this set changes to it")
+check(#H.Sections() == 4, "LB and RB: three trees and the build")
+
+-- Off: the small window beside the game's, as before.
+SlashCmdList.TALENTMATE("window")
+PressN()
+check(PlayerSpellsFrame:IsShown() and not H.Wanted(), "/tmate window: the game's talent window is back")
+check(#(TalentMateDB.errorLog or {}) == 0, "no errors: " .. tostring(TalentMateDB.errorLog and TalentMateDB.errorLog[1] and (TalentMateDB.errorLog[1].text or TalentMateDB.errorLog[1].message or TalentMateDB.errorLog[1][1])))

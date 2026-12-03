@@ -14,16 +14,25 @@ import lupa.lua51 as lua51
 TESTS = pathlib.Path(__file__).resolve().parent
 ADDON = TESTS.parent   # the addon's files sit at the top of the project
 
-lua = lua51.LuaRuntime(unpack_returned_tuples=True)
-lua.globals().ADDON_DIR = ADDON.as_posix()
-lua.execute((TESTS / "wow_stub.lua").read_text(encoding="utf-8"))
-try:
-    lua.execute((TESTS / "test_talentmate.lua").read_text(encoding="utf-8"))
-    print("test_talentmate.lua: ALL PASSED")
-except Exception as error:
-    print(f"test_talentmate.lua: ERROR: {error}")
-    sys.exit(1)
+for name in ("test_talentmate.lua", "test_window.lua"):
+    lua = lua51.LuaRuntime(unpack_returned_tuples=True)
+    lua.globals().ADDON_DIR = ADDON.as_posix()
+    lua.execute((TESTS / "wow_stub.lua").read_text(encoding="utf-8"))
+    try:
+        lua.execute((TESTS / name).read_text(encoding="utf-8"))
+        lua.execute("io.stdout:flush()")
+        print(f"{name}: ALL PASSED")
+    except Exception as error:
+        lua.execute("io.stdout:flush()")
+        print(f"{name}: ERROR: {error}")
+        sys.exit(1)
 
+# The test builds' recorder must not go out to the public.
+_toc = [line.strip() for line in (ADDON / "TalentMate.toc").read_text(encoding="utf-8").splitlines()]
+_version = next(line.split(":", 1)[1].strip() for line in _toc if line.startswith("## Version:"))
+if "Debug.lua" in _toc and "test" not in _version:
+    print(f"Debug.lua is still in the TOC of {_version}: put a # in front of it for a public release.")
+    sys.exit(1)
 
 # Texture paths in Lua strings need doubled backslashes ("Interface\\Icons\\X").
 # Lua drops a single backslash without an error, so the path breaks and the

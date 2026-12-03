@@ -2,7 +2,7 @@
 ## Title: TalentMate
 ## Notes: Pick a talent build for your class, made from World of Warcraft: Forever community guides, and see which talent to take with each new point, and why. Type /tmate.
 ## Author: bizzal70
-## Version: 0.2.4
+## Version: 1.0.0-test1
 ## SavedVariables: TalentMateDB
 ## SavedVariablesPerCharacter: TalentMateCharDB
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
@@ -13,7 +13,13 @@ ErrorLog.lua
 Talents.lua
 Plan.lua
 Builds.lua
+Tree.lua
 Core.lua
 Window.lua
 Toast.lua
 MinimapButton.lua
+House.lua
+HouseTree.lua
+HousePlan.lua
+# The test builds' recorder: put a # in front of it for a public release.
+Debug.lua

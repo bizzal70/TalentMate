@@ -26,7 +26,7 @@ function ns.Plain(name)
     return (tostring(name or ""):lower():gsub("%(%s*rank%s*%d+%s*%)", ""):gsub("[^%w]", ""))
 end
 
-local function SpellName(spellID)
+function ns.SpellName(spellID)
     if not spellID then return nil end
     if C_Spell and C_Spell.GetSpellName then
         local ok, name = pcall(C_Spell.GetSpellName, spellID)
@@ -38,13 +38,13 @@ local function SpellName(spellID)
     end
 end
 
-local function SpellIcon(spellID)
+function ns.SpellIcon(spellID)
     if not (spellID and C_Spell and C_Spell.GetSpellTexture) then return nil end
     local ok, icon = pcall(C_Spell.GetSpellTexture, spellID)
     if ok and icon then return icon end
 end
 
-local function ActiveConfig()
+function ns.ActiveConfig()
     if not (C_ClassTalents and C_ClassTalents.GetActiveConfigID) then return nil end
     local ok, configID = pcall(C_ClassTalents.GetActiveConfigID)
     if ok and configID then return configID end
@@ -56,10 +56,10 @@ local function ActiveConfig()
     end
 end
 
-local function FromTraits()
+local function FromTraits(configID)
     if not (C_Traits and C_Traits.GetConfigInfo and C_Traits.GetTreeNodes and C_Traits.GetNodeInfo
         and C_Traits.GetEntryInfo and C_Traits.GetDefinitionInfo) then return nil end
-    local configID = ActiveConfig()
+    configID = configID or ns.ActiveConfig()
     if not configID then return nil end
     local ok, result = pcall(function()
         local config = C_Traits.GetConfigInfo(configID)
@@ -81,16 +81,16 @@ local function FromTraits()
                 local entry = entryID and C_Traits.GetEntryInfo(configID, entryID)
                 local definition = entry and entry.definitionID and C_Traits.GetDefinitionInfo(entry.definitionID)
                 local name = definition and ((Usable(definition.overrideName) and definition.overrideName ~= "" and definition.overrideName)
-                    or SpellName(definition.spellID))
+                    or ns.SpellName(definition.spellID))
                 if name then
                     local tree
                     for _, groupID in ipairs(node.groupIDs or {}) do tree = tree or groupTree[groupID] end
                     list[#list + 1] = {
                         name = name, tree = tree,
-                        rank = tonumber(node.activeRank or node.currentRank) or 0,
+                        rank = tonumber(node.currentRank or node.activeRank) or 0,
                         max = tonumber(node.maxRanks) or 1,
                         nodeID = nodeID,
-                        icon = (Usable(definition.overrideIcon) and definition.overrideIcon) or SpellIcon(definition.spellID),
+                        icon = (Usable(definition.overrideIcon) and definition.overrideIcon) or ns.SpellIcon(definition.spellID),
                     }
                 end
             end
@@ -133,8 +133,9 @@ local function FromTalentInfo()
     if ok then return result end
 end
 
-function ns.ReadTalents()
-    local talents = FromTraits() or FromTalentInfo() or { trees = {}, list = {} }
+-- configID: a set of talents not in use (dual spec), else the one in use.
+function ns.ReadTalents(configID)
+    local talents = FromTraits(configID) or FromTalentInfo() or { trees = {}, list = {} }
     talents.byName, talents.spent = {}, 0
     for _, entry in ipairs(talents.list) do
         talents.byName[ns.Plain(entry.name)] = entry

@@ -139,9 +139,19 @@ function ns.IconText(icon, size)
 end
 
 -- The build this character follows, if any (saved per character).
-function ns.ChosenBuild()
-    if not (ns.char and ns.char.build) then return nil end
-    return ns.FindBuild(ns.Class(), ns.char.build)
+-- group: which of the two talent sets (dual spec), else the one in use.
+local function Key(group)
+    return (group or ns.ActiveGroup()) == 2 and "build2" or "build"
+end
+function ns.BuildID(group)
+    return ns.char and ns.char[Key(group)]
+end
+function ns.SetBuildID(id, group)
+    ns.char[Key(group)] = id
+end
+function ns.ChosenBuild(group)
+    local id = ns.BuildID(group)
+    return id and ns.FindBuild(ns.Class(), id) or nil
 end
 
 function ns.Class()

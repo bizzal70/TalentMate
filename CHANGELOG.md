@@ -1,5 +1,12 @@
 # TalentMate
 
+## 1.0.0-test1
+
+- A talent window of its own, in place of the game's: the three trees, your build, the next point and why, and learning, in one pane.
+- Place points one at a time or all in your build's order, undo, then Learn.
+- With dual specialization, a build for each set.
+- The spellbook and other players' talents stay the game's. `/tmate window` brings the game's talent window back.
+
 ## 0.2.4
 
 - **On CurseForge:** the first upload.

@@ -4,7 +4,7 @@ local addonName, ns = ...
 -- Forever community guides (Builds.lua), and see which talent to take with
 -- each new point, and why.
 
-local ACCOUNT_DEFAULTS = { minimapButton = true, minimapAngle = 2.2, autoShow = true, levelUpTell = true, toast = true }
+local ACCOUNT_DEFAULTS = { house = true, houseSize = "auto", minimapButton = true, minimapAngle = 2.2, autoShow = true, levelUpTell = true, toast = true }
 
 function ns.Print(text)
     print("|cffd9a066TalentMate|r: " .. tostring(text))
@@ -17,7 +17,7 @@ end
 ns.Refresh = Refresh
 
 function ns.ChooseBuild(id)
-    ns.char.build = id
+    ns.SetBuildID(id)
     local build = ns.ChosenBuild()
     if build then
         local advice = ns.Now()
@@ -28,7 +28,7 @@ end
 
 -- Chat after a level up with a point to spend (and once at login).
 local function TellNext(why)
-    if not (ns.db.levelUpTell and ns.char.build) then return end
+    if not (ns.db.levelUpTell and ns.BuildID()) then return end
     local advice, build = ns.Now()
     if not (advice and advice.next and (advice.unspent or 0) > 0) then return end
     ns.Print(("%s: put it in %s Type /tmate for the plan."):format(why, ns.NextLine(advice)))
@@ -46,6 +46,8 @@ end
 local settled = false
 function ns.WatchRespec(event)
     if not (ns.char and settled) then return end
+    -- Points placed but not learned (and put back) aren't a reset.
+    if ns.HasStaged() then return end
     local talents = ns.ReadTalents()
     if not talents.source then return end
     local before = ns.char.lastSpent
@@ -130,8 +132,14 @@ SlashCmdList.TALENTMATE = function(message)
         if not build then ns.Print("Pick a build first: type /tmate.") return end
         ns.Print("Next point: " .. ns.NextLine(advice))
     elseif command == "build" then
-        ns.char.build = nil
+        ns.SetBuildID(nil)
         ns.ShowWindow()
+    elseif command == "window" then
+        ns.db.house = ns.db.house == false
+        ns.Print(ns.db.house and "TalentMate's own talent window is on." or "The game's talent window is back, with TalentMate beside it.")
+        if not ns.db.house and ns.H then ns.H.Close() end
+    elseif command == "debug" then
+        ns.Print(ns.H.Info())
     elseif command == "frames" then
         ns.FramesReport()
     elseif command == "scan" then
@@ -155,6 +163,7 @@ SlashCmdList.TALENTMATE = function(message)
         ns.ErrorCommand(rest)
     else
         ns.Print("/tmate - your build, the next talent to take and why")
+        ns.Print("/tmate window - TalentMate's talent window, or the game's")
         ns.Print("/tmate next - the next talent, in chat")
         ns.Print("/tmate build - pick a different build")
         ns.Print("/tmate auto - open with your talent window on/off")
@@ -221,7 +230,7 @@ watcher:SetScript("OnUpdate", function(_, elapsed)
     if sinceCheck < 0.25 or not ns.db then return end
     sinceCheck = 0
     local shown = ns.TalentFrameShown()
-    if shown and not wasShown and ns.db.autoShow and ns.char.build then
+    if shown and not wasShown and ns.db.autoShow and ns.BuildID() then
         ns.ShowWindow(true)
     elseif not shown and wasShown then
         ns.HideIfAutoOpened()
@@ -248,7 +257,7 @@ frame:SetScript("OnEvent", function(self, event, arg)
     elseif event == "PLAYER_LOGIN" then
         C_Timer.After(4, function()
             ns.Settle()
-            if not ns.char.build and #ns.BuildsFor(ns.Class()) > 0 and not ns.db.welcomed then
+            if not ns.BuildID() and #ns.BuildsFor(ns.Class()) > 0 and not ns.db.welcomed then
                 ns.db.welcomed = true
                 ns.Print("Pick a talent build for your class and TalentMate says which talent to take with each point, and why. Type /tmate.")
             end

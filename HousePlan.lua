@@ -169,6 +169,7 @@ function H.BuildPlan(body)
         tip = function(step, row) H.Tip(row, function(tip)
             tip:SetText(step.talent)
             tip:AddLine((step.tree or "?") .. " tree", 0.85, 0.65, 0.4)
+            tip:AddLine(step.when, 1, 0.82, 0.3)
             if step.why then tip:AddLine(step.why, R, G, B, true) end
         end) end,
     })
@@ -254,18 +255,8 @@ local function RefreshAdvice(tree, advice, build, talents)
     card:SetSize(WIDTH, height)
     y = y - height - 10
 
-    local rows = {}
-    if unspent >= 2 then
-        for index, group in ipairs(ns.Grouped(advice.todo)) do
-            rows[#rows + 1] = { lead = index .. ".", talent = group.talent, tree = group.tree, icon = group.icon,
-                rank = (group.from == group.to and group.to or (group.from .. "-" .. group.to)) .. "/" .. tostring(group.max or "?") }
-        end
-    else
-        for _, one in ipairs(advice.upcoming) do
-            rows[#rows + 1] = { lead = "Lv " .. one.level, talent = one.talent, tree = one.tree, icon = one.icon, why = one.why, rank = one.rank .. "/" .. tostring(one.max or "?") }
-        end
-    end
-    plan.heading:SetText(unspent >= 2 and "Spend now, in this order" or "Coming up")
+    local rows = ns.Path(advice, unspent, UnitLevel("player"))
+    plan.heading:SetText("The rest of the build, in order")
     plan.heading:ClearAllPoints()
     plan.heading:SetPoint("TOPLEFT", 12, y)
     y = y - 20
@@ -306,7 +297,7 @@ local function RefreshAdvice(tree, advice, build, talents)
     plan.list.frame:ClearAllPoints()
     plan.list.frame:SetPoint("TOPLEFT", 12, y)
     plan.list.frame:SetPoint("BOTTOMRIGHT", -12, bottom)
-    plan.list:SetItems(rows, "Nothing after this one.", true)
+    plan.list:SetItems(rows, "Every point of it is spent.", true)
 end
 
 function H.RefreshPlan(tree, advice, build, talents)

@@ -112,6 +112,35 @@ function ns.Grouped(steps)
     return groups
 end
 
+-- Every point still to come, one row per talent in a row: when you get it
+-- (from your own level, so points outside the build push it back), and which
+-- ranks. { lead, when, talent, tree, icon, why, rank }
+local LAST = 60
+function ns.Path(advice, unspent, level)
+    unspent, level = tonumber(unspent) or 0, math.max(9, tonumber(level) or 9)
+    local groups, last = {}, nil
+    for index, step in ipairs({ advice.next, unpack(advice.upcoming) }) do
+        local now = index <= unspent
+        local at = not now and level + index - unspent or nil
+        local late = at and at > LAST or false
+        if last and last.talent == step.talent and step.rank == last.to + 1 and last.now == now and last.late == late then
+            last.to, last.untilLevel = step.rank, at
+        else
+            last = { talent = step.talent, tree = step.tree, icon = step.icon, why = step.why, max = step.max,
+                from = step.rank, to = step.rank, now = now, late = late, level = at, untilLevel = at }
+            groups[#groups + 1] = last
+        end
+    end
+    for _, group in ipairs(groups) do
+        local span = group.level and (group.level == group.untilLevel and tostring(group.level) or group.level .. "-" .. group.untilLevel)
+        group.lead = group.now and "Now" or (group.late and "Past 60" or "Lv " .. span)
+        group.when = group.now and "You can take this now." or (group.late and "Won't fit by level 60: points went outside the build."
+            or (group.level == group.untilLevel and "At level " or "At levels ") .. span:gsub("-", " to ") .. ".")
+        group.rank = (group.from == group.to and group.to or (group.from .. "-" .. group.to)) .. "/" .. tostring(group.max or "?")
+    end
+    return groups
+end
+
 -- Points per tree: what's spent now, and what the build puts there in all.
 -- { { tree, have, plan } } in the build's tree order.
 function ns.TreeSplit(build, talents)

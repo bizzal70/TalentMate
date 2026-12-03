@@ -22,7 +22,7 @@ function H.Active() return H.group == ns.ActiveGroup() end
 function H.Learning() return learning ~= nil end
 local function Forget() for i = #placed, 1, -1 do placed[i] = nil end end
 
-local GREEN, GOLD, GREY, BLUE = { 0.35, 0.85, 0.35 }, { 0.95, 0.75, 0.25 }, { 0.32, 0.30, 0.28 }, { 0.35, 0.65, 1 }
+local GREEN, GOLD, GREY, BLUE, COPPER = { 0.35, 0.85, 0.35 }, { 0.95, 0.75, 0.25 }, { 0.32, 0.30, 0.28 }, { 0.35, 0.65, 1 }, { 0.72, 0.46, 0.22 }
 
 -- What the build wants of each talent, by its plain name: { ranks, from, to }
 local wanted, nextKey = {}, nil
@@ -48,9 +48,9 @@ end
 local function NodeTip(button)
     local node = button.node
     H.Tip(button, function(tip)
-        local ok = node.entryID and tip.SetTraitEntry and pcall(tip.SetTraitEntry, tip, node.entryID, math.max(1, node.rank))
-        if not ok and node.spellID and tip.SetSpellByID then ok = pcall(tip.SetSpellByID, tip, node.spellID) end
-        if not ok then tip:SetText(node.name) end
+        -- The game's own talent text starts at "Passive": the name goes above it.
+        tip:SetText(node.name)
+        if node.entryID and tip.AppendInfo then pcall(tip.AppendInfo, tip, "GetTraitEntry", node.entryID, math.max(1, node.rank)) end
         tip:AddLine(("Rank %d of %d"):format(node.rank, node.max), 1, 0.82, 0.3)
         if node.rank > 0 and node.rank < node.max and tip.AppendInfo then
             tip:AddLine("Next rank:", 0.6, 0.9, 0.6)
@@ -223,20 +223,22 @@ local function Paint()
             local new = node.rank - (base and base[node.id] or node.rank)
             local can = node.can and tree.unspent > 0 and H.Active()
             button.icon:SetTexture(node.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
-            button.icon:SetDesaturated(node.rank == 0 and not can)
+            button.icon:SetDesaturated(node.rank == 0 and not can and not wanted[ns.Plain(node.name)])
             if new > 0 then button.border(BLUE, 3)
             elseif node.rank >= node.max then button.border(GOLD, 2)
             elseif can then button.border(GREEN, 2)
             elseif node.rank > 0 then button.border(GOLD, 1)
+            elseif wanted[ns.Plain(node.name)] then button.border(COPPER, 2)
             else button.border(GREY, 1) end
             button.label:SetText(("%d/%d"):format(node.rank, node.max))
             if new > 0 then button.label:SetTextColor(0.5, 0.8, 1)
             elseif node.rank >= node.max then button.label:SetTextColor(1, 0.82, 0.3)
             elseif can then button.label:SetTextColor(0.4, 1, 0.4)
+            elseif wanted[ns.Plain(node.name)] then button.label:SetTextColor(0.95, 0.68, 0.40)
             else button.label:SetTextColor(0.75, 0.75, 0.75) end
             button.mark:SetText(nextKey == ns.Plain(node.name) and "Next" or "")
             local dim = words ~= "" and not node.name:lower():find(words, 1, true)
-            button:SetAlpha(dim and 0.2 or (node.rank == 0 and not can and 0.7 or 1))
+            button:SetAlpha(dim and 0.2 or (node.rank == 0 and not can and not wanted[ns.Plain(node.name)] and 0.6 or 1))
         end
     end
 end
@@ -271,7 +273,7 @@ function H.Refresh()
     end
     local build = ns.ChosenBuild(H.group)
     local talents = ns.ReadTalents(tree.configID)
-    local advice = build and ns.Advise(build, talents, 14)
+    local advice = build and ns.Advise(build, talents, #build.points)
     ReadWanted(build, talents, advice)
     ns.Try("draw", Draw)
     ns.Try("paint", Paint)
@@ -465,5 +467,6 @@ function H.NewGroup()
         H.group = ns.ActiveGroup()
         H.picking = ns.ChosenBuild(H.group) == nil
     end
-    H.Say("This set is in use now.")
+    -- The game tells it at login too.
+    if frame and frame:IsShown() then H.Say("This set is in use now.") end
 end

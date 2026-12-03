@@ -72,7 +72,7 @@ local function Game(name)
     return f
 end
 
-ADDON_VERSION = "1.0.0-test1"
+ADDON_VERSION = "1.0.0-test2"
 local ns = LoadAddon(ADDON_DIR, "TalentMate")
 local H = ns.H
 do
@@ -140,6 +140,12 @@ H.PickBuild(demo.id)
 check(not H.picking and ns.BuildID() == demo.id and H.Current() == "plan", "picking one follows it")
 local tree = H.Tree()
 check(#tree.trees == 3 and tree.unspent == 5, "three trees, five points to spend")
+
+local function Path(unspent, level) return ns.Path(ns.Advise(ns.ChosenBuild(), ns.ReadTalents(H.Tree().configID), 51), unspent, level) end
+local path = Path(1, 10)
+check(path[1].lead == "Now" and path[2].lead:find("^Lv 11") and path[#path].lead:find("60$") and not path[#path].late, "the list runs to level 60: " .. path[#path].lead .. " " .. path[#path].talent)
+path = Path(0, 10)
+check(path[1].lead:find("^Lv 11") and path[#path].late, "a point spent elsewhere pushes it back, the last past 60: " .. path[1].lead)
 
 -- Placing, undoing, learning.
 local function IdOf(name) for id, n in pairs(names) do if n == name then return id end end end

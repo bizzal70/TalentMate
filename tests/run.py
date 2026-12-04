@@ -27,6 +27,17 @@ for name in ("test_talentmate.lua", "test_window.lua"):
         print(f"{name}: ERROR: {error}")
         sys.exit(1)
 
+# Where the controller's D-pad goes (Pad.lua): plain geometry, its own run.
+_pad = lua51.LuaRuntime(unpack_returned_tuples=True)
+_pad.globals().ADDON_DIR = ADDON.as_posix()
+try:
+    _pad.execute((TESTS / "test_pad.lua").read_text(encoding="utf-8"))
+    print("test_pad.lua: ALL PASSED")
+except Exception as error:
+    print(f"test_pad.lua: ERROR: {error}")
+    sys.exit(1)
+
+
 # Nothing of the test builds may go out to the public.
 for _file in sorted(ADDON.glob("*.lua")):
     _text = _file.read_text(encoding="utf-8")

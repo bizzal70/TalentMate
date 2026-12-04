@@ -219,6 +219,15 @@ function H.List(parent, options)
             list.thumbSize, list.thumbAt = size, at
         end
     end
+    -- The controller's cursor came to `row`: scroll it into sight, with a
+    -- row to spare above and below.
+    function list:Reveal(row)
+        local height, view = tonumber(row:GetHeight()) or 0, tonumber(scroll:GetHeight()) or 0
+        if height <= 0 or view <= 0 then return end
+        local top, at = (row.padIndex - 1) * height, tonumber(self.at) or 0
+        if top - height < at then self:ScrollTo(top - height)
+        elseif top + 2 * height > at + view then self:ScrollTo(top + 2 * height - view) end
+    end
     function list:ScrollTo(offset)
         self.at = math.max(0, math.min(Range(), offset or 0))
         scroll:SetVerticalScroll(self.at)
@@ -317,6 +326,8 @@ function H.List(parent, options)
             if self.item and not self.item.head and options.tip then ns.Try("tip", options.tip, self.item, self) end
         end)
         row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        -- For the controller: which list and where in it.
+        row.padList, row.padIndex = list, index
         list.rows[index] = row
         return row
     end
@@ -576,6 +587,7 @@ local function Create()
     ns.Fill(frame, 0.05, 0.05, 0.06, 1)
     ns.Outline(frame, 0.6)
     frame.SmartNavigationCloseHandler = function() return H.Back() end
+    if H.Pad then H.Pad.Follow(frame) end
     tinsert(UISpecialFrames, "TalentMateHouse")
 
     local header = CreateFrame("Frame", nil, frame)

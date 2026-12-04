@@ -7,6 +7,7 @@
 - **The whole build to level 60,** one row per talent with the levels you get it at, and its talents marked on the trees.
 - With dual specialization, a build for each set.
 - The spellbook and other players' talents stay the game's. `/tmate window` brings the game's talent window back.
+- **The D-pad goes where you look:** Up and Down keep to the same column, Left and Right to the same row, back the way you came returns you, and lists scroll row by row.
 
 ## 0.2.4
 

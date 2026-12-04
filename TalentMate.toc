@@ -19,5 +19,6 @@ Window.lua
 Toast.lua
 MinimapButton.lua
 House.lua
+Pad.lua
 HouseTree.lua
 HousePlan.lua

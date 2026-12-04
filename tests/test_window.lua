@@ -217,6 +217,21 @@ check(StagedCount() == 0, "nothing is placed in a set not in use")
 H.UseSet()
 check(ACTIVE == 2 and H.Active() and ns.ChosenBuild().id == ns.BUILDS.WARLOCK[1].id, "use this set changes to it")
 check(#H.Sections() == 4, "LB and RB: three trees and the build")
+check(H.GoTarget() and H.GoTarget().glyph, "a green button carries the controller's Y")
+do
+    local bound = {}
+    SetOverrideBindingClick = function(owner, _, key, name) bound[owner] = bound[owner] or {}; bound[owner][key] = name end
+    ClearOverrideBindings = function(owner) bound[owner] = nil end
+    GetBindingAction = function() return "CLICK SomeoneElse:LeftButton" end
+    for _, f in ipairs(Frames()) do
+        local s = f.__scripts
+        if s.OnUpdate and s.OnEvent and s.OnHide then pcall(s.OnUpdate, f, 1) end
+    end
+    local y
+    for _, keys in pairs(bound) do y = y or keys.PAD4 end
+    check(y == "TalentMateHouseGo" and _G.TalentMateHouseGo, "when the game takes Y, it is bound back to the green button")
+    SetOverrideBindingClick, ClearOverrideBindings, GetBindingAction = nil, nil, nil
+end
 
 -- Off: the small window beside the game's, as before.
 SlashCmdList.TALENTMATE("window")

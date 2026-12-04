@@ -6,6 +6,7 @@
 - **Place points** one at a time or all in your build's order, or pick any talent yourself. Nothing is final until you press Learn; close the window before that and the points are put back.
 - **The whole build to level 60,** one row per talent with the levels you get it at, and its talents marked on the trees.
 - With dual specialization, a build for each set.
+- **Y presses the green button** (Learn, or Use this set) from anywhere in the window. With a controller, the button Y will press shows a Y.
 - The spellbook and other players' talents stay the game's. `/tmate window` brings the game's talent window back.
 - **The D-pad goes where you look:** Up and Down keep to the same column, Left and Right to the same row, back the way you came returns you, and lists scroll row by row.
 

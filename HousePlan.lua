@@ -194,6 +194,7 @@ function H.BuildPlan(body)
     tools.undo = H.Button(tools, "Undo last", 78, function() H.UndoLast() end)
     tools.undo:SetPoint("LEFT", tools.undoAll, "RIGHT", 6, 0)
     tools.learn = H.Button(tools, "Learn", 140, function() H.Learn() end, "go")
+    H.PadGlyph(tools.learn, 1)
     tools.learn.tall = true
     tools.learn:SetPoint("BOTTOMRIGHT", -8, 8)
     H.Tell(tools.undo, "Put the last placed point back")

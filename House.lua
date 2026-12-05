@@ -896,47 +896,47 @@ end
 -- Standing in for the game's window
 ----------------------------------------------------------------------------
 
-local seenGame, faint, stuck = false, false, false
--- Asked every frame, before anything is drawn.
+-- The game's talent window is never closed or made see-through from here: an
+-- addon that closes one of the game's windows makes the game's controller
+-- code that runs next count as the addon's, and the controller was then left
+-- stuck (no X prompt, the buttons dead until the screen was tapped). Instead
+-- this window opens over the game's, and goes when it goes.
+local offered, ours = false, false
+-- Asked every frame.
 function H.WatchGame()
     local game = _G.PlayerSpellsFrame
     if not game then return end
     if not game:IsShown() then
-        if seenGame then seenGame, stuck, useGame = false, false, false end
-        -- See-through until it's known what it opens on: never a flash of it.
-        local want = H.Wanted()
-        if want ~= faint then
-            faint = want
-            game:SetAlpha(want and 0 or 1)
+        if offered then
+            offered, useGame = false, false
+            if ours and frame and frame:IsShown() and not Fighting() then H.Close() end
+            ours = false
         end
         return
     end
+    if offered then return end
     local talents = game.TalentsFrame
     local own = talents and talents:IsShown() and not (game.inspectUnit or game.inspectString)
-    if own and not useGame and not stuck and not Fighting() and H.Wanted() then
-        pcall(HideUIPanel, game)
-        if not game:IsShown() then
-            H.Toggle()
-            return
-        end
-        stuck = true
-    end
-    seenGame = true
-    if faint then
-        faint = false
-        game:SetAlpha(1)
+    if not own then return end
+    offered = true
+    if useGame or Fighting() or not H.Wanted() then return end
+    if not (frame and frame:IsShown()) then
+        H.Open()
+        ours = true
     end
 end
 local watch = CreateFrame("Frame")
 watch:SetScript("OnUpdate", function()
     if not ns.db or not _G.PlayerSpellsFrame then return end
-    if not ns.Try("WatchGame", H.WatchGame) then pcall(_G.PlayerSpellsFrame.SetAlpha, _G.PlayerSpellsFrame, 1) end
+    ns.Try("WatchGame", H.WatchGame)
 end)
 
 -- The rest of the addon opens "the window": this one, or the small one.
 local Show, Toggle, Refresh = ns.ShowWindow, ns.ToggleWindow, ns.RefreshWindow
 function ns.ShowWindow(auto)
     -- auto: beside the game's own talent window.
+    -- Beside the game's window: this one opens over it instead (WatchGame).
+    if auto and H.Wanted() then return end
     if auto or not H.Wanted() then return Show(auto) end
     H.Open()
 end

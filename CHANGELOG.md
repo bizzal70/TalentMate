@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.0.4
+
+- **The controller no longer gets stuck after opening your talents.** TalentMate used to close the game's own talent window and take its place; an addon closing one of the game's windows can leave the controller with no X prompt and dead buttons until the screen is tapped. Now TalentMate opens over the game's window and closes when it closes, and never touches the game's window itself. Press B once to close TalentMate, and again to close the game's window.
+
 ## 1.0.3
 
 - **Closed in a fight:** the game is told the window has gone as soon as the fight is over, which frees the controller's buttons and the yellow pointer (before, the screen had to be tapped).

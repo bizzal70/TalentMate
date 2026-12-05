@@ -94,43 +94,52 @@ Fire("ADDON_LOADED", "TalentMate")
 Fire("PLAYER_LOGIN")
 RunAfters()
 
--- The game's window: never seen on your own talents; the spellbook is.
+-- The game's window is never closed or hidden from here (that left the
+-- controller stuck); this one opens over it on your own talents, and goes
+-- when it goes.
 PlayerSpellsFrame = Game("PlayerSpellsFrame")
 PlayerSpellsFrame.TalentsFrame, PlayerSpellsFrame.SpellBookFrame = Game(), Game()
 PlayerSpellsFrame.inspectUnit, PlayerSpellsFrame.inspectString = false, false
 local hidden = 0
 HideUIPanel = function(f) hidden = hidden + 1; f.__shown = false end
 Fire("ADDON_LOADED", "Blizzard_PlayerSpells")
-check(PlayerSpellsFrame.alpha == 0, "the game's window waits see-through")
+check(PlayerSpellsFrame.alpha ~= 0, "the game's window is never made see-through")
 PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = true, true
 H.WatchGame()
-check(PlayerSpellsFrame.alpha == 1 and hidden == 0 and not H.Frame(), "the spellbook shows as ever")
+check(not H.Frame(), "the spellbook shows as ever, this window stays shut")
 PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = false, false
 H.WatchGame()
-check(PlayerSpellsFrame.alpha == 0, "and see-through again once closed")
 local function PressN() PlayerSpellsFrame.__shown, PlayerSpellsFrame.TalentsFrame.__shown = true, true; H.WatchGame() end
+local function CloseGame() PlayerSpellsFrame.__shown = false; H.WatchGame() end
 PressN()
-check(hidden == 1 and not PlayerSpellsFrame:IsShown() and PlayerSpellsFrame.alpha == 0 and H.Frame():IsShown(), "the talents key opens this window instead, the game's never seen")
+check(H.Frame():IsShown() and PlayerSpellsFrame:IsShown(), "your talents: this window opens over the game's")
+H.WatchGame()
+check(H.Frame():IsShown(), "and stays open")
+H.Close()
+H.WatchGame()
+check(not H.Frame():IsShown() and PlayerSpellsFrame:IsShown(), "closed with B: not opened again while the game's is up")
+CloseGame()
 PressN()
-check(not H.Frame():IsShown(), "and pressed again closes it")
+check(H.Frame():IsShown(), "opened again the next time")
+CloseGame()
+check(not H.Frame():IsShown(), "and goes when the game's window goes")
 IN_COMBAT = true
 PressN()
-check(PlayerSpellsFrame:IsShown() and PlayerSpellsFrame.alpha == 1 and not H.Frame():IsShown(), "in combat the game's own window opens")
+check(PlayerSpellsFrame:IsShown() and not H.Frame():IsShown(), "in combat only the game's own window opens")
 IN_COMBAT = false
-PlayerSpellsFrame.__shown = false
-H.WatchGame()
+CloseGame()
 PlayerSpellsFrame.inspectUnit = "target"
 PressN()
-check(PlayerSpellsFrame:IsShown() and PlayerSpellsFrame.alpha == 1 and not H.Frame():IsShown(), "another player's talents stay in the game's window")
-PlayerSpellsFrame.inspectUnit, PlayerSpellsFrame.__shown = false, false
-H.WatchGame()
+check(PlayerSpellsFrame:IsShown() and not H.Frame():IsShown(), "another player's talents stay in the game's window")
+PlayerSpellsFrame.inspectUnit = false
+CloseGame()
 H.UseGame()
 PressN()
-check(PlayerSpellsFrame:IsShown() and not H.Frame():IsShown(), "Game's window: the game's opens, that once")
-PlayerSpellsFrame.__shown = false
-H.WatchGame()
+check(PlayerSpellsFrame:IsShown() and not H.Frame():IsShown(), "Game's window: only the game's opens, that once")
+CloseGame()
 PressN()
 check(H.Frame():IsShown(), "and this one the time after")
+check(hidden == 0, "the game's window was never closed from here")
 
 -- No build yet: the builds to pick from.
 check(H.picking and H.Current() == "builds" and H.FirstBuild(), "with no build, the builds to pick from")

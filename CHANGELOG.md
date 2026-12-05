@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.0.9
+
+- **The game's own talent window no longer pops up in a fight.** TalentMate keeps the game's window open but unseen behind its own, and when a fight started it tried to bring it back. The game doesn't allow that in a fight, so the window could come up half-done and couldn't be closed until the fight ended. Now TalentMate leaves the game's window alone in fights and sorts it out once the fight is over.
+
 ## 1.0.8
 
 - **No controller notes in chat, ever.** The test switch (/padlog) is gone, so the controller lines can't fill your chat any more, even if you had turned them on while testing. The record is still kept quietly in the saved data. Chat only speaks up if the controller really is stuck, to say how to free it.

@@ -133,12 +133,27 @@ check(not H.Frame():IsShown() and not PlayerSpellsFrame:IsShown(), "the next pre
 PressN()
 check(H.Frame():IsShown(), "and the one after opens it again")
 PressN()
-IN_COMBAT = true
+-- In a fight the game's window is never resized (the game refuses it then):
+-- one left open unseen stays unseen, and doesn't come up mid-fight.
+local scaled = 0
+local realSetScale = PlayerSpellsFrame.SetScale
+PlayerSpellsFrame.SetScale = function(self, v) if IN_COMBAT then scaled = scaled + 1 end; realSetScale(self, v) end
 PressN()
-check(PlayerSpellsFrame:IsShown() and not Unseen() and not H.Frame():IsShown(), "in combat the game's own window opens, seen")
+H.Close()
+check(PlayerSpellsFrame:IsShown() and Unseen() and not H.Frame():IsShown(), "closed with B: the game's window is still open, unseen")
+IN_COMBAT = true
+Fire("PLAYER_REGEN_DISABLED")
+H.WatchGame(); H.WatchGame()
+check(Unseen() and scaled == 0, "a fight starts: it stays unseen, and its size is never touched")
+PressN()
+check(not PlayerSpellsFrame:IsShown() and scaled == 0, "the talents key in a fight closes the unseen one, nothing resized")
+PressN()
+check(PlayerSpellsFrame:IsShown() and Unseen() and scaled == 0, "and opens it again unseen")
 PressN()
 IN_COMBAT = false
+Fire("PLAYER_REGEN_ENABLED")
 H.WatchGame()
+PlayerSpellsFrame.SetScale = realSetScale
 PlayerSpellsFrame.inspectUnit = "target"
 PressN()
 check(PlayerSpellsFrame:IsShown() and not Unseen() and not H.Frame():IsShown(), "another player's talents stay in the game's window")

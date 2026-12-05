@@ -916,9 +916,12 @@ end
 -- key closes that unseen, and the one after opens both again.
 local savedScale, gameShown, ours = nil, false, false
 
+-- Neither runs in a fight: the game doesn't let addons resize its talent
+-- window then (1.0.8 tried, the game refused SetScale, and a window left
+-- open unseen came up in the fight, where it can't be closed).
 function H.ConcealGame()
     local game = _G.PlayerSpellsFrame
-    if not (game and game.SetScale) or concealed then return end
+    if not (game and game.SetScale) or concealed or Fighting() then return end
     local scale = game:GetScale()
     if type(scale) == "number" and scale >= 0.01 then savedScale = scale end
     concealed = true
@@ -928,7 +931,7 @@ end
 
 function H.RevealGame()
     local game = _G.PlayerSpellsFrame
-    if not (game and concealed) then return end
+    if not (game and concealed) or Fighting() then return end
     concealed = false
     game:SetScale(savedScale or 1)
     game:SetAlpha(1)
@@ -948,7 +951,9 @@ end
 -- Asked every frame, before anything is drawn.
 function H.WatchGame()
     local game = _G.PlayerSpellsFrame
-    if not game then return end
+    -- In a fight the game's window is left exactly as it is, seen or
+    -- unseen; it is looked at again when the fight ends.
+    if not game or Fighting() then return end
     local shown = game:IsShown() and true or false
     local take = not useGame and not Fighting() and H.Wanted()
     if not shown then

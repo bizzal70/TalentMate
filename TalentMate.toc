@@ -2,7 +2,7 @@
 ## Title: TalentMate
 ## Notes: Your talents in one clean window: the three trees, a leveling build for your class from World of Warcraft: Forever community guides, and which talent to take next, and why. Type /tmate.
 ## Author: bizzal70
-## Version: 1.0.5
+## Version: 1.0.6
 ## SavedVariables: TalentMateDB
 ## SavedVariablesPerCharacter: TalentMateCharDB
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
@@ -22,3 +22,4 @@ House.lua
 Pad.lua
 HouseTree.lua
 HousePlan.lua
+PadWatch.lua

@@ -1,5 +1,10 @@
 # TalentMate
 
+## 1.0.5
+
+- **TalentMate stands in for the game's talent window again**, the way MailMate, AuctionMate and BagMate do for theirs: the game's window is kept unseen, and the controller is handed to TalentMate with the game's own call. The game's window is never closed by TalentMate, which is what left the controller stuck. The talents key, or Talents in the ring menu, opens and closes TalentMate. If you close TalentMate with B, the next press of the talents key does nothing you can see (it closes the game's unseen window), and the one after opens TalentMate again.
+- **Game's window** shows the game's own talent window at once, until you close it.
+
 ## 1.0.4
 
 - **The controller no longer gets stuck after opening your talents.** TalentMate used to close the game's own talent window and take its place; an addon closing one of the game's windows can leave the controller with no X prompt and dead buttons until the screen is tapped. Now TalentMate opens over the game's window and closes when it closes, and never touches the game's window itself. Press B once to close TalentMate, and again to close the game's window.

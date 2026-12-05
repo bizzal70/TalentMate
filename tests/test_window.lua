@@ -69,6 +69,9 @@ local function Game(name)
     local f = CreateFrame("Frame", name)
     f.__shown = false
     f.SetAlpha = function(self, a) self.alpha = a end
+    f.scale = 1
+    f.SetScale = function(self, v) self.scale = v end
+    f.GetScale = function(self) return self.scale end
     return f
 end
 
@@ -94,51 +97,62 @@ Fire("ADDON_LOADED", "TalentMate")
 Fire("PLAYER_LOGIN")
 RunAfters()
 
--- The game's window is never closed or hidden from here (that left the
--- controller stuck); this one opens over it on your own talents, and goes
--- when it goes.
+-- Standing in for the game's window as MailMate does for the mail: the game's
+-- is drawn unseen and the controller handed over with the game's own call,
+-- never closed from here (that left the controller stuck).
 PlayerSpellsFrame = Game("PlayerSpellsFrame")
 PlayerSpellsFrame.TalentsFrame, PlayerSpellsFrame.SpellBookFrame = Game(), Game()
 PlayerSpellsFrame.inspectUnit, PlayerSpellsFrame.inspectString = false, false
 local hidden = 0
 HideUIPanel = function(f) hidden = hidden + 1; f.__shown = false end
+local function Unseen() return PlayerSpellsFrame.alpha == 0 and PlayerSpellsFrame.scale < 0.01 end
 Fire("ADDON_LOADED", "Blizzard_PlayerSpells")
-check(PlayerSpellsFrame.alpha ~= 0, "the game's window is never made see-through")
+check(Unseen(), "the game's window waits unseen, never a flash of it")
 PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = true, true
 H.WatchGame()
-check(not H.Frame(), "the spellbook shows as ever, this window stays shut")
-PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = false, false
+check(not Unseen() and not H.Frame(), "the spellbook shows as ever, this window stays shut")
+PlayerSpellsFrame.TalentsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = true, false
 H.WatchGame()
-local function PressN() PlayerSpellsFrame.__shown, PlayerSpellsFrame.TalentsFrame.__shown = true, true; H.WatchGame() end
-local function CloseGame() PlayerSpellsFrame.__shown = false; H.WatchGame() end
+check(Unseen() and H.Frame():IsShown(), "switched to the talents tab: this window instead")
+PlayerSpellsFrame.__shown, PlayerSpellsFrame.TalentsFrame.__shown = false, false
+H.WatchGame()
+check(not H.Frame():IsShown() and Unseen(), "the game's closed: this one goes too, and the game's waits unseen")
+local function PressN() PlayerSpellsFrame.__shown = not PlayerSpellsFrame.__shown; PlayerSpellsFrame.TalentsFrame.__shown = PlayerSpellsFrame.__shown; H.WatchGame() end
 PressN()
-check(H.Frame():IsShown() and PlayerSpellsFrame:IsShown(), "your talents: this window opens over the game's")
+check(H.Frame():IsShown() and PlayerSpellsFrame:IsShown() and Unseen(), "the talents key: this window, the game's unseen")
 H.WatchGame()
 check(H.Frame():IsShown(), "and stays open")
+PressN()
+check(not H.Frame():IsShown(), "pressed again closes it")
+PressN()
 H.Close()
 H.WatchGame()
-check(not H.Frame():IsShown() and PlayerSpellsFrame:IsShown(), "closed with B: not opened again while the game's is up")
-CloseGame()
+check(not H.Frame():IsShown(), "closed with B: not opened again by itself")
 PressN()
-check(H.Frame():IsShown(), "opened again the next time")
-CloseGame()
-check(not H.Frame():IsShown(), "and goes when the game's window goes")
+check(not H.Frame():IsShown() and not PlayerSpellsFrame:IsShown(), "the next press closes the unseen one")
+PressN()
+check(H.Frame():IsShown(), "and the one after opens it again")
+PressN()
 IN_COMBAT = true
 PressN()
-check(PlayerSpellsFrame:IsShown() and not H.Frame():IsShown(), "in combat only the game's own window opens")
+check(PlayerSpellsFrame:IsShown() and not Unseen() and not H.Frame():IsShown(), "in combat the game's own window opens, seen")
+PressN()
 IN_COMBAT = false
-CloseGame()
+H.WatchGame()
 PlayerSpellsFrame.inspectUnit = "target"
 PressN()
-check(PlayerSpellsFrame:IsShown() and not H.Frame():IsShown(), "another player's talents stay in the game's window")
+check(PlayerSpellsFrame:IsShown() and not Unseen() and not H.Frame():IsShown(), "another player's talents stay in the game's window")
+PressN()
 PlayerSpellsFrame.inspectUnit = false
-CloseGame()
+H.WatchGame()
+PressN()
+check(H.Frame():IsShown(), "open again")
 H.UseGame()
+H.WatchGame()
+check(not H.Frame():IsShown() and not Unseen() and PlayerSpellsFrame:IsShown(), "Game's window: the game's own shows at once")
 PressN()
-check(PlayerSpellsFrame:IsShown() and not H.Frame():IsShown(), "Game's window: only the game's opens, that once")
-CloseGame()
 PressN()
-check(H.Frame():IsShown(), "and this one the time after")
+check(H.Frame():IsShown() and Unseen(), "and this one the time after")
 check(hidden == 0, "the game's window was never closed from here")
 
 -- No build yet: the builds to pick from.
@@ -264,8 +278,10 @@ end
 
 -- Off: the small window beside the game's, as before.
 SlashCmdList.TALENTMATE("window")
+PlayerSpellsFrame.__shown = false
+H.WatchGame()
 PressN()
-check(PlayerSpellsFrame:IsShown() and not H.Wanted(), "/tmate window: the game's talent window is back")
+check(PlayerSpellsFrame:IsShown() and not Unseen() and not H.Wanted(), "/tmate window: the game's talent window is back")
 do
     H.Frame():Hide()
     local hidden = false

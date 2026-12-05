@@ -1,5 +1,10 @@
 # TalentMate
 
+## 1.0.1
+
+- **Y places the next point** (then Learn once they are all placed, then Use this set), and passes over a greyed-out button. Before, Y went to Learn even when there was nothing to learn, and the game took the press and closed the window.
+- **The game's yellow pointer no longer stays on screen** after the window closes, holding the stick and D-pad until the screen was tapped.
+
 ## 1.0.0
 
 - **A talent window of its own,** in place of the game's: the three trees, your build, the next point and why, and learning, in one window, for mouse, touch or controller.

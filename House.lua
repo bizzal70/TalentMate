@@ -150,11 +150,13 @@ function H.PadGlyph(button, rank)
     goButtons[#goButtons + 1] = button
 end
 
--- The green button Y would press now: on screen, lowest rank.
+-- The green button Y would press now: on screen and usable, lowest rank
+-- (Place the next point, then Learn, then Use this set). A greyed-out one is
+-- passed over, so Y never lands on a button that does nothing.
 function H.GoTarget()
     local best
     for _, button in ipairs(goButtons) do
-        if button:IsVisible() and (not best or button.yRank < best.yRank) then best = button end
+        if button:IsVisible() and button.allowed ~= false and (not best or button.yRank < best.yRank) then best = button end
     end
     return best
 end
@@ -547,6 +549,23 @@ function H.PadDetach()
     local manager = Manager()
     if registered and manager and not Fighting() then pcall(manager.FrameHidden, manager, frame) end
     registered = false
+    -- The game's yellow pointer could stay up after the window went, holding
+    -- the stick and D-pad until the screen was tapped. With no window of the
+    -- game's left open, it is put away with the game's own HideCursor.
+    if C_Timer and C_Timer.After then C_Timer.After(0.2, function() H.PointerLeftOver() end) end
+end
+
+function H.PointerLeftOver()
+    if Fighting() or (frame and frame:IsShown()) then return false end
+    local manager, nav = Manager(), SmartNavigation
+    if not (manager and type(nav) == "table" and nav.HideCursor and nav.IsShown and nav.GetAlpha) then return false end
+    local ok, count = pcall(manager.GetShownFrameCount, manager)
+    if not ok or count ~= 0 then return false end
+    local okShown, shown = pcall(nav.IsShown, nav)
+    local okAlpha, alpha = pcall(nav.GetAlpha, nav)
+    if not (okShown and shown and okAlpha and type(alpha) == "number" and alpha > 0.5) then return false end
+    pcall(nav.HideCursor, nav)
+    return true
 end
 
 -- After what's on the window changes: let the game's navigation look again,
@@ -684,7 +703,7 @@ local function Create()
         H.groupButtons[group] = button
     end
     H.useButton = H.Button(header, "Use this set", 100, function() H.UseSet() end, "go")
-    H.PadGlyph(H.useButton, 2)
+    H.PadGlyph(H.useButton, 3)
     H.useButton:SetPoint("LEFT", H.groupButtons[2], "RIGHT", 6, 0)
     H.findLabel = H.Text(header, "GameFontNormal")
     H.findLabel:SetText("Find")

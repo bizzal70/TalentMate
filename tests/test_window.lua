@@ -219,6 +219,26 @@ check(ACTIVE == 2 and H.Active() and ns.ChosenBuild().id == ns.BUILDS.WARLOCK[1]
 check(#H.Sections() == 4, "LB and RB: three trees and the build")
 check(H.GoTarget() and H.GoTarget().glyph, "a green button carries the controller's Y")
 do
+    local target = H.GoTarget()
+    check(target.allowed ~= false, "Y never lands on a greyed-out button")
+    local was = target.allowed
+    target.allowed = false
+    check(H.GoTarget() ~= target, "a greyed-out button is passed over")
+    target.allowed = was
+    -- The game's yellow pointer left up with no window open is put away.
+    local hidden = false
+    GamepadMode = { FrameControlsManager = { GetShownFrameCount = function() return 0 end } }
+    SmartNavigation = { IsShown = function() return true end, GetAlpha = function() return 1 end, HideCursor = function() hidden = true end }
+    local shown = H.Frame and H.Frame() and H.Frame():IsShown()
+    if not shown then
+        check(H.PointerLeftOver() and hidden, "a pointer left up after the window went is put away")
+    end
+    GamepadMode.FrameControlsManager.GetShownFrameCount = function() return 1 end
+    hidden = false
+    check(not H.PointerLeftOver() and not hidden, "while a game window is open the pointer is left alone")
+    GamepadMode, SmartNavigation = nil, nil
+end
+do
     local bound = {}
     SetOverrideBindingClick = function(owner, _, key, name) bound[owner] = bound[owner] or {}; bound[owner][key] = name end
     ClearOverrideBindings = function(owner) bound[owner] = nil end
@@ -237,4 +257,15 @@ end
 SlashCmdList.TALENTMATE("window")
 PressN()
 check(PlayerSpellsFrame:IsShown() and not H.Wanted(), "/tmate window: the game's talent window is back")
+do
+    H.Frame():Hide()
+    local hidden = false
+    GamepadMode = { FrameControlsManager = { GetShownFrameCount = function() return 0 end } }
+    SmartNavigation = { IsShown = function() return true end, GetAlpha = function() return 1 end, HideCursor = function() hidden = true end }
+    check(H.PointerLeftOver() and hidden, "the game's pointer left up after the window went is put away")
+    SmartNavigation.GetAlpha = function() return 0 end
+    hidden = false
+    check(not H.PointerLeftOver() and not hidden, "a pointer already put away is left alone")
+    GamepadMode, SmartNavigation = nil, nil
+end
 check(#(TalentMateDB.errorLog or {}) == 0, "no errors: " .. tostring(TalentMateDB.errorLog and TalentMateDB.errorLog[1] and (TalentMateDB.errorLog[1].text or TalentMateDB.errorLog[1].message or TalentMateDB.errorLog[1][1])))

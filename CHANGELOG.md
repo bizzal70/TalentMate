@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.0.3
+
+- **Closed in a fight:** the game is told the window has gone as soon as the fight is over, which frees the controller's buttons and the yellow pointer (before, the screen had to be tapped).
+
 ## 1.0.2
 
 - If the game still counts the window as open after it closed (which held the controller's buttons), it is let go of a moment later.

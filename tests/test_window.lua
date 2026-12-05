@@ -271,6 +271,9 @@ do
     GamepadMode.FrameControlsManager.FrameHidden = function(_, f) let = f end
     H.PointerLeftOver()
     check(let == H.Frame(), "the game still holding the closed window: it is let go")
+    let = nil
+    Fire("PLAYER_REGEN_ENABLED")
+    check(let == H.Frame(), "closed in a fight: the game is told when the fight is over")
     GamepadMode, SmartNavigation = nil, nil
 end
 check(#(TalentMateDB.errorLog or {}) == 0, "no errors: " .. tostring(TalentMateDB.errorLog and TalentMateDB.errorLog[1] and (TalentMateDB.errorLog[1].text or TalentMateDB.errorLog[1].message or TalentMateDB.errorLog[1][1])))

@@ -975,7 +975,10 @@ events:SetScript("OnEvent", function(_, event, arg, arg2)
         if ClearOverrideBindings then pcall(ClearOverrideBindings, padOwner) end
         H.dirty = true
     elseif event == "PLAYER_REGEN_ENABLED" then
-        if open then H.PadAttach() end
+        -- Closed in a fight, the game wasn't told (it allows no changes to
+        -- the controller then) and still holds the window, its buttons and
+        -- its pointer: told now.
+        if open then H.PadAttach() else ns.Try("pointer", H.PointerLeftOver) end
         H.dirty = true
     elseif event == "TRAIT_CONFIG_UPDATED" or event == "CONFIG_COMMIT_FAILED" then
         H.Answered(event == "TRAIT_CONFIG_UPDATED")

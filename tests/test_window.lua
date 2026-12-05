@@ -266,6 +266,11 @@ do
     SmartNavigation.GetAlpha = function() return 0 end
     hidden = false
     check(not H.PointerLeftOver() and not hidden, "a pointer already put away is left alone")
+    local let = nil
+    GamepadMode.FrameControlsManager.shownFrames = { H.Frame() }
+    GamepadMode.FrameControlsManager.FrameHidden = function(_, f) let = f end
+    H.PointerLeftOver()
+    check(let == H.Frame(), "the game still holding the closed window: it is let go")
     GamepadMode, SmartNavigation = nil, nil
 end
 check(#(TalentMateDB.errorLog or {}) == 0, "no errors: " .. tostring(TalentMateDB.errorLog and TalentMateDB.errorLog[1] and (TalentMateDB.errorLog[1].text or TalentMateDB.errorLog[1].message or TalentMateDB.errorLog[1][1])))

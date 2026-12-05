@@ -558,6 +558,13 @@ end
 function H.PointerLeftOver()
     if Fighting() or (frame and frame:IsShown()) then return false end
     local manager, nav = Manager(), SmartNavigation
+    -- The game can still count this window as open after it has gone (seen
+    -- 4 Dec 2026), which keeps its buttons and pointer: let go of it again.
+    if manager and frame and manager.FrameHidden and type(manager.shownFrames) == "table" then
+        for _, held in ipairs(manager.shownFrames) do
+            if held == frame then pcall(manager.FrameHidden, manager, frame); break end
+        end
+    end
     if not (manager and type(nav) == "table" and nav.HideCursor and nav.IsShown and nav.GetAlpha) then return false end
     local ok, count = pcall(manager.GetShownFrameCount, manager)
     if not ok or count ~= 0 then return false end

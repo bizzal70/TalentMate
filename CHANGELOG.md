@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.0.2
+
+- If the game still counts the window as open after it closed (which held the controller's buttons), it is let go of a moment later.
+
 ## 1.0.1
 
 - **Y places the next point** (then Learn once they are all placed, then Use this set), and passes over a greyed-out button. Before, Y went to Learn even when there was nothing to learn, and the game took the press and closed the window.

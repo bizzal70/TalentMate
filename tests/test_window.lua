@@ -97,78 +97,44 @@ Fire("ADDON_LOADED", "TalentMate")
 Fire("PLAYER_LOGIN")
 RunAfters()
 
--- Standing in for the game's window as MailMate does for the mail: the game's
--- is drawn unseen and the controller handed over with the game's own call,
--- never closed from here (that left the controller stuck).
+-- The game's own talent window is left alone (since 1.1.0): never hidden,
+-- shrunk or closed from here, in a fight or out of one, and opening it
+-- doesn't open this window.
 PlayerSpellsFrame = Game("PlayerSpellsFrame")
 PlayerSpellsFrame.TalentsFrame, PlayerSpellsFrame.SpellBookFrame = Game(), Game()
-PlayerSpellsFrame.inspectUnit, PlayerSpellsFrame.inspectString = false, false
-local hidden = 0
+local hidden, touched = 0, 0
 HideUIPanel = function(f) hidden = hidden + 1; f.__shown = false end
-local function Unseen() return PlayerSpellsFrame.alpha == 0 and PlayerSpellsFrame.scale < 0.01 end
+local realSetScale, realSetAlpha = PlayerSpellsFrame.SetScale, PlayerSpellsFrame.SetAlpha
+PlayerSpellsFrame.SetScale = function(self, v) touched = touched + 1; realSetScale(self, v) end
+PlayerSpellsFrame.SetAlpha = function(self, v) touched = touched + 1; realSetAlpha(self, v) end
+local function Tick()
+    for _, f in ipairs(Frames()) do
+        if f.__scripts and f.__scripts.OnUpdate then pcall(f.__scripts.OnUpdate, f, 1) end
+    end
+end
+local function PressN() PlayerSpellsFrame.__shown = not PlayerSpellsFrame.__shown; PlayerSpellsFrame.TalentsFrame.__shown = PlayerSpellsFrame.__shown; Tick() end
 Fire("ADDON_LOADED", "Blizzard_PlayerSpells")
-check(Unseen(), "the game's window waits unseen, never a flash of it")
-PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = true, true
-H.WatchGame()
-check(not Unseen() and not H.Frame(), "the spellbook shows as ever, this window stays shut")
-PlayerSpellsFrame.TalentsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = true, false
-H.WatchGame()
-check(Unseen() and H.Frame():IsShown(), "switched to the talents tab: this window instead")
-PlayerSpellsFrame.__shown, PlayerSpellsFrame.TalentsFrame.__shown = false, false
-H.WatchGame()
-check(not H.Frame():IsShown() and Unseen(), "the game's closed: this one goes too, and the game's waits unseen")
-local function PressN() PlayerSpellsFrame.__shown = not PlayerSpellsFrame.__shown; PlayerSpellsFrame.TalentsFrame.__shown = PlayerSpellsFrame.__shown; H.WatchGame() end
 PressN()
-check(H.Frame():IsShown() and PlayerSpellsFrame:IsShown() and Unseen(), "the talents key: this window, the game's unseen")
-H.WatchGame()
-check(H.Frame():IsShown(), "and stays open")
+check(PlayerSpellsFrame:IsShown() and not (H.Frame() and H.Frame():IsShown()), "the talents key: the game's window, as it is")
 PressN()
-check(not H.Frame():IsShown(), "pressed again closes it")
-PressN()
+check(not PlayerSpellsFrame:IsShown(), "and again closes it")
+H.Open()
+check(H.Frame():IsShown(), "/tmate: this window")
 H.Close()
-H.WatchGame()
-check(not H.Frame():IsShown(), "closed with B: not opened again by itself")
-PressN()
-check(not H.Frame():IsShown() and not PlayerSpellsFrame:IsShown(), "the next press closes the unseen one")
-PressN()
-check(H.Frame():IsShown(), "and the one after opens it again")
-PressN()
--- In a fight the game's window is never resized (the game refuses it then):
--- one left open unseen stays unseen, and doesn't come up mid-fight.
-local scaled = 0
-local realSetScale = PlayerSpellsFrame.SetScale
-PlayerSpellsFrame.SetScale = function(self, v) if IN_COMBAT then scaled = scaled + 1 end; realSetScale(self, v) end
-PressN()
-H.Close()
-check(PlayerSpellsFrame:IsShown() and Unseen() and not H.Frame():IsShown(), "closed with B: the game's window is still open, unseen")
+check(not H.Frame():IsShown() and not PlayerSpellsFrame:IsShown(), "closed with B: nothing left open behind it")
+H.Open()
 IN_COMBAT = true
 Fire("PLAYER_REGEN_DISABLED")
-H.WatchGame(); H.WatchGame()
-check(Unseen() and scaled == 0, "a fight starts: it stays unseen, and its size is never touched")
+Tick()
 PressN()
-check(not PlayerSpellsFrame:IsShown() and scaled == 0, "the talents key in a fight closes the unseen one, nothing resized")
-PressN()
-check(PlayerSpellsFrame:IsShown() and Unseen() and scaled == 0, "and opens it again unseen")
+check(PlayerSpellsFrame:IsShown(), "the talents key in a fight: the game's window")
 PressN()
 IN_COMBAT = false
 Fire("PLAYER_REGEN_ENABLED")
-H.WatchGame()
-PlayerSpellsFrame.SetScale = realSetScale
-PlayerSpellsFrame.inspectUnit = "target"
-PressN()
-check(PlayerSpellsFrame:IsShown() and not Unseen() and not H.Frame():IsShown(), "another player's talents stay in the game's window")
-PressN()
-PlayerSpellsFrame.inspectUnit = false
-H.WatchGame()
-PressN()
-check(H.Frame():IsShown(), "open again")
-H.UseGame()
-H.WatchGame()
-check(not H.Frame():IsShown() and not Unseen() and PlayerSpellsFrame:IsShown(), "Game's window: the game's own shows at once")
-PressN()
-PressN()
-check(H.Frame():IsShown() and Unseen(), "and this one the time after")
-check(hidden == 0, "the game's window was never closed from here")
+Tick()
+check(touched == 0 and hidden == 0, "the game's window was never hidden, shrunk or closed from here")
+PlayerSpellsFrame.SetScale, PlayerSpellsFrame.SetAlpha = realSetScale, realSetAlpha
+check(H.Frame():IsShown(), "this window stays open through all of it")
 
 -- No build yet: the builds to pick from.
 check(H.picking and H.Current() == "builds" and H.FirstBuild(), "with no build, the builds to pick from")
@@ -294,9 +260,8 @@ end
 -- Off: the small window beside the game's, as before.
 SlashCmdList.TALENTMATE("window")
 PlayerSpellsFrame.__shown = false
-H.WatchGame()
 PressN()
-check(PlayerSpellsFrame:IsShown() and not Unseen() and not H.Wanted(), "/tmate window: the game's talent window is back")
+check(PlayerSpellsFrame:IsShown() and not H.Wanted(), "/tmate window: the small window beside the game's")
 do
     H.Frame():Hide()
     local hidden = false

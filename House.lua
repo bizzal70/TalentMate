@@ -25,9 +25,6 @@ local BAR = 22               -- a list's scroll bar: wide enough for a thumb
 
 local frame, footer, hintText, sizeButton
 local layouts, buttons = {}, {}
-local useGame = false        -- the game's window was asked for, this once
-local concealed = false      -- the game's talent window drawn unseen
-local TINY = 0.001
 local padSeen = false        -- a controller was used this session
 
 -- The look shared with the author's other addons.
@@ -540,13 +537,11 @@ function H.PadAttach()
     local manager = Manager()
     if not (manager and manager.FrameShown and manager.FrameHidden) then H.padLog = "no manager"; return end
     local ok, err = pcall(function()
-        local game = _G.PlayerSpellsFrame
-        if concealed and game then manager:FrameHidden(game) end
         manager:FrameShown(frame)
     end)
     registered = ok
     H.padLog = ok and "registered" or ("failed: " .. tostring(err))
-    H.PadWide(H.sizeButton, H.gameButton, H.closeButton, H.groupButtons[1], H.groupButtons[2], H.useButton)
+    H.PadWide(H.sizeButton, H.closeButton, H.groupButtons[1], H.groupButtons[2], H.useButton)
     H.PadRefresh(H.FirstTarget())
 end
 
@@ -727,18 +722,15 @@ local function Create()
     local close = H.Button(header, "X", 36, function() H.Close() end)
     close:SetPoint("RIGHT", -6, 0)
     H.Tell(close, "Close")
-    local game = H.Button(header, "Game's window", 100, function() H.UseGame() end)
-    game:SetPoint("RIGHT", close, "LEFT", -6, 0)
-    H.Tell(game, "The game's own talent window", "Shows the game's own talent window instead, until it closes. /tmate window keeps it.")
     sizeButton = H.Button(header, "Size: auto", 90, function()
         ns.db.houseSize = ({ auto = "roomy", roomy = "compact", compact = "auto" })[ns.db.houseSize or "auto"]
         H.Layout()
         H.Refresh()
         H.PadRefresh()
     end)
-    sizeButton:SetPoint("RIGHT", game, "LEFT", -6, 0)
+    sizeButton:SetPoint("RIGHT", close, "LEFT", -6, 0)
     H.Tell(sizeButton, "How big the window is", "Auto is larger with a controller. Pick large for a touchscreen.")
-    H.sizeButton, H.gameButton, H.closeButton = sizeButton, game, close
+    H.sizeButton, H.closeButton = sizeButton, close
 
     local foot = CreateFrame("Frame", nil, frame)
     foot:SetPoint("BOTTOMLEFT", 1, 1)
@@ -884,12 +876,6 @@ function H.Toggle()
     if frame and frame:IsShown() then H.Close() else H.Open() end
 end
 
-function H.UseGame()
-    useGame = true
-    H.Close()
-    ns.Print("The game's own talent window, until you close it.")
-end
-
 function H.Info()
     local manager = Manager()
     return ("window %s, %s, size %s; controller UI %s, seen %s, %s, focus on it %s; set %s of %s, in use %s"):format(
@@ -899,99 +885,23 @@ function H.Info()
 end
 
 ----------------------------------------------------------------------------
--- Standing in for the game's window
+-- The game's own talent window
 ----------------------------------------------------------------------------
 
--- Standing in for the game's talent window the way MailMate, AuctionMate and
--- BagMate stand in for theirs: the game's window is drawn too small and faint
--- to see or touch, the controller is handed from it to this one with the
--- game's own protected call, and it is never closed from here. (Closing one
--- of the game's windows from an addon, as 1.0.3 did, makes the game's
--- controller code that follows count as the addon's, and the controller was
--- left stuck: no X prompt, dead buttons until the screen was tapped.)
---
--- This window opens when the game's opens on your talents, and closes when
--- it closes (the talents key again, Escape, another window). Closed with B,
--- the game's unseen window may still be open: the next press of the talents
--- key closes that unseen, and the one after opens both again.
-local savedScale, gameShown, ours = nil, false, false
-
--- Neither runs in a fight: the game doesn't let addons resize its talent
--- window then (1.0.8 tried, the game refused SetScale, and a window left
--- open unseen came up in the fight, where it can't be closed).
-function H.ConcealGame()
-    local game = _G.PlayerSpellsFrame
-    if not (game and game.SetScale) or concealed or Fighting() then return end
-    local scale = game:GetScale()
-    if type(scale) == "number" and scale >= 0.01 then savedScale = scale end
-    concealed = true
-    game:SetScale(TINY)
-    game:SetAlpha(0)
-end
-
-function H.RevealGame()
-    local game = _G.PlayerSpellsFrame
-    if not (game and concealed) or Fighting() then return end
-    concealed = false
-    game:SetScale(savedScale or 1)
-    game:SetAlpha(1)
-    -- Hand the controller back to it, if it is up.
-    local manager = Manager()
-    if game:IsShown() and H.PadUI() and manager and manager.FrameShown and not Fighting() then
-        pcall(manager.FrameShown, manager, game)
-    end
-end
-function H.GameConcealed() return concealed end
-
-local function OwnTalents(game)
-    local talents = game.TalentsFrame
-    return talents and talents:IsShown() and not (game.inspectUnit or game.inspectString) and true or false
-end
-
--- Asked every frame, before anything is drawn.
-function H.WatchGame()
-    local game = _G.PlayerSpellsFrame
-    -- In a fight the game's window is left exactly as it is, seen or
-    -- unseen; it is looked at again when the fight ends.
-    if not game or Fighting() then return end
-    local shown = game:IsShown() and true or false
-    local take = not useGame and not Fighting() and H.Wanted()
-    if not shown then
-        if gameShown then
-            gameShown, useGame = false, false
-            if ours and frame and frame:IsShown() and not Fighting() then H.Close() end
-            ours = false
-        end
-        -- Unseen before it is next opened, so it never flashes up.
-        if take then H.ConcealGame() else H.RevealGame() end
-        return
-    end
-    gameShown = true
-    if take and OwnTalents(game) then
-        H.ConcealGame()
-        if not ours then
-            -- Opened on the talents, or switched to them from the spellbook.
-            ours = true
-            if not (frame and frame:IsShown()) then H.Open() else ns.Try("PadAttach", H.PadAttach) end
-        end
-    else
-        -- The spellbook, another player's talents, a fight, or the game's
-        -- window asked for: the game's own, as it is.
-        H.RevealGame()
-    end
-end
-
-local watch = CreateFrame("Frame")
-watch:SetScript("OnUpdate", function()
-    if not ns.db or not _G.PlayerSpellsFrame then return end
-    ns.Try("WatchGame", H.WatchGame)
-end)
+-- Left alone, always. Up to 1.0.9 this window stood in for the game's: the
+-- game's was drawn unseen underneath and the talents key opened this one.
+-- But only the player can close the game's window (closed from an addon, as
+-- 1.0.3 did, the controller stuck), so B left it open unseen: two presses of
+-- the talents key to open TalentMate again, and in 1.0.8 it came up mid-fight
+-- where it couldn't be closed. Since 1.1.0 the talents key gives the game's
+-- window as it is, and TalentMate opens on its own: /tmate, the minimap
+-- button, the pop-up when a point arrives, or a key set in Key Bindings.
 
 -- The rest of the addon opens "the window": this one, or the small one.
 local Show, Toggle, Refresh = ns.ShowWindow, ns.ToggleWindow, ns.RefreshWindow
 function ns.ShowWindow(auto)
     -- auto: beside the game's own talent window.
-    -- Beside the game's window: this one opens over it instead (WatchGame).
+    -- Beside the game's talent window: only the small window does that.
     if auto and H.Wanted() then return end
     if auto or not H.Wanted() then return Show(auto) end
     H.Open()
@@ -1016,7 +926,6 @@ events:SetScript("OnEvent", function(_, event, arg, arg2)
     local open = frame and frame:IsShown()
     if event == "ADDON_LOADED" then
         -- Loaded the moment it is first asked for, before it shows.
-        if arg == "Blizzard_PlayerSpells" then ns.Try("WatchGame", H.WatchGame) end
     elseif event == "GAME_PAD_ACTIVE_CHANGED" then
         if arg and not padSeen then
             padSeen = true

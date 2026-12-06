@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.1.0
+
+- **The game's talent window is left alone.** Your talents key (or the controller menu's talents) now opens the game's own window, as it is. TalentMate no longer hides it behind its own, which is what caused the two presses to open talents again after closing TalentMate with B, and the stuck window in fights.
+- **Open TalentMate on its own**: /tmate, the minimap button, the pop-up when a talent point arrives, or a key you choose in Key Bindings (AddOns, TalentMate).
+- The "Game's window" button is gone: the game's window is now always just your talents key.
+
 ## 1.0.9
 
 - **The game's own talent window no longer pops up in a fight.** TalentMate keeps the game's window open but unseen behind its own, and when a fight started it tried to bring it back. The game doesn't allow that in a fight, so the window could come up half-done and couldn't be closed until the fight ended. Now TalentMate leaves the game's window alone in fights and sorts it out once the fight is over.

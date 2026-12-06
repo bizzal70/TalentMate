@@ -121,6 +121,9 @@ function ns.Check()
     end
 end
 
+BINDING_HEADER_TALENTMATE = "TalentMate"
+BINDING_NAME_TALENTMATE_TOGGLE = "Open or close TalentMate"
+
 SLASH_TALENTMATE1 = "/talentmate"
 SLASH_TALENTMATE2 = "/tmate"
 SlashCmdList.TALENTMATE = function(message)

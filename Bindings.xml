@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="TALENTMATE_TOGGLE" header="TALENTMATE" category="ADDONS">
+        TalentMate_OnAddonCompartmentClick()
+    </Binding>
+</Bindings>

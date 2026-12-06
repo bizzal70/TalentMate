@@ -1,5 +1,10 @@
 # TalentMate
 
+## 1.6.1
+
+- **The controller cursor does less in the background:** it only looks the window over while a controller is in use, and once a second (not four times) while it stays on one button.
+- **The controller recorder only notes things while a controller is in use.**
+
 ## 1.6.0
 
 - **"Recommended for you" is back in the build picker**, in both Wowhead's guides and the players' picks, with the reason in plain words. TalentMate picks it in this order:

@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.1.1
+
+- **Your talents key opens TalentMate again**, as in 1.0.9 (1.1.0 left the game's window up instead).
+- **B and the X close it properly.** They now press the game's own close button, just as the game's B does in its talent window, so the game's window closes too. No more two presses of the talents key to open it again, and nothing left open, unseen, to come up in a fight.
+- The key binding from 1.1.0 stays: Key Bindings, AddOns, TalentMate.
+
 ## 1.1.0
 
 - **The game's talent window is left alone.** Your talents key (or the controller menu's talents) now opens the game's own window, as it is. TalentMate no longer hides it behind its own, which is what caused the two presses to open talents again after closing TalentMate with B, and the stuck window in fights.

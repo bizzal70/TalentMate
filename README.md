@@ -6,7 +6,7 @@ Talent advice for World of Warcraft: Forever. Pick a build for the class you're 
 
 1. Type **/tmate** (or click the minimap button). TalentMate shows one build for each of your class's three talent trees (for a Paladin: Holy, Protection, Retribution): what it suits, how popular it is, and where it comes from. Click **Choose**.
 2. The window shows your **next talent point**: the talent, its rank (for example rank 3 of 5), which tree, and a short reason. Below it, the next few points coming up.
-3. Open TalentMate with **/tmate**, the minimap button, the pop-up when a talent point arrives, or a key of your choice (Key Bindings, under AddOns, TalentMate). Its window has the three trees, your build and the next point. Your talents key still opens the game's own talent window, untouched. Place the next point, or all of them in your build's order, then press **Learn**. Nothing is final until then.
+3. Open your talents as always: TalentMate's window opens in place of the game's, with the three trees, your build and the next point. (Or /tmate, the minimap button, or a key of your choice under Key Bindings, AddOns.) B or the X closes it. Place the next point, or all of them in your build's order, then press **Learn**. Nothing is final until then.
 
 When you level up, chat says where the new point goes. The minimap button shows a number while points are waiting. With more than one point waiting, the window lists every one of them in order.
 

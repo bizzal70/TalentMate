@@ -121,6 +121,17 @@ end
 -- Whether talents can be changed now; if not, why, in words.
 function ns.CanChange()
     if InCombatLockdown and InCombatLockdown() then return false, "Not in combat." end
+    -- Changing talents while the game's Edit Mode is open can upset the
+    -- game's own windows: wait until it is closed.
+    local edit = _G.EditModeManagerFrame
+    if edit and edit.IsShown and edit:IsShown() then return false, "Close Edit Mode first." end
+    local edit2 = C_ClassTalents and C_ClassTalents.CanEditTalents
+    if type(edit2) == "function" then
+        local ok, can, why = pcall(edit2)
+        if ok and can == false then
+            return false, Usable(why) and type(why) == "string" and why ~= "" and why or "Talents can't be changed right now."
+        end
+    end
     local change = C_ClassTalents and C_ClassTalents.CanChangeTalents
     if type(change) ~= "function" then return true end
     local ok, can, canAdd, why = pcall(change)

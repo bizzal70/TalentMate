@@ -198,6 +198,42 @@ function ns.BuildID(group)
 end
 function ns.SetBuildID(id, group)
     ns.char[Key(group)] = id
+    ns.BackUp()
+end
+
+-- A copy of each character's build choice in the account's saved data, so
+-- an empty or lost character file (saved data in OneDrive, a game version
+-- that skipped loading it) doesn't lose it. Keyed by name and realm.
+local function CharKey()
+    local name = UnitName and UnitName("player")
+    local realm = GetRealmName and GetRealmName()
+    if not name or name == "" or name == UNKNOWNOBJECT then return nil end
+    return name .. "-" .. tostring(realm or "")
+end
+function ns.BackUp()
+    local key = ns.db and ns.char and CharKey()
+    if not key then return end
+    ns.db.backup = type(ns.db.backup) == "table" and ns.db.backup or {}
+    ns.db.backup[key] = { class = ns.Class(), build = ns.char.build, build2 = ns.char.build2 }
+end
+-- At login. True when the character's choice came back from the copy.
+function ns.Restore()
+    local key = ns.db and ns.char and CharKey()
+    if not key then return false end
+    local copy = type(ns.db.backup) == "table" and ns.db.backup[key]
+    local restored = false
+    -- Only a character file that has never been seen by this version is
+    -- filled from the copy: a build put down on purpose stays put down.
+    if not ns.char.seen and type(copy) == "table" and copy.class == ns.Class() then
+        for _, field in ipairs({ "build", "build2" }) do
+            if ns.char[field] == nil and copy[field] and ns.FindBuild(ns.Class(), copy[field]) then
+                ns.char[field], restored = copy[field], true
+            end
+        end
+    end
+    ns.char.seen = true
+    ns.BackUp()
+    return restored
 end
 function ns.ChosenBuild(group)
     local id = ns.BuildID(group)

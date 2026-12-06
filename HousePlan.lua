@@ -214,9 +214,14 @@ end
 
 local function RefreshButtons(tree, advice)
     local unspent, count = tree and tree.unspent or 0, #H.placed
-    local ready = tree and H.Active() and ns.CanChange() and not H.Learning()
+    local can_change, why = ns.CanChange()
+    local ready = tree and H.Active() and can_change and not H.Learning()
     plan.points:SetText(unspent > 0 and ("|cff50d050%s to spend|r"):format(ns.Plural(unspent, "point"))
         or (count > 0 and "Every point placed" or "|cffaaaaaaNo points to spend|r"))
+    -- Greyed buttons say why (Edit Mode open, in a fight...).
+    if tree and H.Active() and not can_change and not H.Learning() and why then
+        plan.points:SetText(plan.points:GetText() .. "   |cffaaaaaa" .. why .. "|r")
+    end
     local can = ready and unspent > 0 and advice and advice.next
     plan.take:Allow(can)
     plan.all:SetLabel(unspent > 1 and ("Place all %d"):format(unspent) or "Place all")

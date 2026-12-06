@@ -259,6 +259,10 @@ frame:SetScript("OnEvent", function(self, event, arg)
             pcall(self.RegisterEvent, self, name)
         end
     elseif event == "PLAYER_LOGIN" then
+        local ok, restored = ns.Try("Restore", ns.Restore)
+        if ok and restored then
+            ns.Print("Your build choice came back from TalentMate's backup copy (this character's saved data was empty).")
+        end
         C_Timer.After(4, function()
             ns.Settle()
             if not ns.BuildID() and #ns.BuildsFor(ns.Class()) > 0 and not ns.db.welcomed then

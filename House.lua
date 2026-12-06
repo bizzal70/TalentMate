@@ -1040,8 +1040,14 @@ function H.WatchGame()
 end
 
 local watch = CreateFrame("Frame")
+local editShown = false
 watch:SetScript("OnUpdate", function()
-    if not ns.db or not _G.PlayerSpellsFrame then return end
+    if not ns.db then return end
+    -- Edit Mode opened or closed: the buttons grey out or come back.
+    local edit = _G.EditModeManagerFrame
+    local shown = edit and edit:IsShown() and true or false
+    if shown ~= editShown then editShown = shown; H.dirty = true end
+    if not _G.PlayerSpellsFrame then return end
     ns.Try("WatchGame", H.WatchGame)
 end)
 

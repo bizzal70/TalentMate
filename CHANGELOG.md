@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.3.0
+
+- **Edit Mode:** while the game's Edit Mode is open, the place and learn buttons grey out and say "Close Edit Mode first." Changing talents then can upset the game's own windows.
+- **The game's own "can talents be edited" check** is now asked too, and its reason shown beside the greyed buttons (in a fight, Edit Mode, or whatever the game says).
+- **A backup of your build choice.** Each character's chosen builds are also kept in TalentMate's account-wide saved data. If a character's own saved data comes back empty (lost in a sync, or a game version that skipped loading it), TalentMate puts the build back at login and says so. A build you put down on purpose stays put down.
+
 ## 1.2.0
 
 - **Wowhead's builds, first.** Every talent tree now has two builds: the one from Wowhead's WoW Forever leveling guide, shown first, and the players' pick TalentMate had before (from talentsforever.com and Method). The builds list shows Wowhead's three; a button swaps to the players' picks and back.

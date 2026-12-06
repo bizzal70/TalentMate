@@ -284,3 +284,31 @@ do
         { name = "Method WoW Forever Paladin leveling guide" }, { name = "Kami-Labs, WoW Forever Holy Priest levelling build" } }, checked = "2026-11-30" })
     check(text == "From Talents Forever, Method and Kami Labs, checked 30 Nov 2026", "sources by site name, each once: " .. text)
 end
+
+-- A copy of each character's build choice in the account's saved data.
+do
+    UNITS.player = { name = "Frostie" }
+    GetRealmName = function() return "Forever" end
+    local frost
+    for _, build in ipairs(ns.BUILDS.MAGE) do if build.spec == "Frost" then frost = build end end
+    ns.SetBuildID(frost.id)
+    local copies = 0
+    for _, copy in pairs(ns.db.backup or {}) do if copy.build == frost.id and copy.class == "MAGE" then copies = copies + 1 end end
+    check(copies == 1, "choosing a build keeps a copy in the account's saved data")
+    local kept = ns.char
+    ns.char = {}
+    check(ns.Restore() and ns.char.build == frost.id, "an empty character file gets the build back from the copy")
+    ns.SetBuildID(nil)
+    check(not ns.Restore() and ns.char.build == nil, "a build put down on purpose stays put down")
+    ns.char = kept
+    check(ns.db.backup["Frostie-Forever"] ~= nil, "kept by name and realm")
+end
+
+-- Edit Mode open: talents can't be changed, and it says why.
+do
+    EditModeManagerFrame = { IsShown = function() return true end }
+    local ok, why = ns.CanChange()
+    check(not ok and why == "Close Edit Mode first.", "Edit Mode open: " .. tostring(why))
+    EditModeManagerFrame = nil
+    check(ns.CanChange(), "Edit Mode closed: talents can be changed")
+end

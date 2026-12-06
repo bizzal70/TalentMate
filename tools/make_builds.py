@@ -1,6 +1,7 @@
 """Builds.lua from the research files in data/<CLASS>.json.
 
-Each file holds a class's Forever leveling builds (51 points, levels 10-60,
+Each file holds a class's Forever leveling builds (two per tree: Wowhead's
+guide, then the players' pick) (51 points, levels 10-60,
 a reason per point, sources) and its talent trees ("Name/max"). Only World
 of Warcraft: Forever sources are used; see each build's "sources".
 
@@ -42,9 +43,24 @@ def main():
                     maxima[name.lower()] = int(top)
         out.append("")
         out.append("ns.BUILDS.%s = {" % cls)
-        # One build per talent tree, in the game's tree order.
+        # Two builds per talent tree, in the game's tree order: Wowhead's guide
+        # ("wowhead", shown first) and the players' pick from Talents Forever
+        # and Method ("players").
         order = list((data.get("trees") or {}).keys())
-        builds = sorted(data["builds"], key=lambda b: order.index(b["spec"]) if b["spec"] in order else 99)
+        for build in data["builds"]:
+            build["kind"] = "wowhead" if build["id"].endswith("-wowhead") else "players"
+        builds = sorted(data["builds"], key=lambda b: (order.index(b["spec"]) if b["spec"] in order else 99,
+                                                      0 if b["kind"] == "wowhead" else 1))
+        seen = {}
+        for build in builds:
+            pair = (build["spec"], build["kind"])
+            if pair in seen:
+                problems.append("%s %s: a second %s build for %s (%s)" % (cls, build["id"], build["kind"], build["spec"], seen[pair]))
+            seen[pair] = build["id"]
+        for spec in order:
+            for kind in ("wowhead", "players"):
+                if (spec, kind) not in seen:
+                    problems.append("%s: no %s build for %s" % (cls, kind, spec))
         for build in builds:
             if order and build["spec"] not in order:
                 problems.append("%s %s: spec %r isn't one of the trees %s" % (cls, build["id"], build["spec"], order))
@@ -63,9 +79,9 @@ def main():
                 if top is not None and counts[key] > top:
                     problems.append("%s %s: %s over its %d ranks" % (cls, build["id"], point["talent"], top))
             out.append("    {")
-            for field in ("id", "name", "spec", "summary", "popularity", "order", "notes"):
+            for field in ("id", "name", "spec", "kind", "summary", "popularity", "order", "notes"):
                 out.append("        %s = %s," % (field, lua(build.get(field, ""))))
-            out.append("        checked = %s," % lua(data.get("checked", "")))
+            out.append("        checked = %s," % lua(build.get("checked") or data.get("checked", "")))
             out.append("        sources = {")
             for source in build.get("sources", []):
                 out.append("            { name = %s, url = %s }," % (lua(source["name"]), lua(source["url"])))

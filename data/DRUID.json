@@ -990,6 +990,982 @@
      "why": "Longer Rejuvenation, Regrowth and Moonfire"
     }
    ]
+  },
+  {
+   "id": "druid-balance-wowhead",
+   "name": "Balance (Wowhead)",
+   "spec": "Balance",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 38/0/13 (Balance, Feral Combat, Restoration).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Balance (guide updated 2026/11/26)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Balance Druid leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/druid/balance/dps-leveling-tips"
+    }
+   ],
+   "order": "combined",
+   "notes": "The guide's build is 44 points (its order stops at 53); the last 7 points come from TalentMate's other Balance build. Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Moonglow",
+     "tree": "Balance",
+     "why": "Damaging spells cost a lot less mana (1/3)"
+    },
+    {
+     "level": 16,
+     "talent": "Moonglow",
+     "tree": "Balance",
+     "why": "Damaging spells cost a lot less mana (2/3)"
+    },
+    {
+     "level": 17,
+     "talent": "Moonglow",
+     "tree": "Balance",
+     "why": "Damaging spells cost a lot less mana (3/3)"
+    },
+    {
+     "level": 18,
+     "talent": "Moon and Stars",
+     "tree": "Balance",
+     "why": "Stronger Moonfire and steadier Starfire casts; needed for Vengeance (1/2)"
+    },
+    {
+     "level": 19,
+     "talent": "Moon and Stars",
+     "tree": "Balance",
+     "why": "Stronger Moonfire and steadier Starfire casts; needed for Vengeance (2/2)"
+    },
+    {
+     "level": 20,
+     "talent": "Nature's Majesty",
+     "tree": "Balance",
+     "why": "More crit chance for spells and melee (1/2)"
+    },
+    {
+     "level": 21,
+     "talent": "Nature's Majesty",
+     "tree": "Balance",
+     "why": "More crit chance for spells and melee (2/2)"
+    },
+    {
+     "level": 22,
+     "talent": "Nature's Splendor",
+     "tree": "Balance",
+     "why": "Longer Moonfire, Insect Swarm and HoTs for more value per cast"
+    },
+    {
+     "level": 23,
+     "talent": "Nature's Reach",
+     "tree": "Balance",
+     "why": "Hit chance and longer Balance spell range (1/2)"
+    },
+    {
+     "level": 24,
+     "talent": "Nature's Reach",
+     "tree": "Balance",
+     "why": "Hit chance and longer Balance spell range (2/2)"
+    },
+    {
+     "level": 25,
+     "talent": "Insect Swarm",
+     "tree": "Balance",
+     "why": "Extra damage-over-time spell that also lowers enemy hit"
+    },
+    {
+     "level": 26,
+     "talent": "Vengeance",
+     "tree": "Balance",
+     "why": "Arcane and Nature crits hit much harder (1/5)"
+    },
+    {
+     "level": 27,
+     "talent": "Vengeance",
+     "tree": "Balance",
+     "why": "Arcane and Nature crits hit much harder (2/5)"
+    },
+    {
+     "level": 28,
+     "talent": "Vengeance",
+     "tree": "Balance",
+     "why": "Arcane and Nature crits hit much harder (3/5)"
+    },
+    {
+     "level": 29,
+     "talent": "Vengeance",
+     "tree": "Balance",
+     "why": "Arcane and Nature crits hit much harder (4/5)"
+    },
+    {
+     "level": 30,
+     "talent": "Vengeance",
+     "tree": "Balance",
+     "why": "Arcane and Nature crits hit much harder (5/5)"
+    },
+    {
+     "level": 31,
+     "talent": "Eclipse",
+     "tree": "Balance",
+     "why": "Wrath crits more and speeds up your next two Starfires, a strong Wrath-then-Starfire rhythm (1/3)"
+    },
+    {
+     "level": 32,
+     "talent": "Eclipse",
+     "tree": "Balance",
+     "why": "Wrath crits more and speeds up your next two Starfires, a strong Wrath-then-Starfire rhythm (2/3)"
+    },
+    {
+     "level": 33,
+     "talent": "Eclipse",
+     "tree": "Balance",
+     "why": "Wrath crits more and speeds up your next two Starfires, a strong Wrath-then-Starfire rhythm (3/3)"
+    },
+    {
+     "level": 34,
+     "talent": "Nature's Grace",
+     "tree": "Balance",
+     "why": "Spell crits speed up your next casts"
+    },
+    {
+     "level": 35,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (1/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (2/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (3/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (4/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (5/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Moonkin Form",
+     "tree": "Balance",
+     "why": "Capstone form: more spell damage and armor for solo play"
+    },
+    {
+     "level": 41,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (1/5)"
+    },
+    {
+     "level": 42,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (2/5)"
+    },
+    {
+     "level": 43,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (3/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (4/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (5/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (1/3)"
+    },
+    {
+     "level": 47,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (2/3)"
+    },
+    {
+     "level": 48,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (3/3)"
+    },
+    {
+     "level": 49,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (1/5)"
+    },
+    {
+     "level": 50,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (2/5)"
+    },
+    {
+     "level": 51,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (3/5)"
+    },
+    {
+     "level": 52,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (4/5)"
+    },
+    {
+     "level": 53,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (5/5)"
+    },
+    {
+     "level": 54,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (1/5)"
+    },
+    {
+     "level": 55,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (2/5)"
+    },
+    {
+     "level": 56,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (3/5)"
+    },
+    {
+     "level": 57,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (4/5)"
+    },
+    {
+     "level": 58,
+     "talent": "Dreamstate",
+     "tree": "Balance",
+     "why": "Innervate on an ally restores your mana too; mainly a step toward Moonkin (5/5)"
+    },
+    {
+     "level": 59,
+     "talent": "Improved Starfire",
+     "tree": "Balance",
+     "why": "Starfire can stun the target, so fewer hits land on you while you cast (1/2)"
+    },
+    {
+     "level": 60,
+     "talent": "Improved Starfire",
+     "tree": "Balance",
+     "why": "Starfire can stun the target, so fewer hits land on you while you cast (2/2)"
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "druid-feral-wowhead",
+   "name": "Feral Combat (Wowhead)",
+   "spec": "Feral Combat",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 0/34/17 (Balance, Feral Combat, Restoration).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Feral Combat (guide updated 2026/12/02)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Feral Combat Druid leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Ferocity",
+     "tree": "Feral Combat",
+     "why": "Cheaper Maul, Swipe, Claw and Rake, so more attacks per fight (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Feral Swiftness",
+     "tree": "Feral Combat",
+     "why": "Faster Cat Form running and extra dodge (1/2)"
+    },
+    {
+     "level": 16,
+     "talent": "Feral Swiftness",
+     "tree": "Feral Combat",
+     "why": "Faster Cat Form running and extra dodge (2/2)"
+    },
+    {
+     "level": 17,
+     "talent": "Feral Instinct",
+     "tree": "Feral Combat",
+     "why": "Stronger Swipe for groups, and better Prowl stealth (1/3)"
+    },
+    {
+     "level": 18,
+     "talent": "Feral Instinct",
+     "tree": "Feral Combat",
+     "why": "Stronger Swipe for groups, and better Prowl stealth (2/3)"
+    },
+    {
+     "level": 19,
+     "talent": "Feral Instinct",
+     "tree": "Feral Combat",
+     "why": "Stronger Swipe for groups, and better Prowl stealth (3/3)"
+    },
+    {
+     "level": 20,
+     "talent": "Feral Charge",
+     "tree": "Feral Combat",
+     "why": "Gap closer that roots the target and interrupts casts"
+    },
+    {
+     "level": 21,
+     "talent": "Savage Fury",
+     "tree": "Feral Combat",
+     "why": "More damage from Claw, Rake, Shred, Maul and Swipe; needed for Lacerate (1/2)"
+    },
+    {
+     "level": 22,
+     "talent": "Savage Fury",
+     "tree": "Feral Combat",
+     "why": "More damage from Claw, Rake, Shred, Maul and Swipe; needed for Lacerate (2/2)"
+    },
+    {
+     "level": 23,
+     "talent": "Sharpened Claws",
+     "tree": "Feral Combat",
+     "why": "Higher crit in Cat and Bear; needed for Blood Frenzy (1/2)"
+    },
+    {
+     "level": 24,
+     "talent": "Sharpened Claws",
+     "tree": "Feral Combat",
+     "why": "Higher crit in Cat and Bear; needed for Blood Frenzy (2/2)"
+    },
+    {
+     "level": 25,
+     "talent": "Predatory Discipline",
+     "tree": "Feral Combat",
+     "why": "Changes how Ferocious Bite uses energy; needed for Shifting Power"
+    },
+    {
+     "level": 26,
+     "talent": "Blood Frenzy",
+     "tree": "Feral Combat",
+     "why": "Bear crits give extra rage, plus more feral damage (1/2)"
+    },
+    {
+     "level": 27,
+     "talent": "Blood Frenzy",
+     "tree": "Feral Combat",
+     "why": "Bear crits give extra rage, plus more feral damage (2/2)"
+    },
+    {
+     "level": 28,
+     "talent": "Lacerate",
+     "tree": "Feral Combat",
+     "why": "Bleed attack that stacks and feeds Rend and Tear"
+    },
+    {
+     "level": 29,
+     "talent": "Predatory Strikes",
+     "tree": "Feral Combat",
+     "why": "Large attack power boost in forms that scales with level (1/3)"
+    },
+    {
+     "level": 30,
+     "talent": "Leader of the Pack",
+     "tree": "Feral Combat",
+     "why": "Crit aura for you and the party in forms; needed for Primal Bite"
+    },
+    {
+     "level": 31,
+     "talent": "Natural Instinct",
+     "tree": "Feral Combat",
+     "why": "Bigger melee crits and some spell healing from Intellect (1/2)"
+    },
+    {
+     "level": 32,
+     "talent": "Natural Instinct",
+     "tree": "Feral Combat",
+     "why": "Bigger melee crits and some spell healing from Intellect (2/2)"
+    },
+    {
+     "level": 33,
+     "talent": "Predatory Strikes",
+     "tree": "Feral Combat",
+     "why": "Large attack power boost in forms that scales with level (2/3)"
+    },
+    {
+     "level": 34,
+     "talent": "Predatory Strikes",
+     "tree": "Feral Combat",
+     "why": "Large attack power boost in forms that scales with level (3/3)"
+    },
+    {
+     "level": 35,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (1/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (2/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (3/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (4/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Rend and Tear",
+     "tree": "Feral Combat",
+     "why": "More melee damage on bleeding targets (5/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Shifting Power",
+     "tree": "Feral Combat",
+     "why": "Capstone: trade mana for energy to keep attacking in Cat"
+    },
+    {
+     "level": 41,
+     "talent": "Primal Bite",
+     "tree": "Feral Combat",
+     "why": "Strong bite with high threat, useful in Bear"
+    },
+    {
+     "level": 42,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (1/5)"
+    },
+    {
+     "level": 43,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (2/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (3/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (4/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Heart of the Wild",
+     "tree": "Restoration",
+     "why": "More Intellect, plus Stamina in Bear or Strength in Cat (5/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Natural Shapeshifter",
+     "tree": "Restoration",
+     "why": "Changing form costs less mana, so swapping in and out of forms to heal or fight doesn't drain you."
+    },
+    {
+     "level": 48,
+     "talent": "Natural Shapeshifter",
+     "tree": "Restoration",
+     "why": "Changing form costs less mana, so swapping in and out of forms to heal or fight doesn't drain you."
+    },
+    {
+     "level": 49,
+     "talent": "Natural Shapeshifter",
+     "tree": "Restoration",
+     "why": "Changing form costs less mana, so swapping in and out of forms to heal or fight doesn't drain you."
+    },
+    {
+     "level": 50,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (1/3)"
+    },
+    {
+     "level": 51,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (2/3)"
+    },
+    {
+     "level": 52,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (3/3)"
+    },
+    {
+     "level": 53,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (1/5)"
+    },
+    {
+     "level": 54,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (2/5)"
+    },
+    {
+     "level": 55,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (3/5)"
+    },
+    {
+     "level": 56,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (4/5)"
+    },
+    {
+     "level": 57,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (5/5)"
+    },
+    {
+     "level": 58,
+     "talent": "Swiftmend",
+     "tree": "Restoration",
+     "why": "Instant big heal that uses an active Rejuvenation or Regrowth"
+    },
+    {
+     "level": 59,
+     "talent": "Brutal Impact",
+     "tree": "Feral Combat",
+     "why": "Longer Bash and Pounce stuns, and Bash comes back much sooner, so you can stop a heal or a runner more often."
+    },
+    {
+     "level": 60,
+     "talent": "Brutal Impact",
+     "tree": "Feral Combat",
+     "why": "Longer Bash and Pounce stuns, and Bash comes back much sooner, so you can stop a heal or a runner more often."
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "druid-restoration-wowhead",
+   "name": "Restoration (Wowhead)",
+   "spec": "Restoration",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 23/0/28 (Balance, Feral Combat, Restoration).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Restoration (guide updated 2026/11/25)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Restoration Druid leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/healer-leveling-tips"
+    },
+    {
+     "name": "Wowhead, the guide's talent calculator build",
+     "url": "https://www.wowhead.com/forever/talent-calc/druid/vgakgd5530203110021--505300510311103_t0/0A2ADcch0EbbbhGbjbCpN2ggggmgcccnKprrr"
+    }
+   ],
+   "order": "exact",
+   "notes": "The guide gives the final talent split; the level-by-level order is the guide's own talent calculator link. Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Starlight Wrath",
+     "tree": "Balance",
+     "why": "Faster, cheaper Wrath and faster Starfire from the first point (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (1/5)"
+    },
+    {
+     "level": 16,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (2/5)"
+    },
+    {
+     "level": 17,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (3/5)"
+    },
+    {
+     "level": 18,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (4/5)"
+    },
+    {
+     "level": 19,
+     "talent": "Nature's Focus",
+     "tree": "Restoration",
+     "why": "Getting hit rarely delays your Wrath and Starfire casts while mobs are on you (5/5)"
+    },
+    {
+     "level": 20,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (1/3)"
+    },
+    {
+     "level": 21,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (2/3)"
+    },
+    {
+     "level": 22,
+     "talent": "Reflection",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (3/3)"
+    },
+    {
+     "level": 23,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (1/5)"
+    },
+    {
+     "level": 24,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (2/5)"
+    },
+    {
+     "level": 25,
+     "talent": "Bloom",
+     "tree": "Restoration",
+     "why": "Rejuvenation and Regrowth end with an extra heal"
+    },
+    {
+     "level": 26,
+     "talent": "Nature's Majesty",
+     "tree": "Balance",
+     "why": "More crit chance for spells and melee (1/2)"
+    },
+    {
+     "level": 27,
+     "talent": "Nature's Majesty",
+     "tree": "Balance",
+     "why": "More crit chance for spells and melee (2/2)"
+    },
+    {
+     "level": 28,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (1/5)"
+    },
+    {
+     "level": 29,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (2/5)"
+    },
+    {
+     "level": 30,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (3/5)"
+    },
+    {
+     "level": 31,
+     "talent": "Nature's Splendor",
+     "tree": "Balance",
+     "why": "Longer Moonfire, Insect Swarm and HoTs for more value per cast"
+    },
+    {
+     "level": 32,
+     "talent": "Improved Entangling Roots",
+     "tree": "Balance",
+     "why": "Roots hurt more and hold through more damage before they break, so a rooted enemy stays put while you finish it."
+    },
+    {
+     "level": 33,
+     "talent": "Improved Entangling Roots",
+     "tree": "Balance",
+     "why": "Roots hurt more and hold through more damage before they break, so a rooted enemy stays put while you finish it."
+    },
+    {
+     "level": 34,
+     "talent": "Improved Entangling Roots",
+     "tree": "Balance",
+     "why": "Roots hurt more and hold through more damage before they break, so a rooted enemy stays put while you finish it."
+    },
+    {
+     "level": 35,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (4/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Insect Swarm",
+     "tree": "Balance",
+     "why": "Extra damage-over-time spell that also lowers enemy hit"
+    },
+    {
+     "level": 37,
+     "talent": "Genesis",
+     "tree": "Balance",
+     "why": "Bleeds and HoTs tick harder; also opens row two of Balance (5/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Moonglow",
+     "tree": "Balance",
+     "why": "Damaging spells cost a lot less mana (1/3)"
+    },
+    {
+     "level": 39,
+     "talent": "Moonglow",
+     "tree": "Balance",
+     "why": "Damaging spells cost a lot less mana (2/3)"
+    },
+    {
+     "level": 40,
+     "talent": "Moonglow",
+     "tree": "Balance",
+     "why": "Damaging spells cost a lot less mana (3/3)"
+    },
+    {
+     "level": 41,
+     "talent": "Nature's Grace",
+     "tree": "Balance",
+     "why": "Spell crits speed up your next casts"
+    },
+    {
+     "level": 42,
+     "talent": "Overgrowth",
+     "tree": "Balance",
+     "why": "Entangling Roots can hold more than one enemy at once, handy when a pull brings friends."
+    },
+    {
+     "level": 43,
+     "talent": "Overgrowth",
+     "tree": "Balance",
+     "why": "Entangling Roots can hold more than one enemy at once, handy when a pull brings friends."
+    },
+    {
+     "level": 44,
+     "talent": "Gift of Nature",
+     "tree": "Restoration",
+     "why": "All your heals are stronger (1/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Gift of Nature",
+     "tree": "Restoration",
+     "why": "All your heals are stronger (2/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Gift of Nature",
+     "tree": "Restoration",
+     "why": "All your heals are stronger (3/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Gift of Nature",
+     "tree": "Restoration",
+     "why": "All your heals are stronger (4/5)"
+    },
+    {
+     "level": 48,
+     "talent": "Swiftmend",
+     "tree": "Restoration",
+     "why": "Instant big heal that uses an active Rejuvenation or Regrowth"
+    },
+    {
+     "level": 49,
+     "talent": "Gift of Nature",
+     "tree": "Restoration",
+     "why": "All your heals are stronger (5/5)"
+    },
+    {
+     "level": 50,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (3/5)"
+    },
+    {
+     "level": 51,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (4/5)"
+    },
+    {
+     "level": 52,
+     "talent": "Naturalist",
+     "tree": "Restoration",
+     "why": "More damage on everything, plus faster Healing Touch (5/5)"
+    },
+    {
+     "level": 53,
+     "talent": "Nature's Swiftness",
+     "tree": "Restoration",
+     "why": "Makes your next Nature spell instant, an emergency heal"
+    },
+    {
+     "level": 54,
+     "talent": "Improved Rejuvenation",
+     "tree": "Restoration",
+     "why": "Stronger Rejuvenation (1/3)"
+    },
+    {
+     "level": 55,
+     "talent": "Improved Rejuvenation",
+     "tree": "Restoration",
+     "why": "Stronger Rejuvenation (2/3)"
+    },
+    {
+     "level": 56,
+     "talent": "Improved Rejuvenation",
+     "tree": "Restoration",
+     "why": "Stronger Rejuvenation (3/3)"
+    },
+    {
+     "level": 57,
+     "talent": "Living Spirit",
+     "tree": "Restoration",
+     "why": "More Spirit, so faster mana regen (1/3)"
+    },
+    {
+     "level": 58,
+     "talent": "Improved Regrowth",
+     "tree": "Restoration",
+     "why": "Regrowth crits much more often (1/5)"
+    },
+    {
+     "level": 59,
+     "talent": "Improved Regrowth",
+     "tree": "Restoration",
+     "why": "Regrowth crits much more often (2/5)"
+    },
+    {
+     "level": 60,
+     "talent": "Improved Regrowth",
+     "tree": "Restoration",
+     "why": "Regrowth crits much more often (3/5)"
+    }
+   ],
+   "checked": "2026-12-06"
   }
  ],
  "trees": {

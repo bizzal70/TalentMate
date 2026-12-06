@@ -14,7 +14,7 @@ When you level up, chat says where the new point goes. The minimap button shows 
 
 ## Builds
 
-One leveling build for each talent tree of every class, from levels 10 to 60, chosen from the most popular in World of Warcraft: Forever community guides (talentsforever.com's leveling data and Method's Forever guides). Each point has its own reason, written for TalentMate. Each build lists its sources and the date they were checked; where a source didn't give the full order, the build says the rest was worked out from what most players take. Only Forever sources are used, never Classic.
+Two leveling builds for each talent tree of every class, from levels 10 to 60: the one from **Wowhead's WoW Forever leveling guide** (shown first) and the players' pick, chosen from the most popular in World of Warcraft: Forever community guides (talentsforever.com's leveling data and Method's Forever guides). A button in the builds list swaps between the two. Each point has its own reason, written for TalentMate. Each build lists its sources and the date they were checked; where a source didn't give the full order, the build says the rest was worked out from what most players take. Only Forever sources are used, never Classic.
 
 TalentMate follows what you've actually spent: if you took something else, it says so and carries on with the build from where you are. It never learns or resets anything unless you press it.
 

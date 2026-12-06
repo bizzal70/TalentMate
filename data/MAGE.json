@@ -1002,6 +1002,978 @@
      "why": "Big crit chance on frozen targets, which also feeds Ignite and mana refunds."
     }
    ]
+  },
+  {
+   "id": "mage-frost-wowhead",
+   "name": "Frost (Wowhead)",
+   "spec": "Frost",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 7/0/44 (Arcane, Fire, Frost).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Frost (guide updated 2026/11/30)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Frost Mage leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Wand Specialization",
+     "tree": "Arcane",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 11,
+     "talent": "Wand Specialization",
+     "tree": "Arcane",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 12,
+     "talent": "Improved Frostbolt",
+     "tree": "Frost",
+     "why": "Faster Frostbolt casts, so each pull ends sooner and you take fewer hits."
+    },
+    {
+     "level": 13,
+     "talent": "Improved Frostbolt",
+     "tree": "Frost",
+     "why": "Faster Frostbolt casts, so each pull ends sooner and you take fewer hits."
+    },
+    {
+     "level": 14,
+     "talent": "Improved Frostbolt",
+     "tree": "Frost",
+     "why": "Faster Frostbolt casts, so each pull ends sooner and you take fewer hits."
+    },
+    {
+     "level": 15,
+     "talent": "Improved Frostbolt",
+     "tree": "Frost",
+     "why": "Faster Frostbolt casts, so each pull ends sooner and you take fewer hits."
+    },
+    {
+     "level": 16,
+     "talent": "Improved Frostbolt",
+     "tree": "Frost",
+     "why": "Faster Frostbolt casts, so each pull ends sooner and you take fewer hits."
+    },
+    {
+     "level": 17,
+     "talent": "Frostbite",
+     "tree": "Frost",
+     "why": "Your slows can root the target in place, giving free casts while it cannot reach you."
+    },
+    {
+     "level": 18,
+     "talent": "Frostbite",
+     "tree": "Frost",
+     "why": "Your slows can root the target in place, giving free casts while it cannot reach you."
+    },
+    {
+     "level": 19,
+     "talent": "Frostbite",
+     "tree": "Frost",
+     "why": "Your slows can root the target in place, giving free casts while it cannot reach you."
+    },
+    {
+     "level": 20,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Higher spell hit, so fewer resisted Frostbolts against higher-level mobs."
+    },
+    {
+     "level": 21,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Higher spell hit, so fewer resisted Frostbolts against higher-level mobs."
+    },
+    {
+     "level": 22,
+     "talent": "Ice Lance",
+     "tree": "Frost",
+     "why": "Instant spell that hits very hard on frozen targets; pairs with Nova and Frostbite."
+    },
+    {
+     "level": 23,
+     "talent": "Improved Blizzard",
+     "tree": "Frost",
+     "why": "Blizzard slows what it hits, making AoE kiting of large packs safer."
+    },
+    {
+     "level": 24,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Frost crits hit much harder; this is the main damage boost of the early tree."
+    },
+    {
+     "level": 25,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Frost crits hit much harder; this is the main damage boost of the early tree."
+    },
+    {
+     "level": 26,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Frost crits hit much harder; this is the main damage boost of the early tree."
+    },
+    {
+     "level": 27,
+     "talent": "Shatter",
+     "tree": "Frost",
+     "why": "Big crit bonus against frozen targets, turning Nova and Frostbite roots into burst."
+    },
+    {
+     "level": 28,
+     "talent": "Shatter",
+     "tree": "Frost",
+     "why": "Big crit bonus against frozen targets, turning Nova and Frostbite roots into burst."
+    },
+    {
+     "level": 29,
+     "talent": "Shatter",
+     "tree": "Frost",
+     "why": "Big crit bonus against frozen targets, turning Nova and Frostbite roots into burst."
+    },
+    {
+     "level": 30,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Frost crits hit much harder; this is the main damage boost of the early tree."
+    },
+    {
+     "level": 31,
+     "talent": "Ice Shards",
+     "tree": "Frost",
+     "why": "Frost crits hit much harder; this is the main damage boost of the early tree."
+    },
+    {
+     "level": 32,
+     "talent": "Fingers of Frost",
+     "tree": "Frost",
+     "why": "Slows can make your next two spells act as if the target is frozen: free Shatter crits."
+    },
+    {
+     "level": 33,
+     "talent": "Fingers of Frost",
+     "tree": "Frost",
+     "why": "Slows can make your next two spells act as if the target is frozen: free Shatter crits."
+    },
+    {
+     "level": 34,
+     "talent": "Cold Snap",
+     "tree": "Frost",
+     "why": "Resets your Frost cooldowns, giving a second Nova or Ice Block when needed."
+    },
+    {
+     "level": 35,
+     "talent": "Improved Cone of Cold",
+     "tree": "Frost",
+     "why": "Much stronger Cone of Cold for group pulls and finishing kited packs."
+    },
+    {
+     "level": 36,
+     "talent": "Improved Cone of Cold",
+     "tree": "Frost",
+     "why": "Much stronger Cone of Cold for group pulls and finishing kited packs."
+    },
+    {
+     "level": 37,
+     "talent": "Winter's Chill",
+     "tree": "Frost",
+     "why": "Frostbolt and empowered Ice Lance set up a stronger Cone of Cold for AoE pulls."
+    },
+    {
+     "level": 38,
+     "talent": "Winter's Chill",
+     "tree": "Frost",
+     "why": "Frostbolt and empowered Ice Lance set up a stronger Cone of Cold for AoE pulls."
+    },
+    {
+     "level": 39,
+     "talent": "Winter's Chill",
+     "tree": "Frost",
+     "why": "Frostbolt and empowered Ice Lance set up a stronger Cone of Cold for AoE pulls."
+    },
+    {
+     "level": 40,
+     "talent": "Winter's Chill",
+     "tree": "Frost",
+     "why": "Frostbolt and empowered Ice Lance set up a stronger Cone of Cold for AoE pulls."
+    },
+    {
+     "level": 41,
+     "talent": "Winter's Chill",
+     "tree": "Frost",
+     "why": "Frostbolt and empowered Ice Lance set up a stronger Cone of Cold for AoE pulls."
+    },
+    {
+     "level": 42,
+     "talent": "Ice Barrier",
+     "tree": "Frost",
+     "why": "Absorb shield that also raises Frost damage and stops spell pushback."
+    },
+    {
+     "level": 43,
+     "talent": "Ice Block",
+     "tree": "Frost",
+     "why": "Emergency button: become immune for a few seconds when a pull goes wrong."
+    },
+    {
+     "level": 44,
+     "talent": "Improved Cone of Cold",
+     "tree": "Frost",
+     "why": "Much stronger Cone of Cold for group pulls and finishing kited packs."
+    },
+    {
+     "level": 45,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Higher spell hit, so fewer resisted Frostbolts against higher-level mobs."
+    },
+    {
+     "level": 46,
+     "talent": "Improved Blizzard",
+     "tree": "Frost",
+     "why": "Blizzard slows what it hits, making AoE kiting of large packs safer."
+    },
+    {
+     "level": 47,
+     "talent": "Improved Blizzard",
+     "tree": "Frost",
+     "why": "Blizzard slows what it hits, making AoE kiting of large packs safer."
+    },
+    {
+     "level": 48,
+     "talent": "Frost Channeling",
+     "tree": "Frost",
+     "why": "Cheaper Frost spells: more pulls per drink."
+    },
+    {
+     "level": 49,
+     "talent": "Frost Channeling",
+     "tree": "Frost",
+     "why": "Cheaper Frost spells: more pulls per drink."
+    },
+    {
+     "level": 50,
+     "talent": "Frost Channeling",
+     "tree": "Frost",
+     "why": "Cheaper Frost spells: more pulls per drink."
+    },
+    {
+     "level": 51,
+     "talent": "Permafrost",
+     "tree": "Frost",
+     "why": "Longer, stronger slows; more time to kite and more chances for Frostbite procs."
+    },
+    {
+     "level": 52,
+     "talent": "Permafrost",
+     "tree": "Frost",
+     "why": "Longer, stronger slows; more time to kite and more chances for Frostbite procs."
+    },
+    {
+     "level": 53,
+     "talent": "Permafrost",
+     "tree": "Frost",
+     "why": "Longer, stronger slows; more time to kite and more chances for Frostbite procs."
+    },
+    {
+     "level": 54,
+     "talent": "Arctic Reach",
+     "tree": "Frost",
+     "why": "Longer Frostbolt and Ice Lance range and bigger Nova and Cone, so you start fights safer."
+    },
+    {
+     "level": 55,
+     "talent": "Arctic Reach",
+     "tree": "Frost",
+     "why": "Longer Frostbolt and Ice Lance range and bigger Nova and Cone, so you start fights safer."
+    },
+    {
+     "level": 56,
+     "talent": "Arcane Resilience",
+     "tree": "Arcane",
+     "why": "Extra armor from your Intellect, so melee hits that reach you hurt less."
+    },
+    {
+     "level": 57,
+     "talent": "Arcane Resilience",
+     "tree": "Arcane",
+     "why": "Extra armor from your Intellect, so melee hits that reach you hurt less."
+    },
+    {
+     "level": 58,
+     "talent": "Arcane Resilience",
+     "tree": "Arcane",
+     "why": "Extra armor from your Intellect, so melee hits that reach you hurt less."
+    },
+    {
+     "level": 59,
+     "talent": "Arcane Subtlety",
+     "tree": "Arcane",
+     "why": "Lowers target resistances and Arcane threat."
+    },
+    {
+     "level": 60,
+     "talent": "Arcane Subtlety",
+     "tree": "Arcane",
+     "why": "Lowers target resistances and Arcane threat."
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "mage-fire-wowhead",
+   "name": "Fire (Wowhead)",
+   "spec": "Fire",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 18/31/2 (Arcane, Fire, Frost).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Fire (guide updated 2026/12/05)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Fire Mage leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/mage/fire/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 11,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 12,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 13,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 14,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 15,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Higher spell hit, so fewer resisted Frostbolts against higher-level mobs."
+    },
+    {
+     "level": 16,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 17,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 18,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 19,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 20,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 21,
+     "talent": "Pyroblast",
+     "tree": "Fire",
+     "why": "A huge opener; cast it before the mob arrives for a free chunk of its health."
+    },
+    {
+     "level": 22,
+     "talent": "Improved Fire Blast",
+     "tree": "Fire",
+     "why": "Fire Blast comes back faster and reaches further, so you can finish runners and fleeing enemies."
+    },
+    {
+     "level": 23,
+     "talent": "Improved Fire Blast",
+     "tree": "Fire",
+     "why": "Fire Blast comes back faster and reaches further, so you can finish runners and fleeing enemies."
+    },
+    {
+     "level": 24,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 25,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 26,
+     "talent": "Heating Up",
+     "tree": "Fire",
+     "why": "Crits speed up your next Pyroblast, so it fits into fights, not just openers."
+    },
+    {
+     "level": 27,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 28,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 29,
+     "talent": "Ignite",
+     "tree": "Fire",
+     "why": "Fire crits leave a burn that adds a big chunk of extra damage for free."
+    },
+    {
+     "level": 30,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 31,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 32,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 33,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 34,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 35,
+     "talent": "Missile Barrage",
+     "tree": "Arcane",
+     "why": "Your casts can proc a faster, free Arcane Missiles."
+    },
+    {
+     "level": 36,
+     "talent": "Missile Barrage",
+     "tree": "Arcane",
+     "why": "Your casts can proc a faster, free Arcane Missiles."
+    },
+    {
+     "level": 37,
+     "talent": "Arcane Subtlety",
+     "tree": "Arcane",
+     "why": "Lowers target resistances and Arcane threat."
+    },
+    {
+     "level": 38,
+     "talent": "Arcane Subtlety",
+     "tree": "Arcane",
+     "why": "Lowers target resistances and Arcane threat."
+    },
+    {
+     "level": 39,
+     "talent": "Flame Throwing",
+     "tree": "Fire",
+     "why": "Longer Fire spell range, so you open pulls from further away."
+    },
+    {
+     "level": 40,
+     "talent": "Flame Throwing",
+     "tree": "Fire",
+     "why": "Longer Fire spell range, so you open pulls from further away."
+    },
+    {
+     "level": 41,
+     "talent": "Critical Mass",
+     "tree": "Fire",
+     "why": "More Fire crit feeds Ignite, Heating Up and Master of Elements all at once."
+    },
+    {
+     "level": 42,
+     "talent": "Critical Mass",
+     "tree": "Fire",
+     "why": "More Fire crit feeds Ignite, Heating Up and Master of Elements all at once."
+    },
+    {
+     "level": 43,
+     "talent": "Critical Mass",
+     "tree": "Fire",
+     "why": "More Fire crit feeds Ignite, Heating Up and Master of Elements all at once."
+    },
+    {
+     "level": 44,
+     "talent": "Burning Soul",
+     "tree": "Fire",
+     "why": "Hits stop pushing back your casts, so Fireball still lands when mobs reach you."
+    },
+    {
+     "level": 45,
+     "talent": "Fire Power",
+     "tree": "Fire",
+     "why": "More Fire damage for each of your burns on the target; easy to keep high."
+    },
+    {
+     "level": 46,
+     "talent": "Fire Power",
+     "tree": "Fire",
+     "why": "More Fire damage for each of your burns on the target; easy to keep high."
+    },
+    {
+     "level": 47,
+     "talent": "Fire Power",
+     "tree": "Fire",
+     "why": "More Fire damage for each of your burns on the target; easy to keep high."
+    },
+    {
+     "level": 48,
+     "talent": "Burning Soul",
+     "tree": "Fire",
+     "why": "Hits stop pushing back your casts, so Fireball still lands when mobs reach you."
+    },
+    {
+     "level": 49,
+     "talent": "Burning Soul",
+     "tree": "Fire",
+     "why": "Hits stop pushing back your casts, so Fireball still lands when mobs reach you."
+    },
+    {
+     "level": 50,
+     "talent": "Combustion",
+     "tree": "Fire",
+     "why": "Fire's capstone: each Fire hit adds crit until you crit a few times, a big burst for hard pulls."
+    },
+    {
+     "level": 51,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Higher spell hit, so fewer resisted Frostbolts against higher-level mobs."
+    },
+    {
+     "level": 52,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 53,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 54,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 55,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 56,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 57,
+     "talent": "Arcane Blast",
+     "tree": "Arcane",
+     "why": "New stacking nuke that grows stronger with each cast; the core of the spec."
+    },
+    {
+     "level": 58,
+     "talent": "Arcane Meditation",
+     "tree": "Arcane",
+     "why": "Keep half your mana regen while casting, so less time drinking."
+    },
+    {
+     "level": 59,
+     "talent": "Arcane Meditation",
+     "tree": "Arcane",
+     "why": "Keep half your mana regen while casting, so less time drinking."
+    },
+    {
+     "level": 60,
+     "talent": "Arcane Meditation",
+     "tree": "Arcane",
+     "why": "Keep half your mana regen while casting, so less time drinking."
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "mage-arcane-wowhead",
+   "name": "Arcane (Wowhead)",
+   "spec": "Arcane",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 36/12/3 (Arcane, Fire, Frost).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Arcane (guide updated 2026/12/05)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Arcane Mage leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Wand Specialization",
+     "tree": "Arcane",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 11,
+     "talent": "Wand Specialization",
+     "tree": "Arcane",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 12,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Higher spell hit, so fewer resisted Frostbolts against higher-level mobs."
+    },
+    {
+     "level": 13,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 14,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 15,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 16,
+     "talent": "Missile Barrage",
+     "tree": "Arcane",
+     "why": "Your casts can proc a faster, free Arcane Missiles."
+    },
+    {
+     "level": 17,
+     "talent": "Missile Barrage",
+     "tree": "Arcane",
+     "why": "Your casts can proc a faster, free Arcane Missiles."
+    },
+    {
+     "level": 18,
+     "talent": "Arcane Subtlety",
+     "tree": "Arcane",
+     "why": "Lowers target resistances and Arcane threat."
+    },
+    {
+     "level": 19,
+     "talent": "Arcane Subtlety",
+     "tree": "Arcane",
+     "why": "Lowers target resistances and Arcane threat."
+    },
+    {
+     "level": 20,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 21,
+     "talent": "Arcane Blast",
+     "tree": "Arcane",
+     "why": "New stacking nuke that grows stronger with each cast; the core of the spec."
+    },
+    {
+     "level": 22,
+     "talent": "Improved Channeling",
+     "tree": "Arcane",
+     "why": "Arcane Missiles stops losing cast time when you get hit, so damage keeps flowing."
+    },
+    {
+     "level": 23,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 24,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 25,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 26,
+     "talent": "Arcane Wrath",
+     "tree": "Arcane",
+     "why": "Second Arcane nuke that scales with your max mana."
+    },
+    {
+     "level": 27,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 28,
+     "talent": "Arcane Concentration",
+     "tree": "Arcane",
+     "why": "Spells can trigger Clearcasting for a free next spell, saving a lot of mana."
+    },
+    {
+     "level": 29,
+     "talent": "Arcane Meditation",
+     "tree": "Arcane",
+     "why": "Keep half your mana regen while casting, so less time drinking."
+    },
+    {
+     "level": 30,
+     "talent": "Arcane Meditation",
+     "tree": "Arcane",
+     "why": "Keep half your mana regen while casting, so less time drinking."
+    },
+    {
+     "level": 31,
+     "talent": "Arcane Meditation",
+     "tree": "Arcane",
+     "why": "Keep half your mana regen while casting, so less time drinking."
+    },
+    {
+     "level": 32,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Higher spell hit, so fewer resisted Frostbolts against higher-level mobs."
+    },
+    {
+     "level": 33,
+     "talent": "Arcane Mind",
+     "tree": "Arcane",
+     "why": "More Intellect and much bigger Arcane crits."
+    },
+    {
+     "level": 34,
+     "talent": "Arcane Mind",
+     "tree": "Arcane",
+     "why": "More Intellect and much bigger Arcane crits."
+    },
+    {
+     "level": 35,
+     "talent": "Arcane Mind",
+     "tree": "Arcane",
+     "why": "More Intellect and much bigger Arcane crits."
+    },
+    {
+     "level": 36,
+     "talent": "Arcane Mind",
+     "tree": "Arcane",
+     "why": "More Intellect and much bigger Arcane crits."
+    },
+    {
+     "level": 37,
+     "talent": "Arcane Mind",
+     "tree": "Arcane",
+     "why": "More Intellect and much bigger Arcane crits."
+    },
+    {
+     "level": 38,
+     "talent": "Presence of Mind",
+     "tree": "Arcane",
+     "why": "Make one spell instant: a free opener or an emergency Polymorph."
+    },
+    {
+     "level": 39,
+     "talent": "Arcane Impact",
+     "tree": "Arcane",
+     "why": "More crit chance on Arcane spells."
+    },
+    {
+     "level": 40,
+     "talent": "Arcane Impact",
+     "tree": "Arcane",
+     "why": "More crit chance on Arcane spells."
+    },
+    {
+     "level": 41,
+     "talent": "Arcane Impact",
+     "tree": "Arcane",
+     "why": "More crit chance on Arcane spells."
+    },
+    {
+     "level": 42,
+     "talent": "Arcane Instability",
+     "tree": "Arcane",
+     "why": "Flat boost to spell damage and crit chance."
+    },
+    {
+     "level": 43,
+     "talent": "Arcane Instability",
+     "tree": "Arcane",
+     "why": "Flat boost to spell damage and crit chance."
+    },
+    {
+     "level": 44,
+     "talent": "Arcane Instability",
+     "tree": "Arcane",
+     "why": "Flat boost to spell damage and crit chance."
+    },
+    {
+     "level": 45,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 46,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 47,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 48,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 49,
+     "talent": "Accelerant",
+     "tree": "Fire",
+     "why": "Faster Arcane Wrath (and Fireball) casts."
+    },
+    {
+     "level": 50,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 51,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 52,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 53,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 54,
+     "talent": "Incineration",
+     "tree": "Fire",
+     "why": "Cross-tree pick: extra crit on Ice Lance (and Fire Blast) for more Shatter burst."
+    },
+    {
+     "level": 55,
+     "talent": "Arcane Power",
+     "tree": "Arcane",
+     "why": "Cooldown for 30% more damage for 15 seconds; great for hard pulls and elites."
+    },
+    {
+     "level": 56,
+     "talent": "Precision",
+     "tree": "Frost",
+     "why": "Higher spell hit, so fewer resisted Frostbolts against higher-level mobs."
+    },
+    {
+     "level": 57,
+     "talent": "Arcane Geometry",
+     "tree": "Arcane",
+     "why": "Longer range on Arcane spells, so you start fights further away."
+    },
+    {
+     "level": 58,
+     "talent": "Arcane Geometry",
+     "tree": "Arcane",
+     "why": "Longer range on Arcane spells, so you start fights further away."
+    },
+    {
+     "level": 59,
+     "talent": "Improved Fire Blast",
+     "tree": "Fire",
+     "why": "Fire Blast comes back faster and reaches further, so you can finish runners and fleeing enemies."
+    },
+    {
+     "level": 60,
+     "talent": "Improved Fire Blast",
+     "tree": "Fire",
+     "why": "Fire Blast comes back faster and reaches further, so you can finish runners and fleeing enemies."
+    }
+   ],
+   "checked": "2026-12-06"
   }
  ],
  "trees": {

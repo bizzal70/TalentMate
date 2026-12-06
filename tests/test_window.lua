@@ -83,12 +83,16 @@ do
     for _, build in ipairs(ns.BUILDS.WARLOCK) do
         for _, point in ipairs(build.points) do
             if not seen[point.talent] then
-                seen[point.talent] = true
                 id = id + 1
                 local group
                 for _, g in ipairs(GROUPS) do if g[2] == point.tree then group = g[1] end end
                 names[id] = point.talent
                 NODES[id] = { group = group, col = id % 4, row = math.max(1, math.floor((point.level - 10) / 5) + 1), max = tonumber(point.max) or 5 }
+                seen[point.talent] = id
+            else
+                -- Two builds per tree: a talent's row is the earliest any build takes it.
+                local node = NODES[seen[point.talent]]
+                node.row = math.min(node.row, math.max(1, math.floor((point.level - 10) / 5) + 1))
             end
         end
     end

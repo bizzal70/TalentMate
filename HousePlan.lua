@@ -66,7 +66,7 @@ local function Card(index)
 end
 
 local function RefreshPick(tree, talents)
-    local builds, top = ns.BuildsFor(ns.Class()), 0
+    local builds, top = ns.PickList(ns.Class()), 0
     for _, build in ipairs(builds) do top = math.max(top, ns.Popularity(build) or 0) end
     local y = -38
     for index, build in ipairs(builds) do
@@ -80,8 +80,9 @@ local function RefreshPick(tree, talents)
         card.icon:SetTexture(look or "Interface\\Icons\\INV_Misc_Book_09")
         card.label:SetText(build.spec)
         local share = ns.Popularity(build)
-        card.meta:SetText((share and ("%d%% of levelers"):format(math.floor(share + 0.5)) or "Leveling build")
-            .. (share and share == top and "   |cff50d050Most popular|r" or ""))
+        card.meta:SetText(build.kind == "wowhead" and "Wowhead's leveling guide"
+            or ((share and ("%d%% of levelers"):format(math.floor(share + 0.5)) or "Leveling build")
+            .. (share and share == top and "   |cff50d050Most popular|r" or "")))
         card.words:SetText((build.summary or "") .. "\n|cffb0aa9c" .. ns.SourcesText(build) .. "|r")
         local height = 46 + Height(card.words, 70) + 6
         card:SetSize(WIDTH, height)
@@ -91,7 +92,8 @@ local function RefreshPick(tree, talents)
         y = y - height - 8
     end
     for index = #builds + 1, #cards do cards[index]:Hide() end
-    pick.title:SetText(#builds > 0 and "Pick a build to follow" or "There are no builds for your class yet.")
+    pick.title:SetText(#builds > 0 and ("Pick a build to follow: " .. ns.KindName(ns.PickKind())) or "There are no builds for your class yet.")
+    pick.other:SetLabel("Show " .. ns.KindName(ns.PickKind() == "wowhead" and "players" or "wowhead"))
     pick.keep:SetShown(ns.ChosenBuild(H.group) ~= nil and not (tree and tree.staged))
 end
 
@@ -110,6 +112,13 @@ function H.BuildPlan(body)
     pick.title:SetPoint("TOPLEFT", 12, -12)
     pick.keep = H.Button(pick, "Keep my build", 150, function() H.Back() end)
     pick.keep:SetPoint("BOTTOMLEFT", 12, 12)
+    -- Wowhead's guides first; this swaps to the players' picks and back.
+    pick.other = H.Button(pick, "Show players' picks", 170, function()
+        ns.SwapPickKind()
+        H.Refresh()
+        H.PadRefresh(H.FirstBuild())
+    end)
+    pick.other:SetPoint("BOTTOMRIGHT", -12, 12)
 
     plan = CreateFrame("Frame", nil, panel)
     plan:SetAllPoints()

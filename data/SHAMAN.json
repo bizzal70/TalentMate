@@ -974,6 +974,986 @@
      "why": "Much cheaper Shocks and Lightning Shield"
     }
    ]
+  },
+  {
+   "id": "shaman-elemental-wowhead",
+   "name": "Elemental (Wowhead)",
+   "spec": "Elemental",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 31/4/16 (Elemental, Enhancement, Restoration).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Elemental (guide updated 2026/12/05)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Elemental Shaman leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/dps-leveling-tips"
+    },
+    {
+     "name": "Wowhead, the guide's talent calculator build",
+     "url": "https://www.wowhead.com/forever/talent-calc/shaman/vgakgd3500331023101351-04-053150001001_t0/2BC0BEFgaaamKjpQjRs2eejeeedn1bbbb"
+    }
+   ],
+   "order": "exact",
+   "notes": "The guide gives the final talent split; the level-by-level order is the guide's own talent calculator link. Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (1/3)"
+    },
+    {
+     "level": 16,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (2/3)"
+    },
+    {
+     "level": 17,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (3/3)"
+    },
+    {
+     "level": 18,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (1/5)"
+    },
+    {
+     "level": 19,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (2/5)"
+    },
+    {
+     "level": 20,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (3/5)"
+    },
+    {
+     "level": 21,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (4/5)"
+    },
+    {
+     "level": 22,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (5/5)"
+    },
+    {
+     "level": 23,
+     "talent": "Elemental Alacrity",
+     "tree": "Elemental",
+     "why": "Faster Lightning Bolt and Chain Lightning casts (1/3)"
+    },
+    {
+     "level": 24,
+     "talent": "Elemental Alacrity",
+     "tree": "Elemental",
+     "why": "Faster Lightning Bolt and Chain Lightning casts (2/3)"
+    },
+    {
+     "level": 25,
+     "talent": "Elemental Alacrity",
+     "tree": "Elemental",
+     "why": "Faster Lightning Bolt and Chain Lightning casts (3/3)"
+    },
+    {
+     "level": 26,
+     "talent": "Call of Flame",
+     "tree": "Elemental",
+     "why": "Stronger fire totems, Flame Shock and Fire Nova (1/3)"
+    },
+    {
+     "level": 27,
+     "talent": "Call of Flame",
+     "tree": "Elemental",
+     "why": "Stronger fire totems, Flame Shock and Fire Nova (2/3)"
+    },
+    {
+     "level": 28,
+     "talent": "Call of Flame",
+     "tree": "Elemental",
+     "why": "Stronger fire totems, Flame Shock and Fire Nova (3/3)"
+    },
+    {
+     "level": 29,
+     "talent": "Elemental Focus",
+     "tree": "Elemental",
+     "why": "Spells can proc Clearcasting for a cheap next cast"
+    },
+    {
+     "level": 30,
+     "talent": "Convection",
+     "tree": "Elemental",
+     "why": "Cheaper Shocks, Lightning Bolt and Chain Lightning (1/5)"
+    },
+    {
+     "level": 31,
+     "talent": "Convection",
+     "tree": "Elemental",
+     "why": "Cheaper Shocks, Lightning Bolt and Chain Lightning (2/5)"
+    },
+    {
+     "level": 32,
+     "talent": "Convection",
+     "tree": "Elemental",
+     "why": "Cheaper Shocks, Lightning Bolt and Chain Lightning (3/5)"
+    },
+    {
+     "level": 33,
+     "talent": "Earthbound",
+     "tree": "Elemental",
+     "why": "Earthbind Totem roots nearby enemies for a moment when you drop it, so you can step away or cast in peace."
+    },
+    {
+     "level": 34,
+     "talent": "Eye of the Storm",
+     "tree": "Elemental",
+     "why": "Lightning casts are pushed back less when mobs hit you (1/3)"
+    },
+    {
+     "level": 35,
+     "talent": "Eye of the Storm",
+     "tree": "Elemental",
+     "why": "Lightning casts are pushed back less when mobs hit you (2/3)"
+    },
+    {
+     "level": 36,
+     "talent": "Eye of the Storm",
+     "tree": "Elemental",
+     "why": "Lightning casts are pushed back less when mobs hit you (3/3)"
+    },
+    {
+     "level": 37,
+     "talent": "Trial by Fire",
+     "tree": "Elemental",
+     "why": "Fire Nova hits harder and comes back sooner, and Magma Totem lasts longer, for pulls of several enemies."
+    },
+    {
+     "level": 38,
+     "talent": "Call of Thunder",
+     "tree": "Elemental",
+     "why": "More crit on Lightning Bolt and Chain Lightning"
+    },
+    {
+     "level": 39,
+     "talent": "Lightning Overload",
+     "tree": "Elemental",
+     "why": "Lightning spells can fire a free extra half-damage copy (1/3)"
+    },
+    {
+     "level": 40,
+     "talent": "Lightning Overload",
+     "tree": "Elemental",
+     "why": "Lightning spells can fire a free extra half-damage copy (2/3)"
+    },
+    {
+     "level": 41,
+     "talent": "Lightning Overload",
+     "tree": "Elemental",
+     "why": "Lightning spells can fire a free extra half-damage copy (3/3)"
+    },
+    {
+     "level": 42,
+     "talent": "Trial by Fire",
+     "tree": "Elemental",
+     "why": "Fire Nova hits harder and comes back sooner, and Magma Totem lasts longer, for pulls of several enemies."
+    },
+    {
+     "level": 43,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (1/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (2/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (3/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (4/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Elemental Fury",
+     "tree": "Elemental",
+     "why": "Much bigger crits from your spells and fire totems (5/5)"
+    },
+    {
+     "level": 48,
+     "talent": "Lightning Mastery",
+     "tree": "Elemental",
+     "why": "Capstone: burst window with faster Bolts and no Chain Lightning cooldown"
+    },
+    {
+     "level": 49,
+     "talent": "Totemic Focus",
+     "tree": "Restoration",
+     "why": "Totems cost less mana, so you can keep them down every pull without running dry."
+    },
+    {
+     "level": 50,
+     "talent": "Totemic Focus",
+     "tree": "Restoration",
+     "why": "Totems cost less mana, so you can keep them down every pull without running dry."
+    },
+    {
+     "level": 51,
+     "talent": "Water Shield",
+     "tree": "Restoration",
+     "why": "Water globes that return mana when you are hit or crit"
+    },
+    {
+     "level": 52,
+     "talent": "Totemic Focus",
+     "tree": "Restoration",
+     "why": "Totems cost less mana, so you can keep them down every pull without running dry."
+    },
+    {
+     "level": 53,
+     "talent": "Totemic Focus",
+     "tree": "Restoration",
+     "why": "Totems cost less mana, so you can keep them down every pull without running dry."
+    },
+    {
+     "level": 54,
+     "talent": "Totemic Focus",
+     "tree": "Restoration",
+     "why": "Totems cost less mana, so you can keep them down every pull without running dry."
+    },
+    {
+     "level": 55,
+     "talent": "Natural Grace",
+     "tree": "Restoration",
+     "why": "Your spells make less threat, so in groups the enemies stay on the tank instead of you."
+    },
+    {
+     "level": 56,
+     "talent": "Mana Tide Totem",
+     "tree": "Restoration",
+     "why": "Totem that restores mana to you and the group"
+    },
+    {
+     "level": 57,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (1/5)"
+    },
+    {
+     "level": 58,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (2/5)"
+    },
+    {
+     "level": 59,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (3/5)"
+    },
+    {
+     "level": 60,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (4/5)"
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "shaman-enhancement-wowhead",
+   "name": "Enhancement (Wowhead)",
+   "spec": "Enhancement",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 17/26/8 (Elemental, Enhancement, Restoration).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Enhancement (guide updated 2026/11/18)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Enhancement Shaman leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Mental Dexterity",
+     "tree": "Enhancement",
+     "why": "Intellect becomes attack power; needed for Flurry (1/3)"
+    },
+    {
+     "level": 16,
+     "talent": "Mental Dexterity",
+     "tree": "Enhancement",
+     "why": "Intellect becomes attack power; needed for Flurry (2/3)"
+    },
+    {
+     "level": 17,
+     "talent": "Mental Dexterity",
+     "tree": "Enhancement",
+     "why": "Intellect becomes attack power; needed for Flurry (3/3)"
+    },
+    {
+     "level": 18,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect: bigger mana pool, and more damage via Mental talents (1/5)"
+    },
+    {
+     "level": 19,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect: bigger mana pool, and more damage via Mental talents (2/5)"
+    },
+    {
+     "level": 20,
+     "talent": "Shamanistic Focus",
+     "tree": "Enhancement",
+     "why": "Much cheaper shocks and Lightning Shield for longer fights"
+    },
+    {
+     "level": 21,
+     "talent": "Elemental Weapons",
+     "tree": "Enhancement",
+     "why": "Stronger weapon imbues like Rockbiter and Windfury (1/3)"
+    },
+    {
+     "level": 22,
+     "talent": "Elemental Weapons",
+     "tree": "Enhancement",
+     "why": "Stronger weapon imbues like Rockbiter and Windfury (2/3)"
+    },
+    {
+     "level": 23,
+     "talent": "Elemental Weapons",
+     "tree": "Enhancement",
+     "why": "Stronger weapon imbues like Rockbiter and Windfury (3/3)"
+    },
+    {
+     "level": 24,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect: bigger mana pool, and more damage via Mental talents (3/5)"
+    },
+    {
+     "level": 25,
+     "talent": "Stormstrike",
+     "tree": "Enhancement",
+     "why": "Key Enhancement attack; boosts your next nature spell on the target"
+    },
+    {
+     "level": 26,
+     "talent": "Improved Ghost Wolf",
+     "tree": "Enhancement",
+     "why": "Ghost Wolf casts faster and works indoors, so you travel quicker between pulls and in caves."
+    },
+    {
+     "level": 27,
+     "talent": "Improved Ghost Wolf",
+     "tree": "Enhancement",
+     "why": "Ghost Wolf casts faster and works indoors, so you travel quicker between pulls and in caves."
+    },
+    {
+     "level": 28,
+     "talent": "Flurry",
+     "tree": "Enhancement",
+     "why": "Melee crits speed up your next swings, the core Enhancement engine (1/5)"
+    },
+    {
+     "level": 29,
+     "talent": "Flurry",
+     "tree": "Enhancement",
+     "why": "Melee crits speed up your next swings, the core Enhancement engine (2/5)"
+    },
+    {
+     "level": 30,
+     "talent": "Improved Stormstrike",
+     "tree": "Enhancement",
+     "why": "Stormstrike gives casting mana regen and can reset itself (1/2)"
+    },
+    {
+     "level": 31,
+     "talent": "Improved Stormstrike",
+     "tree": "Enhancement",
+     "why": "Stormstrike gives casting mana regen and can reset itself (2/2)"
+    },
+    {
+     "level": 32,
+     "talent": "Mental Quickness",
+     "tree": "Enhancement",
+     "why": "Intellect adds spell power to shocks and heals (1/2)"
+    },
+    {
+     "level": 33,
+     "talent": "Mental Quickness",
+     "tree": "Enhancement",
+     "why": "Intellect adds spell power to shocks and heals (2/2)"
+    },
+    {
+     "level": 34,
+     "talent": "Spirit Weapons",
+     "tree": "Enhancement",
+     "why": "Parry chance and less threat outside Rockbiter"
+    },
+    {
+     "level": 35,
+     "talent": "Maelstrom Weapon",
+     "tree": "Enhancement",
+     "why": "Melee hits make your next Lightning Bolt faster and cheaper (1/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (1/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (2/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (3/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (4/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (5/5)"
+    },
+    {
+     "level": 41,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (1/3)"
+    },
+    {
+     "level": 42,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (2/3)"
+    },
+    {
+     "level": 43,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (3/3)"
+    },
+    {
+     "level": 44,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (1/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (2/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (3/5)"
+    },
+    {
+     "level": 47,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (4/5)"
+    },
+    {
+     "level": 48,
+     "talent": "Concussion",
+     "tree": "Elemental",
+     "why": "More Lightning Bolt, Chain Lightning and Earth Shock damage (5/5)"
+    },
+    {
+     "level": 49,
+     "talent": "Call of Flame",
+     "tree": "Elemental",
+     "why": "Stronger fire totems, Flame Shock and Fire Nova (1/3)"
+    },
+    {
+     "level": 50,
+     "talent": "Call of Flame",
+     "tree": "Elemental",
+     "why": "Stronger fire totems, Flame Shock and Fire Nova (2/3)"
+    },
+    {
+     "level": 51,
+     "talent": "Call of Flame",
+     "tree": "Elemental",
+     "why": "Stronger fire totems, Flame Shock and Fire Nova (3/3)"
+    },
+    {
+     "level": 52,
+     "talent": "Elemental Devastation",
+     "tree": "Elemental",
+     "why": "Spell crits raise melee crit for a while; fits shock-weaving (1/3)"
+    },
+    {
+     "level": 53,
+     "talent": "Elemental Devastation",
+     "tree": "Elemental",
+     "why": "Spell crits raise melee crit for a while; fits shock-weaving (2/3)"
+    },
+    {
+     "level": 54,
+     "talent": "Elemental Devastation",
+     "tree": "Elemental",
+     "why": "Spell crits raise melee crit for a while; fits shock-weaving (3/3)"
+    },
+    {
+     "level": 55,
+     "talent": "Elemental Focus",
+     "tree": "Elemental",
+     "why": "Spells can proc Clearcasting for a cheap next cast"
+    },
+    {
+     "level": 56,
+     "talent": "Reverberation",
+     "tree": "Elemental",
+     "why": "Your Shocks come back sooner, so you can use them more often in each fight."
+    },
+    {
+     "level": 57,
+     "talent": "Reverberation",
+     "tree": "Elemental",
+     "why": "Your Shocks come back sooner, so you can use them more often in each fight."
+    },
+    {
+     "level": 58,
+     "talent": "Reverberation",
+     "tree": "Elemental",
+     "why": "Your Shocks come back sooner, so you can use them more often in each fight."
+    },
+    {
+     "level": 59,
+     "talent": "Trial by Fire",
+     "tree": "Elemental",
+     "why": "Fire Nova hits harder and comes back sooner, and Magma Totem lasts longer, for pulls of several enemies."
+    },
+    {
+     "level": 60,
+     "talent": "Trial by Fire",
+     "tree": "Elemental",
+     "why": "Fire Nova hits harder and comes back sooner, and Magma Totem lasts longer, for pulls of several enemies."
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "shaman-restoration-wowhead",
+   "name": "Restoration (Wowhead)",
+   "spec": "Restoration",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 0/17/34 (Elemental, Enhancement, Restoration).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Restoration (guide updated 2026/11/04)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Restoration Shaman leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/shaman/restoration/healer-leveling-tips"
+    },
+    {
+     "name": "Wowhead, the guide's talent calculator build",
+     "url": "https://www.wowhead.com/forever/talent-calc/shaman/vgakgd-0550301100002-1530023315013151_t0/2BCFjHankkkkqPkRs1BEcchcccgP2G"
+    }
+   ],
+   "order": "exact",
+   "notes": "The guide gives the final talent split; the level-by-level order is the guide's own talent calculator link. Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (1/5)"
+    },
+    {
+     "level": 11,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (2/5)"
+    },
+    {
+     "level": 12,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (3/5)"
+    },
+    {
+     "level": 13,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (4/5)"
+    },
+    {
+     "level": 14,
+     "talent": "Tidal Focus",
+     "tree": "Restoration",
+     "why": "Cheaper heals and better hit chance (5/5)"
+    },
+    {
+     "level": 15,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (1/3)"
+    },
+    {
+     "level": 16,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (2/3)"
+    },
+    {
+     "level": 17,
+     "talent": "Mindfulness",
+     "tree": "Restoration",
+     "why": "Keep part of your mana regen while casting (3/3)"
+    },
+    {
+     "level": 18,
+     "talent": "Improved Reincarnation",
+     "tree": "Restoration",
+     "why": "A bit more health, and Reincarnation comes back sooner and brings you back stronger."
+    },
+    {
+     "level": 19,
+     "talent": "Improved Reincarnation",
+     "tree": "Restoration",
+     "why": "A bit more health, and Reincarnation comes back sooner and brings you back stronger."
+    },
+    {
+     "level": 20,
+     "talent": "Water Shield",
+     "tree": "Restoration",
+     "why": "Water globes that return mana when you are hit or crit"
+    },
+    {
+     "level": 21,
+     "talent": "Healing Focus",
+     "tree": "Restoration",
+     "why": "Heals are less pushed back when you take hits (1/3)"
+    },
+    {
+     "level": 22,
+     "talent": "Healing Focus",
+     "tree": "Restoration",
+     "why": "Heals are less pushed back when you take hits (2/3)"
+    },
+    {
+     "level": 23,
+     "talent": "Healing Focus",
+     "tree": "Restoration",
+     "why": "Heals are less pushed back when you take hits (3/3)"
+    },
+    {
+     "level": 24,
+     "talent": "Improved Healing Wave",
+     "tree": "Restoration",
+     "why": "Faster Healing Wave casts for quicker heals (1/5)"
+    },
+    {
+     "level": 25,
+     "talent": "Mana Tide Totem",
+     "tree": "Restoration",
+     "why": "Totem that restores mana to you and the group"
+    },
+    {
+     "level": 26,
+     "talent": "Tidal Mastery",
+     "tree": "Restoration",
+     "why": "Higher crit chance on heals (1/5)"
+    },
+    {
+     "level": 27,
+     "talent": "Tidal Mastery",
+     "tree": "Restoration",
+     "why": "Higher crit chance on heals (2/5)"
+    },
+    {
+     "level": 28,
+     "talent": "Tidal Mastery",
+     "tree": "Restoration",
+     "why": "Higher crit chance on heals (3/5)"
+    },
+    {
+     "level": 29,
+     "talent": "Tidal Mastery",
+     "tree": "Restoration",
+     "why": "Higher crit chance on heals (4/5)"
+    },
+    {
+     "level": 30,
+     "talent": "Nature's Swiftness",
+     "tree": "Restoration",
+     "why": "Makes one Nature spell instant, an emergency heal"
+    },
+    {
+     "level": 31,
+     "talent": "Healing Way",
+     "tree": "Restoration",
+     "why": "Healing Wave heals for more; needed for Riptide (1/3)"
+    },
+    {
+     "level": 32,
+     "talent": "Healing Way",
+     "tree": "Restoration",
+     "why": "Healing Wave heals for more; needed for Riptide (2/3)"
+    },
+    {
+     "level": 33,
+     "talent": "Healing Way",
+     "tree": "Restoration",
+     "why": "Healing Wave heals for more; needed for Riptide (3/3)"
+    },
+    {
+     "level": 34,
+     "talent": "Tidal Mastery",
+     "tree": "Restoration",
+     "why": "Higher crit chance on heals (5/5)"
+    },
+    {
+     "level": 35,
+     "talent": "Purification",
+     "tree": "Restoration",
+     "why": "All healing spells heal for more (1/5)"
+    },
+    {
+     "level": 36,
+     "talent": "Purification",
+     "tree": "Restoration",
+     "why": "All healing spells heal for more (2/5)"
+    },
+    {
+     "level": 37,
+     "talent": "Purification",
+     "tree": "Restoration",
+     "why": "All healing spells heal for more (3/5)"
+    },
+    {
+     "level": 38,
+     "talent": "Purification",
+     "tree": "Restoration",
+     "why": "All healing spells heal for more (4/5)"
+    },
+    {
+     "level": 39,
+     "talent": "Purification",
+     "tree": "Restoration",
+     "why": "All healing spells heal for more (5/5)"
+    },
+    {
+     "level": 40,
+     "talent": "Riptide",
+     "tree": "Restoration",
+     "why": "Capstone: heal over time that also boosts Chain Heal"
+    },
+    {
+     "level": 41,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (1/5)"
+    },
+    {
+     "level": 42,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (2/5)"
+    },
+    {
+     "level": 43,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (3/5)"
+    },
+    {
+     "level": 44,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (4/5)"
+    },
+    {
+     "level": 45,
+     "talent": "Thundering Strikes",
+     "tree": "Enhancement",
+     "why": "Crit chance on spells and melee, the first thing most shamans take (5/5)"
+    },
+    {
+     "level": 46,
+     "talent": "Mental Dexterity",
+     "tree": "Enhancement",
+     "why": "Intellect becomes attack power; needed for Flurry (1/3)"
+    },
+    {
+     "level": 47,
+     "talent": "Mental Dexterity",
+     "tree": "Enhancement",
+     "why": "Intellect becomes attack power; needed for Flurry (2/3)"
+    },
+    {
+     "level": 48,
+     "talent": "Mental Dexterity",
+     "tree": "Enhancement",
+     "why": "Intellect becomes attack power; needed for Flurry (3/3)"
+    },
+    {
+     "level": 49,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect: bigger mana pool, and more damage via Mental talents (1/5)"
+    },
+    {
+     "level": 50,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect: bigger mana pool, and more damage via Mental talents (2/5)"
+    },
+    {
+     "level": 51,
+     "talent": "Shamanistic Focus",
+     "tree": "Enhancement",
+     "why": "Much cheaper shocks and Lightning Shield for longer fights"
+    },
+    {
+     "level": 52,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect: bigger mana pool, and more damage via Mental talents (3/5)"
+    },
+    {
+     "level": 53,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect: bigger mana pool, and more damage via Mental talents (4/5)"
+    },
+    {
+     "level": 54,
+     "talent": "Ancestral Knowledge",
+     "tree": "Enhancement",
+     "why": "More Intellect: bigger mana pool, and more damage via Mental talents (5/5)"
+    },
+    {
+     "level": 55,
+     "talent": "Elemental Weapons",
+     "tree": "Enhancement",
+     "why": "Stronger weapon imbues like Rockbiter and Windfury (1/3)"
+    },
+    {
+     "level": 56,
+     "talent": "Improved Ghost Wolf",
+     "tree": "Enhancement",
+     "why": "Ghost Wolf casts faster and works indoors, so you travel quicker between pulls and in caves."
+    },
+    {
+     "level": 57,
+     "talent": "Improved Ghost Wolf",
+     "tree": "Enhancement",
+     "why": "Ghost Wolf casts faster and works indoors, so you travel quicker between pulls and in caves."
+    },
+    {
+     "level": 58,
+     "talent": "Ancestral Healing",
+     "tree": "Restoration",
+     "why": "Heal crits give the target extra armor (1/3)"
+    },
+    {
+     "level": 59,
+     "talent": "Ancestral Healing",
+     "tree": "Restoration",
+     "why": "Heal crits give the target extra armor (2/3)"
+    },
+    {
+     "level": 60,
+     "talent": "Ancestral Healing",
+     "tree": "Restoration",
+     "why": "Heal crits give the target extra armor (3/3)"
+    }
+   ],
+   "checked": "2026-12-06"
   }
  ],
  "trees": {

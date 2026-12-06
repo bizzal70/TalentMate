@@ -1021,6 +1021,978 @@
     }
    ],
    "final_split": "35/11/5"
+  },
+  {
+   "id": "rogue-assassination-wowhead",
+   "name": "Assassination (Wowhead)",
+   "spec": "Assassination",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 21/30/0 (Assassination, Combat, Subtlety).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Assassination (guide updated 2026/12/02)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Assassination Rogue leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Efficient Strikes",
+     "tree": "Combat",
+     "why": "Cheaper Sinister Strike and Hemorrhage"
+    },
+    {
+     "level": 11,
+     "talent": "Efficient Strikes",
+     "tree": "Combat",
+     "why": "Cheaper Sinister Strike and Hemorrhage"
+    },
+    {
+     "level": 12,
+     "talent": "Remorseless Attacks",
+     "tree": "Assassination",
+     "why": "After a kill your next big attack is more likely to crit, so the next pull starts faster."
+    },
+    {
+     "level": 13,
+     "talent": "Remorseless Attacks",
+     "tree": "Assassination",
+     "why": "After a kill your next big attack is more likely to crit, so the next pull starts faster."
+    },
+    {
+     "level": 14,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 15,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 16,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 17,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 18,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 19,
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Longer Slice and Dice for more uptime"
+    },
+    {
+     "level": 20,
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Longer Slice and Dice for more uptime"
+    },
+    {
+     "level": 21,
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Longer Slice and Dice for more uptime"
+    },
+    {
+     "level": 22,
+     "talent": "Lethality",
+     "tree": "Assassination",
+     "why": "Needs Malice; bigger crits on Sinister Strike"
+    },
+    {
+     "level": 23,
+     "talent": "Lethality",
+     "tree": "Assassination",
+     "why": "Needs Malice; bigger crits on Sinister Strike"
+    },
+    {
+     "level": 24,
+     "talent": "Vigor",
+     "tree": "Assassination",
+     "why": "More maximum energy for bigger bursts"
+    },
+    {
+     "level": 25,
+     "talent": "Vigor",
+     "tree": "Assassination",
+     "why": "More maximum energy for bigger bursts"
+    },
+    {
+     "level": 26,
+     "talent": "Blood Splatter",
+     "tree": "Assassination",
+     "why": "Assassination tier talent with the last point"
+    },
+    {
+     "level": 27,
+     "talent": "Cold Blood",
+     "tree": "Assassination",
+     "why": "A sure crit on your next big hit or Eviscerate, the dip the guides aim for"
+    },
+    {
+     "level": 28,
+     "talent": "Improved Poisons",
+     "tree": "Assassination",
+     "why": "Poisons land more often and use fewer charges"
+    },
+    {
+     "level": 29,
+     "talent": "Improved Poisons",
+     "tree": "Assassination",
+     "why": "Poisons land more often and use fewer charges"
+    },
+    {
+     "level": 30,
+     "talent": "Improved Poisons",
+     "tree": "Assassination",
+     "why": "Poisons land more often and use fewer charges"
+    },
+    {
+     "level": 31,
+     "talent": "Improved Poisons",
+     "tree": "Assassination",
+     "why": "Poisons land more often and use fewer charges"
+    },
+    {
+     "level": 32,
+     "talent": "Venom",
+     "tree": "Assassination",
+     "why": "Shank boosts your poison damage and poison chance for a short time"
+    },
+    {
+     "level": 33,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Stronger Eviscerate and Death Mark"
+    },
+    {
+     "level": 34,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Stronger Eviscerate and Death Mark"
+    },
+    {
+     "level": 35,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Stronger Eviscerate and Death Mark"
+    },
+    {
+     "level": 36,
+     "talent": "Deflection",
+     "tree": "Combat",
+     "why": "Parry chance, and it unlocks Riposte"
+    },
+    {
+     "level": 37,
+     "talent": "Deflection",
+     "tree": "Combat",
+     "why": "Parry chance, and it unlocks Riposte"
+    },
+    {
+     "level": 38,
+     "talent": "Deflection",
+     "tree": "Combat",
+     "why": "Parry chance, and it unlocks Riposte"
+    },
+    {
+     "level": 39,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Hit chance so fewer attacks miss"
+    },
+    {
+     "level": 40,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Hit chance so fewer attacks miss"
+    },
+    {
+     "level": 41,
+     "talent": "Riposte",
+     "tree": "Combat",
+     "why": "Free strike after a parry that also disarms the mob"
+    },
+    {
+     "level": 42,
+     "talent": "Composure",
+     "tree": "Combat",
+     "why": "Combat tier talent for steadier fights"
+    },
+    {
+     "level": 43,
+     "talent": "Composure",
+     "tree": "Combat",
+     "why": "Combat tier talent for steadier fights"
+    },
+    {
+     "level": 44,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Hit chance so fewer attacks miss"
+    },
+    {
+     "level": 45,
+     "talent": "Endurance",
+     "tree": "Combat",
+     "why": "Shorter Sprint and Evasion cooldowns for safety"
+    },
+    {
+     "level": 46,
+     "talent": "Weapon Expertise",
+     "tree": "Combat",
+     "why": "Needs Precision; fewer of your attacks get dodged or parried"
+    },
+    {
+     "level": 47,
+     "talent": "Weapon Expertise",
+     "tree": "Combat",
+     "why": "Needs Precision; fewer of your attacks get dodged or parried"
+    },
+    {
+     "level": 48,
+     "talent": "Aggression",
+     "tree": "Combat",
+     "why": "More damage on Sinister Strike and Eviscerate"
+    },
+    {
+     "level": 49,
+     "talent": "Aggression",
+     "tree": "Combat",
+     "why": "More damage on Sinister Strike and Eviscerate"
+    },
+    {
+     "level": 50,
+     "talent": "Aggression",
+     "tree": "Combat",
+     "why": "More damage on Sinister Strike and Eviscerate"
+    },
+    {
+     "level": 51,
+     "talent": "Blade Flurry",
+     "tree": "Combat",
+     "why": "Hit two mobs at once and attack faster, great on double pulls"
+    },
+    {
+     "level": 52,
+     "talent": "Dual Wield Specialization",
+     "tree": "Combat",
+     "why": "More off-hand damage"
+    },
+    {
+     "level": 53,
+     "talent": "Dual Wield Specialization",
+     "tree": "Combat",
+     "why": "More off-hand damage"
+    },
+    {
+     "level": 54,
+     "talent": "Flawless Execution",
+     "tree": "Combat",
+     "why": "Combat tier talent that adds damage"
+    },
+    {
+     "level": 55,
+     "talent": "Hack and Slash",
+     "tree": "Combat",
+     "why": "Weapon damage boost for swords and maces"
+    },
+    {
+     "level": 56,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 57,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 58,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 59,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 60,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "rogue-combat-wowhead",
+   "name": "Combat (Wowhead)",
+   "spec": "Combat",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 16/35/0 (Assassination, Combat, Subtlety).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Combat (guide updated 2026/12/02)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Combat Rogue leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/rogue/combat/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Efficient Strikes",
+     "tree": "Combat",
+     "why": "Cheaper Sinister Strike and Hemorrhage"
+    },
+    {
+     "level": 11,
+     "talent": "Efficient Strikes",
+     "tree": "Combat",
+     "why": "Cheaper Sinister Strike and Hemorrhage"
+    },
+    {
+     "level": 12,
+     "talent": "Remorseless Attacks",
+     "tree": "Assassination",
+     "why": "After a kill your next big attack is more likely to crit, so the next pull starts faster."
+    },
+    {
+     "level": 13,
+     "talent": "Remorseless Attacks",
+     "tree": "Assassination",
+     "why": "After a kill your next big attack is more likely to crit, so the next pull starts faster."
+    },
+    {
+     "level": 14,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Stronger Eviscerate and Death Mark"
+    },
+    {
+     "level": 15,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Stronger Eviscerate and Death Mark"
+    },
+    {
+     "level": 16,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Stronger Eviscerate and Death Mark"
+    },
+    {
+     "level": 17,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Hit chance so fewer attacks miss"
+    },
+    {
+     "level": 18,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Hit chance so fewer attacks miss"
+    },
+    {
+     "level": 19,
+     "talent": "Deflection",
+     "tree": "Combat",
+     "why": "Parry chance, and it unlocks Riposte"
+    },
+    {
+     "level": 20,
+     "talent": "Deflection",
+     "tree": "Combat",
+     "why": "Parry chance, and it unlocks Riposte"
+    },
+    {
+     "level": 21,
+     "talent": "Deflection",
+     "tree": "Combat",
+     "why": "Parry chance, and it unlocks Riposte"
+    },
+    {
+     "level": 22,
+     "talent": "Riposte",
+     "tree": "Combat",
+     "why": "Free strike after a parry that also disarms the mob"
+    },
+    {
+     "level": 23,
+     "talent": "Composure",
+     "tree": "Combat",
+     "why": "Combat tier talent for steadier fights"
+    },
+    {
+     "level": 24,
+     "talent": "Composure",
+     "tree": "Combat",
+     "why": "Combat tier talent for steadier fights"
+    },
+    {
+     "level": 25,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Hit chance so fewer attacks miss"
+    },
+    {
+     "level": 26,
+     "talent": "Endurance",
+     "tree": "Combat",
+     "why": "Shorter Sprint and Evasion cooldowns for safety"
+    },
+    {
+     "level": 27,
+     "talent": "Weapon Expertise",
+     "tree": "Combat",
+     "why": "Needs Precision; fewer of your attacks get dodged or parried"
+    },
+    {
+     "level": 28,
+     "talent": "Weapon Expertise",
+     "tree": "Combat",
+     "why": "Needs Precision; fewer of your attacks get dodged or parried"
+    },
+    {
+     "level": 29,
+     "talent": "Aggression",
+     "tree": "Combat",
+     "why": "More damage on Sinister Strike and Eviscerate"
+    },
+    {
+     "level": 30,
+     "talent": "Aggression",
+     "tree": "Combat",
+     "why": "More damage on Sinister Strike and Eviscerate"
+    },
+    {
+     "level": 31,
+     "talent": "Aggression",
+     "tree": "Combat",
+     "why": "More damage on Sinister Strike and Eviscerate"
+    },
+    {
+     "level": 32,
+     "talent": "Blade Flurry",
+     "tree": "Combat",
+     "why": "Hit two mobs at once and attack faster, great on double pulls"
+    },
+    {
+     "level": 33,
+     "talent": "Dual Wield Specialization",
+     "tree": "Combat",
+     "why": "More off-hand damage"
+    },
+    {
+     "level": 34,
+     "talent": "Dual Wield Specialization",
+     "tree": "Combat",
+     "why": "More off-hand damage"
+    },
+    {
+     "level": 35,
+     "talent": "Flawless Execution",
+     "tree": "Combat",
+     "why": "Combat tier talent that adds damage"
+    },
+    {
+     "level": 36,
+     "talent": "Hack and Slash",
+     "tree": "Combat",
+     "why": "Weapon damage boost for swords and maces"
+    },
+    {
+     "level": 37,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 38,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 39,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 40,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 41,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 42,
+     "talent": "Adrenaline Rush",
+     "tree": "Combat",
+     "why": "The Combat capstone: a big burst of energy"
+    },
+    {
+     "level": 43,
+     "talent": "Hack and Slash",
+     "tree": "Combat",
+     "why": "Weapon damage boost for swords and maces"
+    },
+    {
+     "level": 44,
+     "talent": "Hack and Slash",
+     "tree": "Combat",
+     "why": "Finish Hack and Slash for more weapon damage"
+    },
+    {
+     "level": 45,
+     "talent": "Hack and Slash",
+     "tree": "Combat",
+     "why": "Finish Hack and Slash for more weapon damage"
+    },
+    {
+     "level": 46,
+     "talent": "Hack and Slash",
+     "tree": "Combat",
+     "why": "Finish Hack and Slash for more weapon damage"
+    },
+    {
+     "level": 47,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 48,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 49,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 50,
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Longer Slice and Dice for more uptime"
+    },
+    {
+     "level": 51,
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Longer Slice and Dice for more uptime"
+    },
+    {
+     "level": 52,
+     "talent": "Improved Slice and Dice",
+     "tree": "Assassination",
+     "why": "Longer Slice and Dice for more uptime"
+    },
+    {
+     "level": 53,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 54,
+     "talent": "Malice",
+     "tree": "Assassination",
+     "why": "Flat crit for every attack"
+    },
+    {
+     "level": 55,
+     "talent": "Vigor",
+     "tree": "Assassination",
+     "why": "More maximum energy for bigger bursts"
+    },
+    {
+     "level": 56,
+     "talent": "Vigor",
+     "tree": "Assassination",
+     "why": "More maximum energy for bigger bursts"
+    },
+    {
+     "level": 57,
+     "talent": "Lethality",
+     "tree": "Assassination",
+     "why": "Needs Malice; bigger crits on Sinister Strike"
+    },
+    {
+     "level": 58,
+     "talent": "Lethality",
+     "tree": "Assassination",
+     "why": "Needs Malice; bigger crits on Sinister Strike"
+    },
+    {
+     "level": 59,
+     "talent": "Ruthlessness",
+     "tree": "Assassination",
+     "why": "Finishers can give a free combo point"
+    },
+    {
+     "level": 60,
+     "talent": "Cold Blood",
+     "tree": "Assassination",
+     "why": "A sure crit on your next big hit or Eviscerate, the dip the guides aim for"
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "rogue-subtlety-wowhead",
+   "name": "Subtlety (Wowhead)",
+   "spec": "Subtlety",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 2/27/22 (Assassination, Combat, Subtlety).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Subtlety (guide updated 2026/12/02)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Subtlety Rogue leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/rogue/subtlety/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Efficient Strikes",
+     "tree": "Combat",
+     "why": "Cheaper Sinister Strike and Hemorrhage"
+    },
+    {
+     "level": 11,
+     "talent": "Efficient Strikes",
+     "tree": "Combat",
+     "why": "Cheaper Sinister Strike and Hemorrhage"
+    },
+    {
+     "level": 12,
+     "talent": "Remorseless Attacks",
+     "tree": "Assassination",
+     "why": "After a kill your next big attack is more likely to crit, so the next pull starts faster."
+    },
+    {
+     "level": 13,
+     "talent": "Remorseless Attacks",
+     "tree": "Assassination",
+     "why": "After a kill your next big attack is more likely to crit, so the next pull starts faster."
+    },
+    {
+     "level": 14,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "More damage on Backstab, Ambush and Garrote, your main hits"
+    },
+    {
+     "level": 15,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "More damage on Backstab, Ambush and Garrote, your main hits"
+    },
+    {
+     "level": 16,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "More damage on Backstab, Ambush and Garrote, your main hits"
+    },
+    {
+     "level": 17,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "More damage on Backstab, Ambush and Garrote, your main hits"
+    },
+    {
+     "level": 18,
+     "talent": "Opportunity",
+     "tree": "Subtlety",
+     "why": "More damage on Backstab, Ambush and Garrote, your main hits"
+    },
+    {
+     "level": 19,
+     "talent": "Improved Ambush",
+     "tree": "Subtlety",
+     "why": "Ambush crits far more often, a huge opener"
+    },
+    {
+     "level": 20,
+     "talent": "Improved Ambush",
+     "tree": "Subtlety",
+     "why": "Ambush crits far more often, a huge opener"
+    },
+    {
+     "level": 21,
+     "talent": "Improved Ambush",
+     "tree": "Subtlety",
+     "why": "Ambush crits far more often, a huge opener"
+    },
+    {
+     "level": 22,
+     "talent": "Master of Deception",
+     "tree": "Subtlety",
+     "why": "Enemies are slower to spot you in Stealth, so you can sneak past or pick your openings."
+    },
+    {
+     "level": 23,
+     "talent": "Camouflage",
+     "tree": "Subtlety",
+     "why": "Better stealth movement to reach targets"
+    },
+    {
+     "level": 24,
+     "talent": "Serrated Blades",
+     "tree": "Subtlety",
+     "why": "More damage on bleeds and opens Hemorrhage later"
+    },
+    {
+     "level": 25,
+     "talent": "Serrated Blades",
+     "tree": "Subtlety",
+     "why": "More damage on bleeds and opens Hemorrhage later"
+    },
+    {
+     "level": 26,
+     "talent": "Serrated Blades",
+     "tree": "Subtlety",
+     "why": "More damage on bleeds and opens Hemorrhage later"
+    },
+    {
+     "level": 27,
+     "talent": "Initiative",
+     "tree": "Subtlety",
+     "why": "Extra combo points from openers so finishers come sooner"
+    },
+    {
+     "level": 28,
+     "talent": "Initiative",
+     "tree": "Subtlety",
+     "why": "Extra combo points from openers so finishers come sooner"
+    },
+    {
+     "level": 29,
+     "talent": "Ghostly Strike",
+     "tree": "Subtlety",
+     "why": "A strong hit that also helps you dodge"
+    },
+    {
+     "level": 30,
+     "talent": "Initiative",
+     "tree": "Subtlety",
+     "why": "Extra combo points from openers so finishers come sooner"
+    },
+    {
+     "level": 31,
+     "talent": "Premeditation",
+     "tree": "Subtlety",
+     "why": "Instant combo points from stealth for a fast first finisher"
+    },
+    {
+     "level": 32,
+     "talent": "Camouflage",
+     "tree": "Subtlety",
+     "why": "Better stealth movement to reach targets"
+    },
+    {
+     "level": 33,
+     "talent": "Master of Deception",
+     "tree": "Subtlety",
+     "why": "Enemies are slower to spot you in Stealth, so you can sneak past or pick your openings."
+    },
+    {
+     "level": 34,
+     "talent": "Hemorrhage",
+     "tree": "Subtlety",
+     "why": "A combo builder that works from the front, no dagger needed"
+    },
+    {
+     "level": 35,
+     "talent": "Preparation",
+     "tree": "Subtlety",
+     "why": "Resets your cooldowns for a second escape or opener"
+    },
+    {
+     "level": 36,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Stronger Eviscerate and Death Mark"
+    },
+    {
+     "level": 37,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Stronger Eviscerate and Death Mark"
+    },
+    {
+     "level": 38,
+     "talent": "Coup de Grace",
+     "tree": "Combat",
+     "why": "Stronger Eviscerate and Death Mark"
+    },
+    {
+     "level": 39,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Hit chance so fewer attacks miss"
+    },
+    {
+     "level": 40,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Hit chance so fewer attacks miss"
+    },
+    {
+     "level": 41,
+     "talent": "Deflection",
+     "tree": "Combat",
+     "why": "Parry chance, and it unlocks Riposte"
+    },
+    {
+     "level": 42,
+     "talent": "Deflection",
+     "tree": "Combat",
+     "why": "Parry chance, and it unlocks Riposte"
+    },
+    {
+     "level": 43,
+     "talent": "Deflection",
+     "tree": "Combat",
+     "why": "Parry chance, and it unlocks Riposte"
+    },
+    {
+     "level": 44,
+     "talent": "Riposte",
+     "tree": "Combat",
+     "why": "Free strike after a parry that also disarms the mob"
+    },
+    {
+     "level": 45,
+     "talent": "Composure",
+     "tree": "Combat",
+     "why": "Combat tier talent for steadier fights"
+    },
+    {
+     "level": 46,
+     "talent": "Composure",
+     "tree": "Combat",
+     "why": "Combat tier talent for steadier fights"
+    },
+    {
+     "level": 47,
+     "talent": "Precision",
+     "tree": "Combat",
+     "why": "Hit chance so fewer attacks miss"
+    },
+    {
+     "level": 48,
+     "talent": "Endurance",
+     "tree": "Combat",
+     "why": "Shorter Sprint and Evasion cooldowns for safety"
+    },
+    {
+     "level": 49,
+     "talent": "Weapon Expertise",
+     "tree": "Combat",
+     "why": "Needs Precision; fewer of your attacks get dodged or parried"
+    },
+    {
+     "level": 50,
+     "talent": "Weapon Expertise",
+     "tree": "Combat",
+     "why": "Needs Precision; fewer of your attacks get dodged or parried"
+    },
+    {
+     "level": 51,
+     "talent": "Flawless Execution",
+     "tree": "Combat",
+     "why": "Combat tier talent that adds damage"
+    },
+    {
+     "level": 52,
+     "talent": "Endurance",
+     "tree": "Combat",
+     "why": "Shorter Sprint and Evasion cooldowns for safety"
+    },
+    {
+     "level": 53,
+     "talent": "Aggression",
+     "tree": "Combat",
+     "why": "More damage on Sinister Strike and Eviscerate"
+    },
+    {
+     "level": 54,
+     "talent": "Blade Flurry",
+     "tree": "Combat",
+     "why": "Hit two mobs at once and attack faster, great on double pulls"
+    },
+    {
+     "level": 55,
+     "talent": "Dual Wield Specialization",
+     "tree": "Combat",
+     "why": "More off-hand damage"
+    },
+    {
+     "level": 56,
+     "talent": "Dual Wield Specialization",
+     "tree": "Combat",
+     "why": "More off-hand damage"
+    },
+    {
+     "level": 57,
+     "talent": "Hack and Slash",
+     "tree": "Combat",
+     "why": "Weapon damage boost for swords and maces"
+    },
+    {
+     "level": 58,
+     "talent": "Hack and Slash",
+     "tree": "Combat",
+     "why": "Weapon damage boost for swords and maces"
+    },
+    {
+     "level": 59,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    },
+    {
+     "level": 60,
+     "talent": "Flash of Steel",
+     "tree": "Combat",
+     "why": "Big Combat tier talent for more damage"
+    }
+   ],
+   "checked": "2026-12-06"
   }
  ],
  "trees": {

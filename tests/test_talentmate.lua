@@ -52,6 +52,26 @@ for class, builds in pairs(ns.BUILDS) do
 end
 check(classes >= 1, "builds for " .. classes .. " classes")
 
+-- Two builds per tree: Wowhead's guide first, then the players' pick.
+for class, builds in pairs(ns.BUILDS) do
+    local ok = #builds == 6
+    for index = 1, #builds, 2 do
+        local a, b = builds[index], builds[index + 1]
+        if not (a and b and a.spec == b.spec and a.kind == "wowhead" and b.kind == "players") then ok = false end
+        if a and a.kind == "wowhead" and not (a.sources[1].url:find("wowhead.com/forever/", 1, true)) then ok = false end
+    end
+    check(ok, class .. ": a Wowhead build and a players' pick for each tree, Wowhead's first and from its Forever pages")
+end
+do
+    local list = ns.PickList("MAGE")
+    check(ns.PickKind() == "wowhead" and #list == 3 and list[1].kind == "wowhead", "the picker shows Wowhead's three first")
+    ns.SwapPickKind()
+    list = ns.PickList("MAGE")
+    check(ns.PickKind() == "players" and #list == 3 and list[3].kind == "players", "and swaps to the players' picks")
+    ns.SwapPickKind()
+    check(ns.PickKind() == "wowhead", "and back")
+end
+
 -- Reading the talents.
 local talents = ns.ReadTalents()
 check(talents.source == "talentinfo" and #talents.list > 10 and talents.unspent == 3, "talents read: " .. #talents.list .. ", " .. tostring(talents.unspent) .. " to spend at level 12")
@@ -64,6 +84,11 @@ check(window:IsShown() and window.heading:GetText():find("PICK A TALENT TREE FOR
 local frost
 for _, build in ipairs(ns.BUILDS.MAGE) do if build.spec == "Frost" then frost = build end end
 check(frost and ns.BUILDS.MAGE[#ns.BUILDS.MAGE].spec == "Frost", "the Mage builds are in tree order, Frost last")
+check(window.heading:GetText():find("WOWHEAD'S GUIDES", 1, true) and window.other:IsShown()
+    and window.other.label:GetText() == "Show players' picks", "Wowhead's guides first, a button for the players' picks")
+window.other.__scripts.OnClick()
+check(window.heading:GetText():find("PLAYERS' PICKS", 1, true) and window.other.label:GetText() == "Show Wowhead's guides", "pressed: the players' picks")
+window.other.__scripts.OnClick()
 local before = #PRINTED
 ns.ChooseBuild(frost.id)
 check(ns.char.build == frost.id and Said(before):find("Next: Improved Frostbolt (rank 1", 1, true), "choosing Frost says the next talent: " .. Said(before))

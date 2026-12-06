@@ -978,6 +978,978 @@
      "why": "Sacrifice your pet for a strong personal buff when you want pure damage."
     }
    ]
+  },
+  {
+   "id": "warlock-affliction-wowhead",
+   "name": "Affliction (Wowhead)",
+   "spec": "Affliction",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 41/7/3 (Affliction, Demonology, Destruction).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Affliction (guide updated 2026/12/05)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Affliction Warlock leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 11,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 12,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 13,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 14,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 15,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 16,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 17,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 18,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 19,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 20,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 21,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 22,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 23,
+     "talent": "Demonic Energies",
+     "tree": "Demonology",
+     "why": "Your spell damage heals your pet and Life Tap refills its mana."
+    },
+    {
+     "level": 24,
+     "talent": "Demonic Energies",
+     "tree": "Demonology",
+     "why": "Your spell damage heals your pet and Life Tap refills its mana."
+    },
+    {
+     "level": 25,
+     "talent": "Improved Drains",
+     "tree": "Affliction",
+     "why": "Drain Life heals and damages more, which keeps you topped up while soloing."
+    },
+    {
+     "level": 26,
+     "talent": "Improved Drains",
+     "tree": "Affliction",
+     "why": "Drain Life heals and damages more, which keeps you topped up while soloing."
+    },
+    {
+     "level": 27,
+     "talent": "Improved Drains",
+     "tree": "Affliction",
+     "why": "Drain Life heals and damages more, which keeps you topped up while soloing."
+    },
+    {
+     "level": 28,
+     "talent": "Amplify Curse",
+     "tree": "Affliction",
+     "why": "A button that makes your next Curse of Weakness or Bane of Agony much stronger, or Curse of Exhaustion slow more."
+    },
+    {
+     "level": 29,
+     "talent": "Improved Bane of Agony",
+     "tree": "Affliction",
+     "why": "Bane of Agony deals more damage."
+    },
+    {
+     "level": 30,
+     "talent": "Improved Bane of Agony",
+     "tree": "Affliction",
+     "why": "Bane of Agony deals more damage."
+    },
+    {
+     "level": 31,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 32,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 33,
+     "talent": "Pandemic",
+     "tree": "Affliction",
+     "why": "Your DoTs and drains crit for much more."
+    },
+    {
+     "level": 34,
+     "talent": "Pandemic",
+     "tree": "Affliction",
+     "why": "Your DoTs and drains crit for much more."
+    },
+    {
+     "level": 35,
+     "talent": "Pandemic",
+     "tree": "Affliction",
+     "why": "Your DoTs and drains crit for much more."
+    },
+    {
+     "level": 36,
+     "talent": "Improved Life Tap",
+     "tree": "Affliction",
+     "why": "Life Tap gives more mana for the same health, so you rest less between pulls."
+    },
+    {
+     "level": 37,
+     "talent": "Siphon Life",
+     "tree": "Affliction",
+     "why": "Extra DoT that steadily heals you."
+    },
+    {
+     "level": 38,
+     "talent": "Soul Siphon",
+     "tree": "Affliction",
+     "why": "Drains hit harder for each of your DoTs on the target."
+    },
+    {
+     "level": 39,
+     "talent": "Soul Siphon",
+     "tree": "Affliction",
+     "why": "Drains hit harder for each of your DoTs on the target."
+    },
+    {
+     "level": 40,
+     "talent": "Soul Siphon",
+     "tree": "Affliction",
+     "why": "Drains hit harder for each of your DoTs on the target."
+    },
+    {
+     "level": 41,
+     "talent": "Improved Life Tap",
+     "tree": "Affliction",
+     "why": "Life Tap gives more mana for the same health, so you rest less between pulls."
+    },
+    {
+     "level": 42,
+     "talent": "Shadow Mastery",
+     "tree": "Affliction",
+     "why": "Flat 10% more Shadow damage and life drained."
+    },
+    {
+     "level": 43,
+     "talent": "Shadow Mastery",
+     "tree": "Affliction",
+     "why": "Flat 10% more Shadow damage and life drained."
+    },
+    {
+     "level": 44,
+     "talent": "Shadow Mastery",
+     "tree": "Affliction",
+     "why": "Flat 10% more Shadow damage and life drained."
+    },
+    {
+     "level": 45,
+     "talent": "Shadow Mastery",
+     "tree": "Affliction",
+     "why": "Flat 10% more Shadow damage and life drained."
+    },
+    {
+     "level": 46,
+     "talent": "Shadow Mastery",
+     "tree": "Affliction",
+     "why": "Flat 10% more Shadow damage and life drained."
+    },
+    {
+     "level": 47,
+     "talent": "Wrack",
+     "tree": "Affliction",
+     "why": "Channel that deals big damage and speeds up your DoTs on the target."
+    },
+    {
+     "level": 48,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    },
+    {
+     "level": 49,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    },
+    {
+     "level": 50,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    },
+    {
+     "level": 51,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    },
+    {
+     "level": 52,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    },
+    {
+     "level": 53,
+     "talent": "Fel Concentration",
+     "tree": "Affliction",
+     "why": "Drain spells are less likely to be pushed back when you're hit, so Drain Life keeps healing you."
+    },
+    {
+     "level": 54,
+     "talent": "Fel Concentration",
+     "tree": "Affliction",
+     "why": "Drain spells are less likely to be pushed back when you're hit, so Drain Life keeps healing you."
+    },
+    {
+     "level": 55,
+     "talent": "Fel Concentration",
+     "tree": "Affliction",
+     "why": "Drain spells are less likely to be pushed back when you're hit, so Drain Life keeps healing you."
+    },
+    {
+     "level": 56,
+     "talent": "Nightfall",
+     "tree": "Affliction",
+     "why": "DoTs and drains can make your next Shadow Bolt instant."
+    },
+    {
+     "level": 57,
+     "talent": "Nightfall",
+     "tree": "Affliction",
+     "why": "DoTs and drains can make your next Shadow Bolt instant."
+    },
+    {
+     "level": 58,
+     "talent": "Improved Shadow Bolt",
+     "tree": "Destruction",
+     "why": "Shadow Bolt crits make the target take more Shadow damage from you."
+    },
+    {
+     "level": 59,
+     "talent": "Improved Shadow Bolt",
+     "tree": "Destruction",
+     "why": "Shadow Bolt crits make the target take more Shadow damage from you."
+    },
+    {
+     "level": 60,
+     "talent": "Improved Shadow Bolt",
+     "tree": "Destruction",
+     "why": "Shadow Bolt crits make the target take more Shadow damage from you."
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "warlock-demonology-wowhead",
+   "name": "Demonology (Wowhead)",
+   "spec": "Demonology",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 20/31/0 (Affliction, Demonology, Destruction).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Demonology (guide updated 2026/12/05)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Demonology Warlock leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/warlock/demonology/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 11,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 12,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 13,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 14,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 15,
+     "talent": "Demonic Energies",
+     "tree": "Demonology",
+     "why": "Your spell damage heals your pet and Life Tap refills its mana."
+    },
+    {
+     "level": 16,
+     "talent": "Demonic Energies",
+     "tree": "Demonology",
+     "why": "Your spell damage heals your pet and Life Tap refills its mana."
+    },
+    {
+     "level": 17,
+     "talent": "Fel Vitality",
+     "tree": "Demonology",
+     "why": "More health and mana for your pet, and 15% more mana for you."
+    },
+    {
+     "level": 18,
+     "talent": "Fel Vitality",
+     "tree": "Demonology",
+     "why": "More health and mana for your pet, and 15% more mana for you."
+    },
+    {
+     "level": 19,
+     "talent": "Fel Vitality",
+     "tree": "Demonology",
+     "why": "More health and mana for your pet, and 15% more mana for you."
+    },
+    {
+     "level": 20,
+     "talent": "Master Summoner",
+     "tree": "Demonology",
+     "why": "Much faster, cheaper pet summons after a death or pet swap."
+    },
+    {
+     "level": 21,
+     "talent": "Master Summoner",
+     "tree": "Demonology",
+     "why": "Much faster, cheaper pet summons after a death or pet swap."
+    },
+    {
+     "level": 22,
+     "talent": "Improved Sayaad",
+     "tree": "Demonology",
+     "why": "Stronger Succubus/Incubus attacks and longer Seduction."
+    },
+    {
+     "level": 23,
+     "talent": "Improved Sayaad",
+     "tree": "Demonology",
+     "why": "Stronger Succubus/Incubus attacks and longer Seduction."
+    },
+    {
+     "level": 24,
+     "talent": "Improved Sayaad",
+     "tree": "Demonology",
+     "why": "Stronger Succubus/Incubus attacks and longer Seduction."
+    },
+    {
+     "level": 25,
+     "talent": "Demonic Brand",
+     "tree": "Demonology",
+     "why": "Searing Pain marks the target so your pet deals bonus damage to it."
+    },
+    {
+     "level": 26,
+     "talent": "Demonic Brand",
+     "tree": "Demonology",
+     "why": "Searing Pain marks the target so your pet deals bonus damage to it."
+    },
+    {
+     "level": 27,
+     "talent": "Demonic Brand",
+     "tree": "Demonology",
+     "why": "Searing Pain marks the target so your pet deals bonus damage to it."
+    },
+    {
+     "level": 28,
+     "talent": "Demonic Sacrifice",
+     "tree": "Demonology",
+     "why": "Sacrifice your demon for a long self-buff, e.g. more Shadow damage from the Imp."
+    },
+    {
+     "level": 29,
+     "talent": "Fel Domination",
+     "tree": "Demonology",
+     "why": "Near-instant emergency pet summon when your pet dies mid-fight."
+    },
+    {
+     "level": 30,
+     "talent": "Soul Link",
+     "tree": "Demonology",
+     "why": "Your pet takes part of your damage and both of you deal a little more."
+    },
+    {
+     "level": 31,
+     "talent": "Demonic Knowledge",
+     "tree": "Demonology",
+     "why": "More spell damage for you and your pet while a demon is out."
+    },
+    {
+     "level": 32,
+     "talent": "Demonic Knowledge",
+     "tree": "Demonology",
+     "why": "More spell damage for you and your pet while a demon is out."
+    },
+    {
+     "level": 33,
+     "talent": "Demonic Knowledge",
+     "tree": "Demonology",
+     "why": "More spell damage for you and your pet while a demon is out."
+    },
+    {
+     "level": 34,
+     "talent": "Demonic Embrace",
+     "tree": "Demonology",
+     "why": "More Stamina (one point to reach the next row)."
+    },
+    {
+     "level": 35,
+     "talent": "Master Demonologist",
+     "tree": "Demonology",
+     "why": "Each demon gives you and itself a strong bonus, e.g. less damage taken with the Voidwalker."
+    },
+    {
+     "level": 36,
+     "talent": "Master Demonologist",
+     "tree": "Demonology",
+     "why": "Each demon gives you and itself a strong bonus, e.g. less damage taken with the Voidwalker."
+    },
+    {
+     "level": 37,
+     "talent": "Master Demonologist",
+     "tree": "Demonology",
+     "why": "Each demon gives you and itself a strong bonus, e.g. less damage taken with the Voidwalker."
+    },
+    {
+     "level": 38,
+     "talent": "Master Demonologist",
+     "tree": "Demonology",
+     "why": "Each demon gives you and itself a strong bonus, e.g. less damage taken with the Voidwalker."
+    },
+    {
+     "level": 39,
+     "talent": "Master Demonologist",
+     "tree": "Demonology",
+     "why": "Each demon gives you and itself a strong bonus, e.g. less damage taken with the Voidwalker."
+    },
+    {
+     "level": 40,
+     "talent": "Demonic Pact",
+     "tree": "Demonology",
+     "why": "Keep your Demonic Sacrifice buff even after summoning a different demon."
+    },
+    {
+     "level": 41,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 42,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 43,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 44,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 45,
+     "talent": "Improved Corruption",
+     "tree": "Affliction",
+     "why": "Cross-tree pick: Corruption becomes instant and hits harder."
+    },
+    {
+     "level": 46,
+     "talent": "Improved Life Tap",
+     "tree": "Affliction",
+     "why": "Life Tap gives more mana for the same health, so you rest less between pulls."
+    },
+    {
+     "level": 47,
+     "talent": "Improved Life Tap",
+     "tree": "Affliction",
+     "why": "Life Tap gives more mana for the same health, so you rest less between pulls."
+    },
+    {
+     "level": 48,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 49,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 50,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 51,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 52,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 53,
+     "talent": "Improved Drains",
+     "tree": "Affliction",
+     "why": "Drain Life heals and damages more, which keeps you topped up while soloing."
+    },
+    {
+     "level": 54,
+     "talent": "Improved Drains",
+     "tree": "Affliction",
+     "why": "Drain Life heals and damages more, which keeps you topped up while soloing."
+    },
+    {
+     "level": 55,
+     "talent": "Improved Drains",
+     "tree": "Affliction",
+     "why": "Drain Life heals and damages more, which keeps you topped up while soloing."
+    },
+    {
+     "level": 56,
+     "talent": "Pandemic",
+     "tree": "Affliction",
+     "why": "Your DoTs and drains crit for much more."
+    },
+    {
+     "level": 57,
+     "talent": "Pandemic",
+     "tree": "Affliction",
+     "why": "Your DoTs and drains crit for much more."
+    },
+    {
+     "level": 58,
+     "talent": "Pandemic",
+     "tree": "Affliction",
+     "why": "Your DoTs and drains crit for much more."
+    },
+    {
+     "level": 59,
+     "talent": "Amplify Curse",
+     "tree": "Affliction",
+     "why": "A button that makes your next Curse of Weakness or Bane of Agony much stronger, or Curse of Exhaustion slow more."
+    },
+    {
+     "level": 60,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "warlock-destruction-wowhead",
+   "name": "Destruction (Wowhead)",
+   "spec": "Destruction",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 22/6/23 (Affliction, Demonology, Destruction).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Destruction (guide updated 2026/12/05)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Destruction Warlock leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/warlock/destruction/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 11,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 12,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 13,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 14,
+     "talent": "Bane",
+     "tree": "Destruction",
+     "why": "Faster Shadow Bolt and Immolate casts, the core of your damage."
+    },
+    {
+     "level": 15,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 16,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 17,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 18,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 19,
+     "talent": "Aftermath",
+     "tree": "Destruction",
+     "why": "A harder-hitting Immolate opener, and later Conflagrate slows mobs."
+    },
+    {
+     "level": 20,
+     "talent": "Shadowburn",
+     "tree": "Destruction",
+     "why": "An instant finisher for a low-health or fleeing mob; refunds a Soul Shard on a kill."
+    },
+    {
+     "level": 21,
+     "talent": "Cataclysm",
+     "tree": "Destruction",
+     "why": "Cheaper Destruction spells, so you Life Tap and drink less."
+    },
+    {
+     "level": 22,
+     "talent": "Cataclysm",
+     "tree": "Destruction",
+     "why": "Cheaper Destruction spells, so you Life Tap and drink less."
+    },
+    {
+     "level": 23,
+     "talent": "Cataclysm",
+     "tree": "Destruction",
+     "why": "Cheaper Destruction spells, so you Life Tap and drink less."
+    },
+    {
+     "level": 24,
+     "talent": "Molten Skin",
+     "tree": "Destruction",
+     "why": "You take less damage from everything, so you survive longer when enemies reach you."
+    },
+    {
+     "level": 25,
+     "talent": "Conflagrate",
+     "tree": "Destruction",
+     "why": "Instant fire burst that consumes Immolate; great for fast kills."
+    },
+    {
+     "level": 26,
+     "talent": "Agonizing Flames",
+     "tree": "Destruction",
+     "why": "More damage on every Destruction spell."
+    },
+    {
+     "level": 27,
+     "talent": "Agonizing Flames",
+     "tree": "Destruction",
+     "why": "More damage on every Destruction spell."
+    },
+    {
+     "level": 28,
+     "talent": "Agonizing Flames",
+     "tree": "Destruction",
+     "why": "More damage on every Destruction spell."
+    },
+    {
+     "level": 29,
+     "talent": "Molten Skin",
+     "tree": "Destruction",
+     "why": "You take less damage from everything, so you survive longer when enemies reach you."
+    },
+    {
+     "level": 30,
+     "talent": "Fire and Brimstone",
+     "tree": "Destruction",
+     "why": "Conflagrate crits far more often, so it hits very hard."
+    },
+    {
+     "level": 31,
+     "talent": "Fire and Brimstone",
+     "tree": "Destruction",
+     "why": "Conflagrate crits far more often, so it hits very hard."
+    },
+    {
+     "level": 32,
+     "talent": "Fire and Brimstone",
+     "tree": "Destruction",
+     "why": "Conflagrate crits far more often, so it hits very hard."
+    },
+    {
+     "level": 33,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 34,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 35,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 36,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 37,
+     "talent": "Unholy Power",
+     "tree": "Demonology",
+     "why": "Your pet hits 10% harder; the Voidwalker or Imp does more of the killing."
+    },
+    {
+     "level": 38,
+     "talent": "Demonic Energies",
+     "tree": "Demonology",
+     "why": "Your spell damage heals your pet and Life Tap refills its mana."
+    },
+    {
+     "level": 39,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 40,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 41,
+     "talent": "Improved Life Tap",
+     "tree": "Affliction",
+     "why": "Life Tap gives more mana for the same health, so you rest less between pulls."
+    },
+    {
+     "level": 42,
+     "talent": "Improved Life Tap",
+     "tree": "Affliction",
+     "why": "Life Tap gives more mana for the same health, so you rest less between pulls."
+    },
+    {
+     "level": 43,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 44,
+     "talent": "Improved Drains",
+     "tree": "Affliction",
+     "why": "Drain Life heals and damages more, which keeps you topped up while soloing."
+    },
+    {
+     "level": 45,
+     "talent": "Improved Drains",
+     "tree": "Affliction",
+     "why": "Drain Life heals and damages more, which keeps you topped up while soloing."
+    },
+    {
+     "level": 46,
+     "talent": "Improved Drains",
+     "tree": "Affliction",
+     "why": "Drain Life heals and damages more, which keeps you topped up while soloing."
+    },
+    {
+     "level": 47,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 48,
+     "talent": "Suppression",
+     "tree": "Affliction",
+     "why": "More spell hit and less threat."
+    },
+    {
+     "level": 49,
+     "talent": "Amplify Curse",
+     "tree": "Affliction",
+     "why": "A button that makes your next Curse of Weakness or Bane of Agony much stronger, or Curse of Exhaustion slow more."
+    },
+    {
+     "level": 50,
+     "talent": "Pandemic",
+     "tree": "Affliction",
+     "why": "Your DoTs and drains crit for much more."
+    },
+    {
+     "level": 51,
+     "talent": "Pandemic",
+     "tree": "Affliction",
+     "why": "Your DoTs and drains crit for much more."
+    },
+    {
+     "level": 52,
+     "talent": "Pandemic",
+     "tree": "Affliction",
+     "why": "Your DoTs and drains crit for much more."
+    },
+    {
+     "level": 53,
+     "talent": "Improved Bane of Agony",
+     "tree": "Affliction",
+     "why": "Bane of Agony deals more damage."
+    },
+    {
+     "level": 54,
+     "talent": "Improved Bane of Agony",
+     "tree": "Affliction",
+     "why": "Bane of Agony deals more damage."
+    },
+    {
+     "level": 55,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    },
+    {
+     "level": 56,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    },
+    {
+     "level": 57,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    },
+    {
+     "level": 58,
+     "talent": "Malevolence",
+     "tree": "Affliction",
+     "why": "More crit chance on Shadow spells."
+    },
+    {
+     "level": 59,
+     "talent": "Soul Siphon",
+     "tree": "Affliction",
+     "why": "Drains hit harder for each of your DoTs on the target."
+    },
+    {
+     "level": 60,
+     "talent": "Soul Siphon",
+     "tree": "Affliction",
+     "why": "Drains hit harder for each of your DoTs on the target."
+    }
+   ],
+   "checked": "2026-12-06"
   }
  ],
  "trees": {

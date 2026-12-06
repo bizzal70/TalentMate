@@ -126,9 +126,9 @@ local function PickRow(index)
 end
 
 local function ShowPicker(y)
-    local builds = ns.BuildsFor(ns.Class())
+    local builds = ns.PickList(ns.Class())
     local talents = ns.ReadTalents()
-    window.heading:SetText("PICK A TALENT TREE FOR YOUR " .. ClassName():upper())
+    window.heading:SetText("PICK A TALENT TREE FOR YOUR " .. ClassName():upper() .. "  ·  " .. ns.KindName(ns.PickKind()):upper())
     for index, build in ipairs(builds) do
         local row = PickRow(index)
         row.buildID = build.id
@@ -148,6 +148,7 @@ local function ShowPicker(y)
         for _, other in ipairs(builds) do top = math.max(top, ns.Popularity(other) or 0) end
         local meta = share and ("%d%% of %s levelers"):format(math.floor(share + 0.5), ClassName()) or "Leveling build"
         if share and share == top then meta = meta .. "  ·  |cff50d050Most popular|r" end
+        if build.kind == "wowhead" then meta = "Wowhead's leveling guide" end
         row.meta:SetText(meta)
         row.summary:SetText(build.summary or "")
         row.sources:SetText(SourcesText(build))
@@ -356,6 +357,10 @@ function ns.RefreshWindow()
         y = ShowPicker(y)
         window.change:Hide()
     end
+    window.other:SetShown(not build)
+    window.other.label:SetText("Show " .. ns.KindName(ns.PickKind() == "wowhead" and "players" or "wowhead"))
+    window.other:ClearAllPoints()
+    window.other:SetPoint("TOPLEFT", PAD, y - 4)
     window.change:ClearAllPoints()
     window.change:SetPoint("TOPLEFT", PAD, y - 4)
     window.auto:ClearAllPoints()
@@ -464,6 +469,11 @@ local function Create()
 
     window.change = Button(window, 120, 26, "Change build", function()
         ns.SetBuildID(nil)
+        ns.RefreshWindow()
+    end)
+    -- While picking: Wowhead's guides first; this swaps to the players' picks and back.
+    window.other = Button(window, 170, 26, "", function()
+        ns.SwapPickKind()
         ns.RefreshWindow()
     end)
     window.auto = Button(window, 170, 26, "", function()

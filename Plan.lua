@@ -43,6 +43,27 @@ function ns.BuildsFor(class)
     return ns.BUILDS and ns.BUILDS[class] or {}
 end
 
+-- Each tree has two builds: Wowhead's guide ("wowhead", shown first) and the
+-- players' pick from Talents Forever and Method ("players"). The picker shows
+-- one set at a time; a button swaps to the other (saved for all characters).
+function ns.PickKind()
+    return ns.db and ns.db.pickKind == "players" and "players" or "wowhead"
+end
+function ns.SwapPickKind()
+    if ns.db then ns.db.pickKind = ns.PickKind() == "wowhead" and "players" or "wowhead" end
+end
+function ns.KindName(kind)
+    return kind == "players" and "players' picks" or "Wowhead's guides"
+end
+function ns.PickList(class)
+    local kind, list = ns.PickKind(), {}
+    for _, build in ipairs(ns.BuildsFor(class)) do
+        if (build.kind or "players") == kind then list[#list + 1] = build end
+    end
+    if #list == 0 then return ns.BuildsFor(class) end
+    return list
+end
+
 function ns.FindBuild(class, id)
     for _, build in ipairs(ns.BuildsFor(class)) do
         if build.id == id then return build end

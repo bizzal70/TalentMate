@@ -10,7 +10,9 @@ Same as the other addons (see RangeShade's CLAUDE.md): no local `.git`, `python 
 
 - `data/<CLASS>.json`: the research, one file per class: builds (51 points, level 10-60, talent, tree, a reason per point in our own words), sources, and the class's talents per tree as "Name/max".
 - `python tools/make_builds.py` writes `Builds.lua` from them and refuses a build that isn't 51 points at levels 10-60, goes over a talent's max rank, or names a talent not in the class's list. Never edit Builds.lua by hand.
-- **Forever only.** Sources: talentsforever.com (leveling orders, popularity, and its talent export read from client build 1.60.1.70755) and Method's wow-forever guides. Never Classic data (the user: they are different games).
+- **Two builds per tree (1.2.0):** `kind = "wowhead"` (id `<class>-<spec>-wowhead`, from Wowhead's Forever leveling guides, shown first) and `kind = "players"` (the earlier talentsforever/Method builds). make_builds.py sorts them by tree, Wowhead first, and refuses a tree without both. The picker shows one kind at a time (`ns.PickList`, `ns.db.pickKind`). The user chose "Wowhead first" on 2026-12-06 and wants to watch comments for complaints.
+- Wowhead research, snapshots and audit scripts (legal_audit.py: every build learnable in order against Wowhead's talent data) live outside the repo in Documents/CLAUDE/Projects/TalentMate Research/. Guides need a real browser; never eval Wowhead's data feed, JSON.parse it.
+- **Forever only.** Sources: Wowhead's Forever pages only (never its Classic/other-version pages), talentsforever.com (leveling orders, popularity, and its talent export read from client build 1.60.1.70755) and Method's wow-forever guides. Never Classic data (the user: they are different games).
 - First research 2026-11-30. Where a source's order stopped (Warrior and Rogue at 39, Mage Frost at 39) the rest is derived from the most-taken talents; those builds say `order = "derived"` and explain in `notes`.
 
 ## How it works

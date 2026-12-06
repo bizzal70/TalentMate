@@ -977,6 +977,982 @@
     }
    ],
    "final_split": "32/11/8"
+  },
+  {
+   "id": "paladin-holy-wowhead",
+   "name": "Holy (Wowhead)",
+   "spec": "Holy",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 34/5/12 (Holy, Protection, Retribution).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Holy (guide updated 2026/11/29)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Holy Paladin leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/paladin/holy/healer-leveling-tips"
+    },
+    {
+     "name": "Wowhead, Holy Paladin level-60 build (talent calculator)",
+     "url": "https://www.wowhead.com/forever/talent-calc/paladin/vgakgd50320015222121251-5-052300002_t0/0ADCHnMgkqRkjSt2BDCJ1A0jP"
+    }
+   ],
+   "order": "combined",
+   "notes": "Levels 10-40 follow the guide's leveling order; the guide stops at 40, so 41-60 take the rest of the guide's own level-60 Holy build (its talent calculator link) in that build's order. Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 11,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 12,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 13,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 14,
+     "talent": "Spiritual Focus",
+     "tree": "Holy",
+     "why": "Your heals keep casting when mobs hit you, so you can heal yourself mid-fight"
+    },
+    {
+     "level": 15,
+     "talent": "Reverence",
+     "tree": "Holy",
+     "why": "Some mana keeps coming back while you cast, so you drink less"
+    },
+    {
+     "level": 16,
+     "talent": "Reverence",
+     "tree": "Holy",
+     "why": "Some mana keeps coming back while you cast, so you drink less"
+    },
+    {
+     "level": 17,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 18,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 19,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 20,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 21,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 22,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 23,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 24,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 25,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown for more damage and seal swaps"
+    },
+    {
+     "level": 26,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown for more damage and seal swaps"
+    },
+    {
+     "level": 27,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between quests and mobs"
+    },
+    {
+     "level": 28,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between quests and mobs"
+    },
+    {
+     "level": 29,
+     "talent": "Healing Light",
+     "tree": "Holy",
+     "why": "All your main heals get stronger"
+    },
+    {
+     "level": 30,
+     "talent": "Healing Light",
+     "tree": "Holy",
+     "why": "All your main heals get stronger"
+    },
+    {
+     "level": 31,
+     "talent": "Healing Light",
+     "tree": "Holy",
+     "why": "All your main heals get stronger"
+    },
+    {
+     "level": 32,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 33,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 34,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 35,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 36,
+     "talent": "Illumination",
+     "tree": "Holy",
+     "why": "Critical heals refund mana, a big help for staying topped up"
+    },
+    {
+     "level": 37,
+     "talent": "Oath of Light",
+     "tree": "Holy",
+     "why": "Bind one ally, like the dungeon tank, and your heals on them get bigger"
+    },
+    {
+     "level": 38,
+     "talent": "Divine Favor",
+     "tree": "Holy",
+     "why": "Makes your next heal a sure crit, an emergency button"
+    },
+    {
+     "level": 39,
+     "talent": "Infusion of Light",
+     "tree": "Holy",
+     "why": "Crits on Flash of Light or Holy Shock make the next Holy Light much faster"
+    },
+    {
+     "level": 40,
+     "talent": "Infusion of Light",
+     "tree": "Holy",
+     "why": "Crits on Flash of Light or Holy Shock make the next Holy Light much faster"
+    },
+    {
+     "level": 41,
+     "talent": "Divine Precision",
+     "tree": "Holy",
+     "why": "Holy spells miss less, and silences on you end sooner"
+    },
+    {
+     "level": 42,
+     "talent": "Holy Shock",
+     "tree": "Holy",
+     "why": "Instant heal or damage spell, great on the move and as a finisher"
+    },
+    {
+     "level": 43,
+     "talent": "Boundless Light",
+     "tree": "Holy",
+     "why": "Much higher Holy Shock crit chance on most allies, so more crits and mana back"
+    },
+    {
+     "level": 44,
+     "talent": "Boundless Light",
+     "tree": "Holy",
+     "why": "Much higher Holy Shock crit chance on most allies, so more crits and mana back"
+    },
+    {
+     "level": 45,
+     "talent": "Divine Precision",
+     "tree": "Holy",
+     "why": "Holy spells miss less, and silences on you end sooner"
+    },
+    {
+     "level": 46,
+     "talent": "Holy Conduit",
+     "tree": "Holy",
+     "why": "Holy mana talent for less downtime"
+    },
+    {
+     "level": 47,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 48,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 49,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 50,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 51,
+     "talent": "Holy Power",
+     "tree": "Holy",
+     "why": "Your critical heals heal for a lot more"
+    },
+    {
+     "level": 52,
+     "talent": "Light's Vigil",
+     "tree": "Holy",
+     "why": "The Holy capstone: lets one Holy Shock skip its cooldown and heal the group too"
+    },
+    {
+     "level": 53,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 54,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 55,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 56,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 57,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 58,
+     "talent": "Holy Conduit",
+     "tree": "Holy",
+     "why": "Holy mana talent for less downtime"
+    },
+    {
+     "level": 59,
+     "talent": "Consecrated Ground",
+     "tree": "Holy",
+     "why": "Your Holy spells hit harder on enemies standing in your Consecration, good for pulls of several enemies."
+    },
+    {
+     "level": 60,
+     "talent": "Consecrated Ground",
+     "tree": "Holy",
+     "why": "Your Holy spells hit harder on enemies standing in your Consecration, good for pulls of several enemies."
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "paladin-protection-wowhead",
+   "name": "Protection (Wowhead)",
+   "spec": "Protection",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 0/32/19 (Holy, Protection, Retribution).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Protection (guide updated 2026/11/06)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Protection Paladin leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/paladin/protection/tank-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 11,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 12,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 13,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 14,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 15,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Gives back mana or value from Judgement, easing downtime"
+    },
+    {
+     "level": 16,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Gives back mana or value from Judgement, easing downtime"
+    },
+    {
+     "level": 17,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Gives back mana or value from Judgement, easing downtime"
+    },
+    {
+     "level": 18,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 19,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 20,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between quests and mobs"
+    },
+    {
+     "level": 21,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between quests and mobs"
+    },
+    {
+     "level": 22,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 23,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 24,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 25,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 26,
+     "talent": "Redoubt",
+     "tree": "Protection",
+     "why": "Hits against you can boost your block chance a lot"
+    },
+    {
+     "level": 27,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so fewer swings and seals miss"
+    },
+    {
+     "level": 28,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so fewer swings and seals miss"
+    },
+    {
+     "level": 29,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so fewer swings and seals miss"
+    },
+    {
+     "level": 30,
+     "talent": "Guardian's Favor",
+     "tree": "Protection",
+     "why": "Blessing of Protection comes back much sooner and Blessing of Freedom lasts longer"
+    },
+    {
+     "level": 31,
+     "talent": "Guardian's Favor",
+     "tree": "Protection",
+     "why": "Blessing of Protection comes back much sooner and Blessing of Freedom lasts longer"
+    },
+    {
+     "level": 32,
+     "talent": "Templar's Bulwark",
+     "tree": "Protection",
+     "why": "A defensive cooldown for tough pulls"
+    },
+    {
+     "level": 33,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "Needs Redoubt; makes your shield blocks worth more"
+    },
+    {
+     "level": 34,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "Needs Redoubt; makes your shield blocks worth more"
+    },
+    {
+     "level": 35,
+     "talent": "Toughness",
+     "tree": "Protection",
+     "why": "More armor so you take less melee damage"
+    },
+    {
+     "level": 36,
+     "talent": "Toughness",
+     "tree": "Protection",
+     "why": "More armor so you take less melee damage"
+    },
+    {
+     "level": 37,
+     "talent": "Swift Judgement",
+     "tree": "Protection",
+     "why": "Needs Templar's Bulwark; speeds up your Judgement"
+    },
+    {
+     "level": 38,
+     "talent": "Improved Righteous Fury",
+     "tree": "Protection",
+     "why": "Stronger threat and protection while Righteous Fury is on"
+    },
+    {
+     "level": 39,
+     "talent": "Improved Righteous Fury",
+     "tree": "Protection",
+     "why": "Stronger threat and protection while Righteous Fury is on"
+    },
+    {
+     "level": 40,
+     "talent": "Improved Righteous Fury",
+     "tree": "Protection",
+     "why": "Stronger threat and protection while Righteous Fury is on"
+    },
+    {
+     "level": 41,
+     "talent": "Toughness",
+     "tree": "Protection",
+     "why": "A bit more armor"
+    },
+    {
+     "level": 42,
+     "talent": "Holy Shield",
+     "tree": "Protection",
+     "why": "Block more and hurt anything that hits you, your main AoE tool"
+    },
+    {
+     "level": 43,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 44,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 45,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 46,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 47,
+     "talent": "Reckoning",
+     "tree": "Protection",
+     "why": "Free extra attacks after being hit"
+    },
+    {
+     "level": 48,
+     "talent": "Iron Creed",
+     "tree": "Protection",
+     "why": "Protection tier talent for more survival"
+    },
+    {
+     "level": 49,
+     "talent": "Iron Creed",
+     "tree": "Protection",
+     "why": "Protection tier talent for more survival"
+    },
+    {
+     "level": 50,
+     "talent": "Iron Creed",
+     "tree": "Protection",
+     "why": "Protection tier talent for more survival"
+    },
+    {
+     "level": 51,
+     "talent": "Sacred Duty",
+     "tree": "Protection",
+     "why": "Shorter cooldowns on your bubbles and Templar's Bulwark"
+    },
+    {
+     "level": 52,
+     "talent": "Shieldsworn",
+     "tree": "Protection",
+     "why": "The Protection capstone, needs Holy Shield"
+    },
+    {
+     "level": 53,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown for more damage and seal swaps"
+    },
+    {
+     "level": 54,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown for more damage and seal swaps"
+    },
+    {
+     "level": 55,
+     "talent": "Vindication",
+     "tree": "Retribution",
+     "why": "One point to reach tier six"
+    },
+    {
+     "level": 56,
+     "talent": "Sacred Arbiter",
+     "tree": "Retribution",
+     "why": "Retribution tier talent that adds damage and unlocks the next row"
+    },
+    {
+     "level": 57,
+     "talent": "Vindication",
+     "tree": "Retribution",
+     "why": "One point to reach tier six"
+    },
+    {
+     "level": 58,
+     "talent": "Vindication",
+     "tree": "Retribution",
+     "why": "One point to reach tier six"
+    },
+    {
+     "level": 59,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 60,
+     "talent": "Sacred Duty",
+     "tree": "Protection",
+     "why": "Shorter cooldowns on your bubbles and Templar's Bulwark"
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "paladin-retribution-wowhead",
+   "name": "Retribution (Wowhead)",
+   "spec": "Retribution",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 12/8/31 (Holy, Protection, Retribution).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Retribution (guide updated 2026/11/23)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Retribution Paladin leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 11,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 12,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 13,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 14,
+     "talent": "Benediction",
+     "tree": "Retribution",
+     "why": "Cheaper instant spells and abilities, so you stop to drink less"
+    },
+    {
+     "level": 15,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown for more damage and seal swaps"
+    },
+    {
+     "level": 16,
+     "talent": "Improved Judgement",
+     "tree": "Retribution",
+     "why": "Shorter Judgement cooldown for more damage and seal swaps"
+    },
+    {
+     "level": 17,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Gives back mana or value from Judgement, easing downtime"
+    },
+    {
+     "level": 18,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Gives back mana or value from Judgement, easing downtime"
+    },
+    {
+     "level": 19,
+     "talent": "Sanctified Judgement",
+     "tree": "Retribution",
+     "why": "Gives back mana or value from Judgement, easing downtime"
+    },
+    {
+     "level": 20,
+     "talent": "Seal of Command",
+     "tree": "Retribution",
+     "why": "A strong seal for slow two-handers"
+    },
+    {
+     "level": 21,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between quests and mobs"
+    },
+    {
+     "level": 22,
+     "talent": "Pursuit of Justice",
+     "tree": "Retribution",
+     "why": "Faster movement between quests and mobs"
+    },
+    {
+     "level": 23,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 24,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 25,
+     "talent": "Sacred Arbiter",
+     "tree": "Retribution",
+     "why": "Retribution tier talent that adds damage and unlocks the next row"
+    },
+    {
+     "level": 26,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Retribution",
+     "why": "More damage with your two-handed weapon"
+    },
+    {
+     "level": 27,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Retribution",
+     "why": "More damage with your two-handed weapon"
+    },
+    {
+     "level": 28,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Retribution",
+     "why": "More damage with your two-handed weapon"
+    },
+    {
+     "level": 29,
+     "talent": "Conviction",
+     "tree": "Retribution",
+     "why": "Crit for spells and attacks, more damage all round"
+    },
+    {
+     "level": 30,
+     "talent": "Vengeance",
+     "tree": "Retribution",
+     "why": "Damage boost after a crit, up often while fighting"
+    },
+    {
+     "level": 31,
+     "talent": "Vengeance",
+     "tree": "Retribution",
+     "why": "Damage boost after a crit, up often while fighting"
+    },
+    {
+     "level": 32,
+     "talent": "Vengeance",
+     "tree": "Retribution",
+     "why": "Damage boost after a crit, up often while fighting"
+    },
+    {
+     "level": 33,
+     "talent": "Repentance",
+     "tree": "Retribution",
+     "why": "A crowd control for adds, and needed for the capstone"
+    },
+    {
+     "level": 34,
+     "talent": "Unyielding Faith",
+     "tree": "Retribution",
+     "why": "Fears and disorients wear off sooner, so you lose less time running around out of control."
+    },
+    {
+     "level": 35,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 36,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 37,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 38,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 39,
+     "talent": "Champion of the Light",
+     "tree": "Retribution",
+     "why": "Big Retribution tier talent for more damage"
+    },
+    {
+     "level": 40,
+     "talent": "Unsealed Wrath",
+     "tree": "Retribution",
+     "why": "The Retribution capstone, a strong new attack"
+    },
+    {
+     "level": 41,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 42,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 43,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 44,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 45,
+     "talent": "Divine Strength",
+     "tree": "Holy",
+     "why": "More Strength for harder hits"
+    },
+    {
+     "level": 46,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Stronger seals, your main damage source"
+    },
+    {
+     "level": 47,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Stronger seals, your main damage source"
+    },
+    {
+     "level": 48,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Stronger seals, your main damage source"
+    },
+    {
+     "level": 49,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Stronger seals, your main damage source"
+    },
+    {
+     "level": 50,
+     "talent": "Improved Seals",
+     "tree": "Holy",
+     "why": "Last point to max Improved Seals"
+    },
+    {
+     "level": 51,
+     "talent": "Holy Conduit",
+     "tree": "Holy",
+     "why": "Holy mana talent for less downtime"
+    },
+    {
+     "level": 52,
+     "talent": "Holy Conduit",
+     "tree": "Holy",
+     "why": "Holy mana talent for less downtime"
+    },
+    {
+     "level": 53,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 54,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 55,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 56,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 57,
+     "talent": "Divine Intellect",
+     "tree": "Protection",
+     "why": "More Intellect so your mana lasts longer"
+    },
+    {
+     "level": 58,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so fewer swings and seals miss"
+    },
+    {
+     "level": 59,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so fewer swings and seals miss"
+    },
+    {
+     "level": 60,
+     "talent": "Precision",
+     "tree": "Protection",
+     "why": "Hit chance so fewer swings and seals miss"
+    }
+   ],
+   "checked": "2026-12-06"
   }
  ],
  "trees": {

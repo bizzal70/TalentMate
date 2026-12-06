@@ -1,5 +1,12 @@
 # TalentMate
 
+## 1.2.0
+
+- **Wowhead's builds, first.** Every talent tree now has two builds: the one from Wowhead's WoW Forever leveling guide, shown first, and the players' pick TalentMate had before (from talentsforever.com and Method). The builds list shows Wowhead's three; a button swaps to the players' picks and back.
+- Each Wowhead build follows its guide's own order, level by level. Where a guide gives only the final talents (Elemental and Restoration Shaman, Restoration Druid), the order is the one in the guide's own talent calculator link; where it stops early (Holy Paladin at 40, Balance at 53), the build says how the rest was filled. Every point has its own reason, and every build was checked to be learnable in that order.
+- **Already following a build?** Nothing changes: you keep it. "Change build" shows the new list.
+- Only Wowhead's Forever pages are used, never its Classic or other-version pages.
+
 ## 1.1.1
 
 - **Your talents key opens TalentMate again**, as in 1.0.9 (1.1.0 left the game's window up instead).

@@ -1029,6 +1029,978 @@
     }
    ],
    "final_split": "11/40/0"
+  },
+  {
+   "id": "warrior-arms-wowhead",
+   "name": "Arms (Wowhead)",
+   "spec": "Arms",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 36/15/0 (Arms, Fury, Protection).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Arms (guide updated 2026/11/18)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Arms Warrior leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/warrior/arms/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Improved Rend",
+     "tree": "Arms",
+     "why": "Rend ticks much harder, good early damage on every mob"
+    },
+    {
+     "level": 11,
+     "talent": "Improved Rend",
+     "tree": "Arms",
+     "why": "Rend ticks much harder, good early damage on every mob"
+    },
+    {
+     "level": 12,
+     "talent": "Improved Rend",
+     "tree": "Arms",
+     "why": "Rend ticks much harder, good early damage on every mob"
+    },
+    {
+     "level": 13,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 14,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 15,
+     "talent": "Improved Overpower",
+     "tree": "Arms",
+     "why": "Overpower crits far more often, a big hit after a dodge"
+    },
+    {
+     "level": 16,
+     "talent": "Improved Overpower",
+     "tree": "Arms",
+     "why": "Overpower crits far more often, a big hit after a dodge"
+    },
+    {
+     "level": 17,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you swap stances for Overpower"
+    },
+    {
+     "level": 18,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you swap stances for Overpower"
+    },
+    {
+     "level": 19,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you swap stances for Overpower"
+    },
+    {
+     "level": 20,
+     "talent": "Deep Wounds",
+     "tree": "Arms",
+     "why": "Your crits leave a bleed for free extra damage"
+    },
+    {
+     "level": 21,
+     "talent": "Deep Wounds",
+     "tree": "Arms",
+     "why": "Your crits leave a bleed for free extra damage"
+    },
+    {
+     "level": 22,
+     "talent": "Deep Wounds",
+     "tree": "Arms",
+     "why": "Your crits leave a bleed for free extra damage"
+    },
+    {
+     "level": 23,
+     "talent": "Anger Management",
+     "tree": "Arms",
+     "why": "Slow free Rage over time so you are never empty"
+    },
+    {
+     "level": 24,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 25,
+     "talent": "Spearing Strike",
+     "tree": "Arms",
+     "why": "A strong extra attack that does more against giants, dragonkin and riders, and knocks riders off their mounts."
+    },
+    {
+     "level": 26,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Arms",
+     "why": "More damage with the two-hander you are already using"
+    },
+    {
+     "level": 27,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Arms",
+     "why": "More damage with the two-hander you are already using"
+    },
+    {
+     "level": 28,
+     "talent": "Two-Handed Weapon Specialization",
+     "tree": "Arms",
+     "why": "More damage with the two-hander you are already using"
+    },
+    {
+     "level": 29,
+     "talent": "Impale",
+     "tree": "Arms",
+     "why": "Bigger crits on your abilities"
+    },
+    {
+     "level": 30,
+     "talent": "Bloodthrill",
+     "tree": "Arms",
+     "why": "Arms tier talent that adds damage and opens the next row"
+    },
+    {
+     "level": 31,
+     "talent": "Impale",
+     "tree": "Arms",
+     "why": "Bigger crits on your abilities"
+    },
+    {
+     "level": 32,
+     "talent": "Sweeping Strikes",
+     "tree": "Arms",
+     "why": "Hit a second mob with your attacks, great on double pulls"
+    },
+    {
+     "level": 33,
+     "talent": "Bloodthrill",
+     "tree": "Arms",
+     "why": "Arms tier talent that adds damage and opens the next row"
+    },
+    {
+     "level": 34,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 35,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 36,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 37,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 38,
+     "talent": "Weaponmaster",
+     "tree": "Arms",
+     "why": "Large Arms tier talent for more weapon damage"
+    },
+    {
+     "level": 39,
+     "talent": "Improved Slam",
+     "tree": "Arms",
+     "why": "Faster Slam that no longer resets your swing, a good filler"
+    },
+    {
+     "level": 40,
+     "talent": "Mortal Strike",
+     "tree": "Arms",
+     "why": "The Arms capstone: your strongest hit, use it on cooldown"
+    },
+    {
+     "level": 41,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 42,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 43,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 44,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 45,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 46,
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
+    },
+    {
+     "level": 47,
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
+    },
+    {
+     "level": 48,
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
+    },
+    {
+     "level": 49,
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
+    },
+    {
+     "level": 50,
+     "talent": "Lingering Rage",
+     "tree": "Fury",
+     "why": "Your Rage lasts longer after a fight, so the next pull starts with Rage in the bar"
+    },
+    {
+     "level": 51,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 52,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 53,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 54,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 55,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 56,
+     "talent": "Improved Slam",
+     "tree": "Arms",
+     "why": "Faster Slam that no longer resets your swing, a good filler"
+    },
+    {
+     "level": 57,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 58,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap extra survival with spare points"
+    },
+    {
+     "level": 59,
+     "talent": "Improved Charge",
+     "tree": "Arms",
+     "why": "More Rage from Charge so every pull opens with a burst"
+    },
+    {
+     "level": 60,
+     "talent": "Improved Charge",
+     "tree": "Arms",
+     "why": "More Rage from Charge so every pull opens with a burst"
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "warrior-fury-wowhead",
+   "name": "Fury (Wowhead)",
+   "spec": "Fury",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 11/40/0 (Arms, Fury, Protection).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Fury (guide updated 2026/12/05)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Fury Warrior leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 11,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 12,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 13,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 14,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 15,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 16,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 17,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 18,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 19,
+     "talent": "Unbridled Wrath",
+     "tree": "Fury",
+     "why": "Extra Rage from your swings to fuel more attacks"
+    },
+    {
+     "level": 20,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 21,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 22,
+     "talent": "Blood Craze",
+     "tree": "Fury",
+     "why": "Heals you a little after you get crit or hit hard, so less downtime"
+    },
+    {
+     "level": 23,
+     "talent": "Blood Craze",
+     "tree": "Fury",
+     "why": "Heals you a little after you get crit or hit hard, so less downtime"
+    },
+    {
+     "level": 24,
+     "talent": "Blood Craze",
+     "tree": "Fury",
+     "why": "Last point for the full self-heal after big hits"
+    },
+    {
+     "level": 25,
+     "talent": "Reckless Swings",
+     "tree": "Fury",
+     "why": "A button that adds Rage to your next few swings"
+    },
+    {
+     "level": 26,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 27,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 28,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 29,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 30,
+     "talent": "Death Wish",
+     "tree": "Fury",
+     "why": "Big damage cooldown that also stops fears; save it for tough mobs"
+    },
+    {
+     "level": 31,
+     "talent": "Gore Drinker",
+     "tree": "Fury",
+     "why": "Your Rage cooldowns make the next swings heal you, more staying power"
+    },
+    {
+     "level": 32,
+     "talent": "Gore Drinker",
+     "tree": "Fury",
+     "why": "Your Rage cooldowns make the next swings heal you, more staying power"
+    },
+    {
+     "level": 33,
+     "talent": "Dual Wield Specialization",
+     "tree": "Fury",
+     "why": "Off-hand hits deal more damage and give more Rage"
+    },
+    {
+     "level": 34,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 35,
+     "talent": "Flurry",
+     "tree": "Fury",
+     "why": "After a crit your next swings are much faster, so Rage and damage keep rolling"
+    },
+    {
+     "level": 36,
+     "talent": "Flurry",
+     "tree": "Fury",
+     "why": "After a crit your next swings are much faster, so Rage and damage keep rolling"
+    },
+    {
+     "level": 37,
+     "talent": "Flurry",
+     "tree": "Fury",
+     "why": "After a crit your next swings are much faster, so Rage and damage keep rolling"
+    },
+    {
+     "level": 38,
+     "talent": "Improved Whirlwind",
+     "tree": "Fury",
+     "why": "Whirlwind comes back sooner and hits harder, good on two or three mobs"
+    },
+    {
+     "level": 39,
+     "talent": "Improved Whirlwind",
+     "tree": "Fury",
+     "why": "Whirlwind comes back sooner and hits harder, good on two or three mobs"
+    },
+    {
+     "level": 40,
+     "talent": "Bloodthirst",
+     "tree": "Fury",
+     "why": "The Fury capstone: a strong instant hit that also speeds you up; use it on cooldown"
+    },
+    {
+     "level": 41,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 42,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 43,
+     "talent": "Furious Precision",
+     "tree": "Fury",
+     "why": "Your off-hand weapon misses less, so dual wielding pays off"
+    },
+    {
+     "level": 44,
+     "talent": "Furious Precision",
+     "tree": "Fury",
+     "why": "Your off-hand weapon misses less, so dual wielding pays off"
+    },
+    {
+     "level": 45,
+     "talent": "Furious Precision",
+     "tree": "Fury",
+     "why": "Your off-hand weapon misses less, so dual wielding pays off"
+    },
+    {
+     "level": 46,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 47,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 48,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 49,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap survival with spare points"
+    },
+    {
+     "level": 50,
+     "talent": "Deflection",
+     "tree": "Arms",
+     "why": "Parry chance from Arms, cheap extra survival with spare points"
+    },
+    {
+     "level": 51,
+     "talent": "Improved Execute",
+     "tree": "Fury",
+     "why": "Cheaper Execute so you finish mobs faster"
+    },
+    {
+     "level": 52,
+     "talent": "Improved Execute",
+     "tree": "Fury",
+     "why": "Cheaper Execute so you finish mobs faster"
+    },
+    {
+     "level": 53,
+     "talent": "Improved Berserker Rage",
+     "tree": "Fury",
+     "why": "Berserker Rage gives instant Rage and breaks slows"
+    },
+    {
+     "level": 54,
+     "talent": "Improved Berserker Rage",
+     "tree": "Fury",
+     "why": "Berserker Rage gives instant Rage and breaks slows"
+    },
+    {
+     "level": 55,
+     "talent": "Improved Overpower",
+     "tree": "Arms",
+     "why": "Overpower crits far more often, a big hit after a dodge"
+    },
+    {
+     "level": 56,
+     "talent": "Improved Overpower",
+     "tree": "Arms",
+     "why": "Overpower crits far more often, a big hit after a dodge"
+    },
+    {
+     "level": 57,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you swap stances for Overpower"
+    },
+    {
+     "level": 58,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you swap stances for Overpower"
+    },
+    {
+     "level": 59,
+     "talent": "Improved Tactical Mastery",
+     "tree": "Arms",
+     "why": "Keep more Rage when you swap stances for Overpower"
+    },
+    {
+     "level": 60,
+     "talent": "Anger Management",
+     "tree": "Arms",
+     "why": "Slow free Rage over time so you are never empty"
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "warrior-protection-wowhead",
+   "name": "Protection (Wowhead)",
+   "spec": "Protection",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 0/19/32 (Arms, Fury, Protection).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Protection (guide updated 2026/11/06)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Protection Warrior leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/tank-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 11,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 12,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 13,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 14,
+     "talent": "Shield Specialization",
+     "tree": "Protection",
+     "why": "More blocks, and each block hands you Rage, so fights start faster"
+    },
+    {
+     "level": 15,
+     "talent": "Improved Revenge",
+     "tree": "Protection",
+     "why": "Revenge is your main hit while blocking; this makes it land much harder"
+    },
+    {
+     "level": 16,
+     "talent": "Improved Revenge",
+     "tree": "Protection",
+     "why": "Revenge is your main hit while blocking; this makes it land much harder"
+    },
+    {
+     "level": 17,
+     "talent": "Improved Revenge",
+     "tree": "Protection",
+     "why": "Revenge is your main hit while blocking; this makes it land much harder"
+    },
+    {
+     "level": 18,
+     "talent": "Improved Thunder Clap",
+     "tree": "Protection",
+     "why": "Cheaper Thunder Clap for pulling two or three mobs at once"
+    },
+    {
+     "level": 19,
+     "talent": "Improved Thunder Clap",
+     "tree": "Protection",
+     "why": "Cheaper Thunder Clap for pulling two or three mobs at once"
+    },
+    {
+     "level": 20,
+     "talent": "Master of Defense",
+     "tree": "Protection",
+     "why": "Needs Shield Specialization; more survival while you hold a shield"
+    },
+    {
+     "level": 21,
+     "talent": "Master of Defense",
+     "tree": "Protection",
+     "why": "Needs Shield Specialization; more survival while you hold a shield"
+    },
+    {
+     "level": 22,
+     "talent": "Improved Thunder Clap",
+     "tree": "Protection",
+     "why": "Cheaper Thunder Clap for pulling two or three mobs at once"
+    },
+    {
+     "level": 23,
+     "talent": "Last Stand",
+     "tree": "Protection",
+     "why": "Emergency health button for pulls that go wrong"
+    },
+    {
+     "level": 24,
+     "talent": "Defiance",
+     "tree": "Protection",
+     "why": "More threat in Defensive Stance, so dungeon mobs stay on you"
+    },
+    {
+     "level": 25,
+     "talent": "Vanguard",
+     "tree": "Protection",
+     "why": "Lets Charge work in Defensive Stance, so no stance dancing to open"
+    },
+    {
+     "level": 26,
+     "talent": "Defiance",
+     "tree": "Protection",
+     "why": "More threat in Defensive Stance, so dungeon mobs stay on you"
+    },
+    {
+     "level": 27,
+     "talent": "Defiance",
+     "tree": "Protection",
+     "why": "More threat in Defensive Stance, so dungeon mobs stay on you"
+    },
+    {
+     "level": 28,
+     "talent": "Improved Bloodrage",
+     "tree": "Protection",
+     "why": "Extra Rage from Bloodrage to open fights without waiting"
+    },
+    {
+     "level": 29,
+     "talent": "Improved Bloodrage",
+     "tree": "Protection",
+     "why": "Extra Rage from Bloodrage to open fights without waiting"
+    },
+    {
+     "level": 30,
+     "talent": "Concussion Blow",
+     "tree": "Protection",
+     "why": "A stun to stop casters and runners, and some extra damage"
+    },
+    {
+     "level": 31,
+     "talent": "Focused Rage",
+     "tree": "Protection",
+     "why": "Cuts Rage costs so you can keep pressing buttons"
+    },
+    {
+     "level": 32,
+     "talent": "Focused Rage",
+     "tree": "Protection",
+     "why": "Cuts Rage costs so you can keep pressing buttons"
+    },
+    {
+     "level": 33,
+     "talent": "Focused Rage",
+     "tree": "Protection",
+     "why": "Cuts Rage costs so you can keep pressing buttons"
+    },
+    {
+     "level": 34,
+     "talent": "Improved Shield Wall",
+     "tree": "Protection",
+     "why": "Shield Wall comes back much sooner for bad pulls"
+    },
+    {
+     "level": 35,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 36,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 37,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 38,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 39,
+     "talent": "Bastion",
+     "tree": "Protection",
+     "why": "Big Protection tier talent that makes you sturdier and keeps the tree rolling"
+    },
+    {
+     "level": 40,
+     "talent": "Shield Slam",
+     "tree": "Protection",
+     "why": "The Protection capstone: a strong shield hit that becomes a core button"
+    },
+    {
+     "level": 41,
+     "talent": "Improved Shield Wall",
+     "tree": "Protection",
+     "why": "Shield Wall comes back much sooner for bad pulls"
+    },
+    {
+     "level": 42,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 43,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 44,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 45,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 46,
+     "talent": "Cruelty",
+     "tree": "Fury",
+     "why": "Flat crit for more damage and Rage from every swing"
+    },
+    {
+     "level": 47,
+     "talent": "Booming Voice",
+     "tree": "Fury",
+     "why": "Your shouts reach further and cost less rage, so Battle Shout covers the group for less."
+    },
+    {
+     "level": 48,
+     "talent": "Booming Voice",
+     "tree": "Fury",
+     "why": "Your shouts reach further and cost less rage, so Battle Shout covers the group for less."
+    },
+    {
+     "level": 49,
+     "talent": "Booming Voice",
+     "tree": "Fury",
+     "why": "Your shouts reach further and cost less rage, so Battle Shout covers the group for less."
+    },
+    {
+     "level": 50,
+     "talent": "Booming Voice",
+     "tree": "Fury",
+     "why": "Your shouts reach further and cost less rage, so Battle Shout covers the group for less."
+    },
+    {
+     "level": 51,
+     "talent": "Booming Voice",
+     "tree": "Fury",
+     "why": "Your shouts reach further and cost less rage, so Battle Shout covers the group for less."
+    },
+    {
+     "level": 52,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 53,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 54,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 55,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 56,
+     "talent": "Enrage",
+     "tree": "Fury",
+     "why": "Getting hit often gives you 10% more damage, which is almost always up while questing"
+    },
+    {
+     "level": 57,
+     "talent": "Piercing Howl",
+     "tree": "Fury",
+     "why": "Slows every mob around you, handy for runners and escapes"
+    },
+    {
+     "level": 58,
+     "talent": "Blood Craze",
+     "tree": "Fury",
+     "why": "Heals you a little after you get crit or hit hard, so less downtime"
+    },
+    {
+     "level": 59,
+     "talent": "Blood Craze",
+     "tree": "Fury",
+     "why": "Heals you a little after you get crit or hit hard, so less downtime"
+    },
+    {
+     "level": 60,
+     "talent": "Blood Craze",
+     "tree": "Fury",
+     "why": "Last point for the full self-heal after big hits"
+    }
+   ],
+   "checked": "2026-12-06"
   }
  ],
  "trees": {

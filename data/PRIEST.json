@@ -990,6 +990,978 @@
      "why": "Flash Heal on a group member also heals you, so you stay up without spending a cast on yourself."
     }
    ]
+  },
+  {
+   "id": "priest-discipline-wowhead",
+   "name": "Discipline (Wowhead)",
+   "spec": "Discipline",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 28/18/5 (Discipline, Holy, Shadow).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Discipline (guide updated 2026/11/18)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Discipline Priest leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/priest/discipline/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Wand Specialization",
+     "tree": "Discipline",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 11,
+     "talent": "Wand Specialization",
+     "tree": "Discipline",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 12,
+     "talent": "Power in Light",
+     "tree": "Discipline",
+     "why": "Smite and Penance hit harder on enemies with your Holy Fire or Shadow Word: Pain on them."
+    },
+    {
+     "level": 13,
+     "talent": "Power in Light",
+     "tree": "Discipline",
+     "why": "Smite and Penance hit harder on enemies with your Holy Fire or Shadow Word: Pain on them."
+    },
+    {
+     "level": 14,
+     "talent": "Power in Light",
+     "tree": "Discipline",
+     "why": "Smite and Penance hit harder on enemies with your Holy Fire or Shadow Word: Pain on them."
+    },
+    {
+     "level": 15,
+     "talent": "Holy Precision",
+     "tree": "Discipline",
+     "why": "Your Holy spells miss less often, so fewer wasted casts on enemies above your level."
+    },
+    {
+     "level": 16,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 17,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 18,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 19,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 20,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Keep half your mana regen while casting, so less downtime between pulls."
+    },
+    {
+     "level": 21,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Keep half your mana regen while casting, so less downtime between pulls."
+    },
+    {
+     "level": 22,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Keep half your mana regen while casting, so less downtime between pulls."
+    },
+    {
+     "level": 23,
+     "talent": "Inner Focus",
+     "tree": "Discipline",
+     "why": "Make one spell free with extra crit: an emergency heal or a big opener."
+    },
+    {
+     "level": 24,
+     "talent": "Improved Power Word: Shield",
+     "tree": "Discipline",
+     "why": "Shield absorbs more, so you take less damage per pull."
+    },
+    {
+     "level": 25,
+     "talent": "Improved Inner Fire",
+     "tree": "Discipline",
+     "why": "More armor and charges on Inner Fire."
+    },
+    {
+     "level": 26,
+     "talent": "Improved Inner Fire",
+     "tree": "Discipline",
+     "why": "More armor and charges on Inner Fire."
+    },
+    {
+     "level": 27,
+     "talent": "Improved Inner Fire",
+     "tree": "Discipline",
+     "why": "More armor and charges on Inner Fire."
+    },
+    {
+     "level": 28,
+     "talent": "Improved Power Word: Shield",
+     "tree": "Discipline",
+     "why": "Shield absorbs more, so you take less damage per pull."
+    },
+    {
+     "level": 29,
+     "talent": "Improved Power Word: Shield",
+     "tree": "Discipline",
+     "why": "Shield absorbs more, so you take less damage per pull."
+    },
+    {
+     "level": 30,
+     "talent": "Penance",
+     "tree": "Discipline",
+     "why": "New instant channel that can hit an enemy or heal an ally; strong for questing and dungeons."
+    },
+    {
+     "level": 31,
+     "talent": "Soul Warding",
+     "tree": "Discipline",
+     "why": "Cheaper Power Word: Shield with a shorter cooldown, so you can shield every pull."
+    },
+    {
+     "level": 32,
+     "talent": "Twilight Focus",
+     "tree": "Holy",
+     "why": "Cross-tree pick: spells are much less likely to lose cast time when you are hit."
+    },
+    {
+     "level": 33,
+     "talent": "Twilight Focus",
+     "tree": "Holy",
+     "why": "Cross-tree pick: spells are much less likely to lose cast time when you are hit."
+    },
+    {
+     "level": 34,
+     "talent": "Twilight Focus",
+     "tree": "Holy",
+     "why": "Cross-tree pick: spells are much less likely to lose cast time when you are hit."
+    },
+    {
+     "level": 35,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 36,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 37,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 38,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 39,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 40,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 41,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 42,
+     "talent": "Holy Nova",
+     "tree": "Holy",
+     "why": "Instant AoE damage and group heal that creates no threat."
+    },
+    {
+     "level": 43,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 44,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 45,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 46,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 47,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 48,
+     "talent": "Mental Agility",
+     "tree": "Discipline",
+     "why": "Cheaper Smite, Holy Fire and instant spells."
+    },
+    {
+     "level": 49,
+     "talent": "Mental Agility",
+     "tree": "Discipline",
+     "why": "Cheaper Smite, Holy Fire and instant spells."
+    },
+    {
+     "level": 50,
+     "talent": "Mental Agility",
+     "tree": "Discipline",
+     "why": "Cheaper Smite, Holy Fire and instant spells."
+    },
+    {
+     "level": 51,
+     "talent": "Power in Light",
+     "tree": "Discipline",
+     "why": "Smite and Penance hit harder on enemies with your Holy Fire or Shadow Word: Pain on them."
+    },
+    {
+     "level": 52,
+     "talent": "Power in Light",
+     "tree": "Discipline",
+     "why": "Smite and Penance hit harder on enemies with your Holy Fire or Shadow Word: Pain on them."
+    },
+    {
+     "level": 53,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 54,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 55,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 56,
+     "talent": "Blessed Recovery",
+     "tree": "Holy",
+     "why": "After a big hit or a critical hit, you heal back part of it, so bad moments in a fight hurt less."
+    },
+    {
+     "level": 57,
+     "talent": "Searing Light",
+     "tree": "Holy",
+     "why": "More Holy damage, and Holy Fire can make your next Holy Nova free, good when several enemies close in."
+    },
+    {
+     "level": 58,
+     "talent": "Searing Light",
+     "tree": "Holy",
+     "why": "More Holy damage, and Holy Fire can make your next Holy Nova free, good when several enemies close in."
+    },
+    {
+     "level": 59,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 60,
+     "talent": "Holy Reach",
+     "tree": "Holy",
+     "why": "Smite and Holy Fire reach further, and your group heals and Holy Nova cover more ground."
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "priest-holy-wowhead",
+   "name": "Holy (Wowhead)",
+   "spec": "Holy",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 19/32/0 (Discipline, Holy, Shadow).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Holy (guide updated 2026/12/05)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Holy Priest leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/healer-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "The guide starts at level 5 (Forever's legacy points can give talents early); here the same order runs from 10 to 60. Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Wand Specialization",
+     "tree": "Discipline",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 11,
+     "talent": "Wand Specialization",
+     "tree": "Discipline",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 12,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 13,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 14,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 15,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 16,
+     "talent": "Holy Specialization",
+     "tree": "Holy",
+     "why": "More crit chance on Holy spells such as Smite, Holy Fire and your heals."
+    },
+    {
+     "level": 17,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 18,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 19,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 20,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 21,
+     "talent": "Divine Fury",
+     "tree": "Holy",
+     "why": "Faster Smite, Holy Fire and Heal casts."
+    },
+    {
+     "level": 22,
+     "talent": "Inspiration",
+     "tree": "Holy",
+     "why": "Critical heals give the target more armor for a short time."
+    },
+    {
+     "level": 23,
+     "talent": "Inspiration",
+     "tree": "Holy",
+     "why": "Critical heals give the target more armor for a short time."
+    },
+    {
+     "level": 24,
+     "talent": "Inspiration",
+     "tree": "Holy",
+     "why": "Critical heals give the target more armor for a short time."
+    },
+    {
+     "level": 25,
+     "talent": "Holy Nova",
+     "tree": "Holy",
+     "why": "Instant AoE damage and group heal that creates no threat."
+    },
+    {
+     "level": 26,
+     "talent": "Twilight Focus",
+     "tree": "Holy",
+     "why": "Cross-tree pick: spells are much less likely to lose cast time when you are hit."
+    },
+    {
+     "level": 27,
+     "talent": "Improved Healing",
+     "tree": "Holy",
+     "why": "Cheaper main heals, Penance and Prayer of Mending."
+    },
+    {
+     "level": 28,
+     "talent": "Improved Healing",
+     "tree": "Holy",
+     "why": "Cheaper main heals, Penance and Prayer of Mending."
+    },
+    {
+     "level": 29,
+     "talent": "Improved Healing",
+     "tree": "Holy",
+     "why": "Cheaper main heals, Penance and Prayer of Mending."
+    },
+    {
+     "level": 30,
+     "talent": "Holy Reach",
+     "tree": "Holy",
+     "why": "Smite and Holy Fire reach further, and your group heals and Holy Nova cover more ground."
+    },
+    {
+     "level": 31,
+     "talent": "Holy Reach",
+     "tree": "Holy",
+     "why": "Smite and Holy Fire reach further, and your group heals and Holy Nova cover more ground."
+    },
+    {
+     "level": 32,
+     "talent": "Spirit of Redemption",
+     "tree": "Holy",
+     "why": "Keep healing for a few seconds after you die; can save a wiping group."
+    },
+    {
+     "level": 33,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 34,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 35,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 36,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 37,
+     "talent": "Spiritual Guidance",
+     "tree": "Holy",
+     "why": "Turns your Spirit into healing and damage, so regen gear pulls double duty."
+    },
+    {
+     "level": 38,
+     "talent": "Spiritual Healing",
+     "tree": "Holy",
+     "why": "A flat boost to all your healing."
+    },
+    {
+     "level": 39,
+     "talent": "Spiritual Healing",
+     "tree": "Holy",
+     "why": "A flat boost to all your healing."
+    },
+    {
+     "level": 40,
+     "talent": "Spiritual Healing",
+     "tree": "Holy",
+     "why": "A flat boost to all your healing."
+    },
+    {
+     "level": 41,
+     "talent": "Litany of Light",
+     "tree": "Holy",
+     "why": "Mixing heal spells gives mana back, which suits normal group healing."
+    },
+    {
+     "level": 42,
+     "talent": "Litany of Light",
+     "tree": "Holy",
+     "why": "Finishes the talent for more mana back when you alternate heals."
+    },
+    {
+     "level": 43,
+     "talent": "Prayer of Mending",
+     "tree": "Holy",
+     "why": "A heal that jumps between hurt allies; strong and cheap in groups."
+    },
+    {
+     "level": 44,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "More damage and healing from instant spells like Shadow Word: Pain, Renew and Shield."
+    },
+    {
+     "level": 45,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "More damage and healing from instant spells like Shadow Word: Pain, Renew and Shield."
+    },
+    {
+     "level": 46,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "More damage and healing from instant spells like Shadow Word: Pain, Renew and Shield."
+    },
+    {
+     "level": 47,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 48,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 49,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 50,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 51,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 52,
+     "talent": "Inner Focus",
+     "tree": "Discipline",
+     "why": "Make one spell free with extra crit: an emergency heal or a big opener."
+    },
+    {
+     "level": 53,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Keep half your mana regen while casting, so less downtime between pulls."
+    },
+    {
+     "level": 54,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Keep half your mana regen while casting, so less downtime between pulls."
+    },
+    {
+     "level": 55,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Keep half your mana regen while casting, so less downtime between pulls."
+    },
+    {
+     "level": 56,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "More damage and healing from instant spells like Shadow Word: Pain, Renew and Shield."
+    },
+    {
+     "level": 57,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "More damage and healing from instant spells like Shadow Word: Pain, Renew and Shield."
+    },
+    {
+     "level": 58,
+     "talent": "Improved Power Word: Shield",
+     "tree": "Discipline",
+     "why": "Shield absorbs more, so you take less damage per pull."
+    },
+    {
+     "level": 59,
+     "talent": "Improved Power Word: Shield",
+     "tree": "Discipline",
+     "why": "Shield absorbs more, so you take less damage per pull."
+    },
+    {
+     "level": 60,
+     "talent": "Improved Power Word: Shield",
+     "tree": "Discipline",
+     "why": "Shield absorbs more, so you take less damage per pull."
+    }
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "priest-shadow-wowhead",
+   "name": "Shadow (Wowhead)",
+   "spec": "Shadow",
+   "summary": "The build from Wowhead's WoW Forever leveling guide, the site most players check first. Ends at 16/3/32 (Discipline, Holy, Shadow).",
+   "popularity": "Wowhead's WoW Forever leveling guide for Shadow (guide updated 2026/11/08)",
+   "sources": [
+    {
+     "name": "Wowhead, WoW Forever Shadow Priest leveling guide",
+     "url": "https://www.wowhead.com/forever/guide/classes/priest/shadow/dps-leveling-tips"
+    }
+   ],
+   "order": "exact",
+   "notes": "Read from Wowhead's Forever guide on 2026-12-06.",
+   "points": [
+    {
+     "level": 10,
+     "talent": "Wand Specialization",
+     "tree": "Discipline",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 11,
+     "talent": "Wand Specialization",
+     "tree": "Discipline",
+     "why": "More wand damage, which is cheap early damage while you save mana between pulls."
+    },
+    {
+     "level": 12,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 13,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 14,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 15,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 16,
+     "talent": "Spirit Tap",
+     "tree": "Shadow",
+     "why": "Kills can give you a burst of Spirit, so your mana comes back faster between pulls."
+    },
+    {
+     "level": 17,
+     "talent": "Improved Shadow Word: Pain",
+     "tree": "Shadow",
+     "why": "Shadow Word: Pain lasts longer, so more damage per cast."
+    },
+    {
+     "level": 18,
+     "talent": "Improved Shadow Word: Pain",
+     "tree": "Shadow",
+     "why": "Shadow Word: Pain lasts longer, so more damage per cast."
+    },
+    {
+     "level": 19,
+     "talent": "Shadow Reach",
+     "tree": "Shadow",
+     "why": "Longer range on your Shadow spells, so you can pull from further away."
+    },
+    {
+     "level": 20,
+     "talent": "Shadow Reach",
+     "tree": "Shadow",
+     "why": "Longer range on your Shadow spells, so you can pull from further away."
+    },
+    {
+     "level": 21,
+     "talent": "Shadow Focus",
+     "tree": "Shadow",
+     "why": "More hit on Shadow spells, so fewer resisted Mind Blasts and DoTs."
+    },
+    {
+     "level": 22,
+     "talent": "Mind Flay",
+     "tree": "Shadow",
+     "why": "Channeled damage that also slows: your main filler spell for Shadow."
+    },
+    {
+     "level": 23,
+     "talent": "Improved Mind Flay",
+     "tree": "Shadow",
+     "why": "Each Mind Flay tick hits harder than the one before it."
+    },
+    {
+     "level": 24,
+     "talent": "Improved Mind Flay",
+     "tree": "Shadow",
+     "why": "Each Mind Flay tick hits harder than the one before it."
+    },
+    {
+     "level": 25,
+     "talent": "Shadow Focus",
+     "tree": "Shadow",
+     "why": "More hit on Shadow spells, so fewer resisted Mind Blasts and DoTs."
+    },
+    {
+     "level": 26,
+     "talent": "Shadow Focus",
+     "tree": "Shadow",
+     "why": "Rest of the Shadow hit bonus, useful against higher-level mobs."
+    },
+    {
+     "level": 27,
+     "talent": "Shadow Weaving",
+     "tree": "Shadow",
+     "why": "Your Shadow spells stack a debuff that raises your Shadow damage on the target."
+    },
+    {
+     "level": 28,
+     "talent": "Shadow Weaving",
+     "tree": "Shadow",
+     "why": "Your Shadow spells stack a debuff that raises your Shadow damage on the target."
+    },
+    {
+     "level": 29,
+     "talent": "Shadow Weaving",
+     "tree": "Shadow",
+     "why": "Your Shadow spells stack a debuff that raises your Shadow damage on the target."
+    },
+    {
+     "level": 30,
+     "talent": "Vampiric Embrace",
+     "tree": "Shadow",
+     "why": "Your Shadow damage heals you (and party), lowering downtime."
+    },
+    {
+     "level": 31,
+     "talent": "Improved Mind Blast",
+     "tree": "Shadow",
+     "why": "Mind Blast comes back sooner, so you can use your hardest hitter more often in each fight."
+    },
+    {
+     "level": 32,
+     "talent": "Devouring Contagion",
+     "tree": "Shadow",
+     "why": "Cheaper Devouring Plague that spreads when its target dies: good for packs."
+    },
+    {
+     "level": 33,
+     "talent": "Devouring Contagion",
+     "tree": "Shadow",
+     "why": "Cheaper Devouring Plague that spreads when its target dies: good for packs."
+    },
+    {
+     "level": 34,
+     "talent": "Improved Mind Blast",
+     "tree": "Shadow",
+     "why": "Mind Blast comes back sooner, so you can use your hardest hitter more often in each fight."
+    },
+    {
+     "level": 35,
+     "talent": "Improved Mind Blast",
+     "tree": "Shadow",
+     "why": "Mind Blast comes back sooner, so you can use your hardest hitter more often in each fight."
+    },
+    {
+     "level": 36,
+     "talent": "Improved Mind Blast",
+     "tree": "Shadow",
+     "why": "Mind Blast comes back sooner, so you can use your hardest hitter more often in each fight."
+    },
+    {
+     "level": 37,
+     "talent": "Darkness",
+     "tree": "Shadow",
+     "why": "Flat 10% more Shadow damage."
+    },
+    {
+     "level": 38,
+     "talent": "Darkness",
+     "tree": "Shadow",
+     "why": "Flat 10% more Shadow damage."
+    },
+    {
+     "level": 39,
+     "talent": "Darkness",
+     "tree": "Shadow",
+     "why": "Flat 10% more Shadow damage."
+    },
+    {
+     "level": 40,
+     "talent": "Darkness",
+     "tree": "Shadow",
+     "why": "Flat 10% more Shadow damage."
+    },
+    {
+     "level": 41,
+     "talent": "Darkness",
+     "tree": "Shadow",
+     "why": "Flat 10% more Shadow damage."
+    },
+    {
+     "level": 42,
+     "talent": "Shadowform",
+     "tree": "Shadow",
+     "why": "More Shadow damage, half-price Shadow spells and less physical damage taken."
+    },
+    {
+     "level": 43,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "More damage and healing from instant spells like Shadow Word: Pain, Renew and Shield."
+    },
+    {
+     "level": 44,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "More damage and healing from instant spells like Shadow Word: Pain, Renew and Shield."
+    },
+    {
+     "level": 45,
+     "talent": "Twin Disciplines",
+     "tree": "Discipline",
+     "why": "More damage and healing from instant spells like Shadow Word: Pain, Renew and Shield."
+    },
+    {
+     "level": 46,
+     "talent": "Silent Resolve",
+     "tree": "Discipline",
+     "why": "Less threat and shorter stuns, fears and silences on you."
+    },
+    {
+     "level": 47,
+     "talent": "Silent Resolve",
+     "tree": "Discipline",
+     "why": "Less threat and shorter stuns, fears and silences on you."
+    },
+    {
+     "level": 48,
+     "talent": "Silent Resolve",
+     "tree": "Discipline",
+     "why": "Less threat and shorter stuns, fears and silences on you."
+    },
+    {
+     "level": 49,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 50,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 51,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Keep half your mana regen while casting, so less downtime between pulls."
+    },
+    {
+     "level": 52,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Keep half your mana regen while casting, so less downtime between pulls."
+    },
+    {
+     "level": 53,
+     "talent": "Meditation",
+     "tree": "Discipline",
+     "why": "Keep half your mana regen while casting, so less downtime between pulls."
+    },
+    {
+     "level": 54,
+     "talent": "Twilight Focus",
+     "tree": "Holy",
+     "why": "Cross-tree pick: spells are much less likely to lose cast time when you are hit."
+    },
+    {
+     "level": 55,
+     "talent": "Twilight Focus",
+     "tree": "Holy",
+     "why": "Cross-tree pick: spells are much less likely to lose cast time when you are hit."
+    },
+    {
+     "level": 56,
+     "talent": "Twilight Focus",
+     "tree": "Holy",
+     "why": "Cross-tree pick: spells are much less likely to lose cast time when you are hit."
+    },
+    {
+     "level": 57,
+     "talent": "Silence",
+     "tree": "Shadow",
+     "why": "Interrupt and silence enemy casters."
+    },
+    {
+     "level": 58,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 59,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    },
+    {
+     "level": 60,
+     "talent": "Mental Strength",
+     "tree": "Discipline",
+     "why": "More Intellect: a bigger mana pool and more spell power over a long fight."
+    }
+   ],
+   "checked": "2026-12-06"
   }
  ],
  "trees": {

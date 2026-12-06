@@ -1,5 +1,12 @@
 # TalentMate
 
+## 1.6.0
+
+- **"Recommended for you" is back in the build picker**, in both Wowhead's guides and the players' picks, with the reason in plain words. TalentMate picks it in this order:
+  1. The tree your points are already in ("your 3 points are in Retribution").
+  2. With no points yet, the weapon you use, when a build is made for it ("you're using a shield", "a two-handed weapon").
+  3. Otherwise, the tree most players of your class level with.
+
 ## 1.5.1
 
 - **Spellbook and talents in a fight:** opened during a fight, the game's spellbook or talent window could stay invisible until the fight ended. It now always shows; after the fight TalentMate takes over the talents again as usual.

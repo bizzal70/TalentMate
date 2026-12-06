@@ -129,6 +129,9 @@ local function ShowPicker(y)
     local builds = ns.PickList(ns.Class())
     local talents = ns.ReadTalents()
     window.heading:SetText("PICK A TALENT TREE FOR YOUR " .. ClassName():upper() .. "  ·  " .. ns.KindName(ns.PickKind()):upper())
+    local okStyle, style = pcall(ns.WeaponStyle)
+    local okPick, recommended, recommendedWhy = pcall(ns.Recommend, builds, talents, okStyle and style or nil)
+    if not okPick then recommended = nil end
     for index, build in ipairs(builds) do
         local row = PickRow(index)
         row.buildID = build.id
@@ -150,8 +153,9 @@ local function ShowPicker(y)
         if share and share == top then meta = meta .. "  ·  |cff50d050Most popular|r" end
         if build.kind == "wowhead" then meta = "Wowhead's leveling guide" end
         if build.kind == "mine" then meta = "Your build, copied " .. tostring(build.checked or "") end
+        if recommended == build then meta = meta .. "  ·  |cff50d050Recommended for you|r" end
         row.meta:SetText(meta)
-        row.summary:SetText(build.summary or "")
+        row.summary:SetText((recommended == build and ("|cff50d050Recommended: " .. recommendedWhy .. ".|r\n") or "") .. (build.summary or ""))
         row.sources:SetText(SourcesText(build))
         local inner = -50
         row.summary:ClearAllPoints()

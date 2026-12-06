@@ -87,6 +87,84 @@ function ns.PickList(class)
     return list
 end
 
+-- What this character is set up for, from what's worn: "shield",
+-- "two-hand", "dual" (two weapons) or nil.
+function ns.WeaponStyle()
+    if not (GetInventoryItemID and C_Item and C_Item.GetItemInfoInstant) then return nil end
+    local function Info(slot)
+        local id = GetInventoryItemID("player", slot)
+        if not id then return nil end
+        local ok, _, _, _, equipLoc, _, classID, subclassID = pcall(C_Item.GetItemInfoInstant, id)
+        if ok then return equipLoc, classID, subclassID end
+    end
+    local mainLoc = Info(16)
+    local offLoc, offClass, offSub = Info(17)
+    if offClass == 4 and offSub == 6 then return "shield" end
+    if mainLoc == "INVTYPE_2HWEAPON" then return "two-hand" end
+    if offClass == 2 then return "dual" end
+    return nil
+end
+
+local STYLE_WORDS = { shield = { "shield" }, ["two-hand"] = { "two-hand", "2h" }, dual = { "dual" } }
+
+-- Which of `builds` suits this character best, and why (plain words), or
+-- nil. In order: the tree your points are already in; the weapon you use
+-- (a shield, a two-hander, two weapons) when the build names one; then the
+-- tree most players level with.
+function ns.Recommend(builds, talents, style)
+    local candidates = {}
+    for _, build in ipairs(builds) do if build.kind ~= "mine" then candidates[#candidates + 1] = build end end
+    if #candidates < 2 then return nil end
+    -- Points already spent, by tree.
+    local byTree, spent = {}, 0
+    for _, entry in ipairs(talents and talents.list or {}) do
+        if (entry.rank or 0) > 0 and entry.tree then
+            byTree[entry.tree] = (byTree[entry.tree] or 0) + entry.rank
+            spent = spent + entry.rank
+        end
+    end
+    local topTree, topPoints = nil, 0
+    for tree, points in pairs(byTree) do if points > topPoints then topTree, topPoints = tree, points end end
+    local function Words(build) return ((build.name or "") .. " " .. (build.summary or "")):lower() end
+    local function Styled(build)
+        for _, word in ipairs(STYLE_WORDS[style] or {}) do if Words(build):find(word, 1, true) then return true end end
+        return false
+    end
+    local function Share(build)
+        local share = ns.Popularity(build)
+        if share then return share end
+        -- Wowhead's builds have no share: the players' build of the same tree.
+        for _, other in ipairs(ns.BuildsFor(ns.Class())) do
+            if other.spec == build.spec and ns.Popularity(other) then return ns.Popularity(other) end
+        end
+        return 0
+    end
+    if topTree then
+        local inTree = {}
+        for _, build in ipairs(candidates) do if build.spec == topTree then inTree[#inTree + 1] = build end end
+        if #inTree > 0 then
+            local best = inTree[1]
+            for _, build in ipairs(inTree) do if style and Styled(build) and not Styled(best) then best = build end end
+            return best, ("your %d point%s %s in %s"):format(topPoints, topPoints == 1 and "" or "s", topPoints == 1 and "is" or "are", topTree)
+        end
+    end
+    if style then
+        for _, build in ipairs(candidates) do
+            if Styled(build) then
+                local worn = style == "shield" and "a shield" or style == "two-hand" and "a two-handed weapon" or "two weapons"
+                return build, "you're using " .. worn
+            end
+        end
+    end
+    local best, bestShare = nil, 0
+    for _, build in ipairs(candidates) do
+        local share = Share(build)
+        if share > bestShare then best, bestShare = build, share end
+    end
+    local className = UnitClass and UnitClass("player")
+    if best then return best, ("the tree most %s levelers pick (%d%%)"):format(type(className) == "string" and className or "", math.floor(bestShare + 0.5)) end
+end
+
 function ns.FindBuild(class, id)
     for _, build in ipairs(ns.BuildsFor(class)) do
         if build.id == id then return build end

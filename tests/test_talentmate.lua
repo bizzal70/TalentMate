@@ -327,3 +327,28 @@ do
     for _, fn in ipairs(AFTERS) do fn() end
     AFTERS = {}
 end
+
+-- 1.6.0: "Recommended for you" in the build picker.
+do
+    local ret = { id = "r", kind = "wowhead", spec = "Retribution", name = "Retribution (Wowhead)", summary = "Two-handed damage build." }
+    local prot = { id = "p", kind = "wowhead", spec = "Protection", name = "Protection (Wowhead)", summary = "Sword and shield, hard to kill." }
+    local holy = { id = "h", kind = "wowhead", spec = "Holy", name = "Holy (Wowhead)", summary = "Healing." }
+    local builds = { holy, prot, ret }
+    local spentRet = { list = { { name = "Benediction", tree = "Retribution", rank = 3 } } }
+    local picked, why = ns.Recommend(builds, spentRet, "shield")
+    check(picked == ret and why == "your 3 points are in Retribution", "points already spent decide first: " .. tostring(why))
+    picked, why = ns.Recommend(builds, { list = {} }, "shield")
+    check(picked == prot and why == "you're using a shield", "with no points yet, the weapon you use: " .. tostring(why))
+    picked, why = ns.Recommend(builds, { list = {} }, "two-hand")
+    check(picked == ret and why == "you're using a two-handed weapon", "a two-hander points to the two-handed build")
+    local realBuildsFor = ns.BuildsFor
+    ns.BuildsFor = function() return { holy, prot, ret,
+        { spec = "Retribution", kind = "players", popularity = "46.8% of Paladin leveling orders" },
+        { spec = "Holy", kind = "players", popularity = "20% of Paladin leveling orders" } } end
+    picked, why = ns.Recommend(builds, { list = {} }, nil)
+    check(picked == ret and why:find("(47%)", 1, true) ~= nil, "otherwise the tree most players level with: " .. tostring(why))
+    ns.BuildsFor = realBuildsFor
+    check(ns.Recommend({ ret }, spentRet, nil) == nil, "with only one build to pick from, no tag")
+    check(ns.Recommend({ { kind = "mine", spec = "Retribution" }, { kind = "mine", spec = "Holy" } }, spentRet, nil) == nil,
+        "your own copied builds aren't tagged")
+end

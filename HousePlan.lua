@@ -68,6 +68,9 @@ end
 local function RefreshPick(tree, talents)
     local builds, top = ns.PickList(ns.Class()), 0
     for _, build in ipairs(builds) do top = math.max(top, ns.Popularity(build) or 0) end
+    local okStyle, style = pcall(ns.WeaponStyle)
+    local okPick, picked, why = pcall(ns.Recommend, builds, talents, okStyle and style or nil)
+    if not okPick then picked, why = nil, nil end
     local y = -38
     for index, build in ipairs(builds) do
         local card = Card(index)
@@ -83,8 +86,10 @@ local function RefreshPick(tree, talents)
         card.meta:SetText(build.kind == "mine" and ("Your build, copied " .. tostring(build.checked or ""))
             or build.kind == "wowhead" and "Wowhead's leveling guide"
             or ((share and ("%d%% of levelers"):format(math.floor(share + 0.5)) or "Leveling build")
-            .. (share and share == top and "   |cff50d050Most popular|r" or "")))
-        card.words:SetText((build.summary or "") .. "\n|cffb0aa9c" .. ns.SourcesText(build) .. "|r")
+            .. (share and share == top and "   |cff50d050Most popular|r" or ""))
+            .. (picked == build and "   |cff50d050Recommended for you|r" or ""))
+        card.words:SetText((picked == build and ("|cff50d050Recommended: " .. why .. ".|r\n") or "")
+            .. (build.summary or "") .. "\n|cffb0aa9c" .. ns.SourcesText(build) .. "|r")
         local height = 46 + Height(card.words, 70) + 6
         card:SetSize(WIDTH, height)
         card:ClearAllPoints()

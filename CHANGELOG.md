@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.4.0
+
+- **Copy another player's talents.** Inspect a player of your class, open their talents, and press **Copy to TalentMate** (just below the game's window), or type **/tmate copy**. TalentMate keeps them as a build of your own and you can follow it like any other.
+- The game shows only where their points ended up, not the order they took them in, so TalentMate works one out: the same order as its other builds for that tree where they take the same talents, and always one the game allows (enough points in the tree, every rank of a talent above an arrow first). Reasons come from TalentMate's other builds.
+- **Your builds** is a third list in the builds list, after Wowhead's guides and the players' picks; the swap button goes round all three. Up to three per class (a fourth replaces the oldest, and it says so). **/tmate mine** lists them, **/tmate forget <number>** removes one.
+
 ## 1.3.0
 
 - **Edit Mode:** while the game's Edit Mode is open, the place and learn buttons grey out and say "Close Edit Mode first." Changing talents then can upset the game's own windows.

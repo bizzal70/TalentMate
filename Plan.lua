@@ -39,21 +39,44 @@ function ns.FindTalent(talents, name)
 end
 
 -- Builds for a class, from Builds.lua.
+-- With the builds of your own (Mine.lua) after them.
 function ns.BuildsFor(class)
-    return ns.BUILDS and ns.BUILDS[class] or {}
+    local builds = ns.BUILDS and ns.BUILDS[class] or {}
+    local mine = ns.MyBuilds and ns.MyBuilds(class) or {}
+    if #mine == 0 then return builds end
+    local all = {}
+    for _, build in ipairs(builds) do all[#all + 1] = build end
+    for _, build in ipairs(mine) do all[#all + 1] = build end
+    return all
 end
 
 -- Each tree has two builds: Wowhead's guide ("wowhead", shown first) and the
 -- players' pick from Talents Forever and Method ("players"). The picker shows
 -- one set at a time; a button swaps to the other (saved for all characters).
+-- With builds of your own (copied from a player you inspected), a third
+-- set: "mine". The button goes round them in turn.
+local function Kinds()
+    local kinds = { "wowhead", "players" }
+    if ns.MyBuilds and #ns.MyBuilds(ns.Class()) > 0 then kinds[3] = "mine" end
+    return kinds
+end
 function ns.PickKind()
-    return ns.db and ns.db.pickKind == "players" and "players" or "wowhead"
+    local want = ns.db and ns.db.pickKind
+    for _, kind in ipairs(Kinds()) do if kind == want then return kind end end
+    return "wowhead"
+end
+function ns.NextPickKind()
+    local kinds, now = Kinds(), ns.PickKind()
+    for index, kind in ipairs(kinds) do
+        if kind == now then return kinds[index % #kinds + 1] end
+    end
+    return "wowhead"
 end
 function ns.SwapPickKind()
-    if ns.db then ns.db.pickKind = ns.PickKind() == "wowhead" and "players" or "wowhead" end
+    if ns.db then ns.db.pickKind = ns.NextPickKind() end
 end
 function ns.KindName(kind)
-    return kind == "players" and "players' picks" or "Wowhead's guides"
+    return kind == "players" and "players' picks" or kind == "mine" and "your builds" or "Wowhead's guides"
 end
 function ns.PickList(class)
     local kind, list = ns.PickKind(), {}

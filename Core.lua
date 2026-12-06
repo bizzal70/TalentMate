@@ -164,10 +164,25 @@ SlashCmdList.TALENTMATE = function(message)
         ns.Print("Minimap button " .. (ns.db.minimapButton and "shown." or "hidden. /tmate button brings it back."))
     elseif command == "errors" then
         ns.ErrorCommand(rest)
+    elseif command == "copy" then
+        ns.CopyInspected()
+    elseif command == "mine" then
+        local list = ns.MyBuilds(ns.Class())
+        if #list == 0 then ns.Print("No builds of your own yet. Inspect a player of your class, open their talents and press Copy to TalentMate (or /tmate copy).") end
+        for index, build in ipairs(list) do
+            ns.Print(("%d. %s (%d points, copied %s)"):format(index, build.name, #build.points, tostring(build.checked or "")))
+        end
+        if #list > 0 then ns.Print("/tmate forget <number> removes one.") end
+    elseif command == "forget" then
+        local build = ns.ForgetMine(ns.Class(), tonumber(rest) or 0)
+        ns.Print(build and (build.name .. " removed.") or "No build of your own with that number: /tmate mine lists them.")
+        Refresh()
     else
         ns.Print("/tmate - your build, the next talent to take and why")
         ns.Print("/tmate window - TalentMate's talent window, or the game's")
         ns.Print("/tmate next - the next talent, in chat")
+        ns.Print("/tmate copy - copy the talents of a player you inspect (your class) as a build of your own")
+        ns.Print("/tmate mine - your own builds; /tmate forget <number> removes one")
         ns.Print("/tmate build - pick a different build")
         ns.Print("/tmate auto - open with your talent window on/off")
         ns.Print("/tmate tell - say the next talent when you level up on/off")

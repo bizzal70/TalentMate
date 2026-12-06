@@ -78,9 +78,10 @@ local function RefreshPick(tree, talents)
             look = look or (found and found.icon)
         end
         card.icon:SetTexture(look or "Interface\\Icons\\INV_Misc_Book_09")
-        card.label:SetText(build.spec)
+        card.label:SetText(build.kind == "mine" and build.name or build.spec)
         local share = ns.Popularity(build)
-        card.meta:SetText(build.kind == "wowhead" and "Wowhead's leveling guide"
+        card.meta:SetText(build.kind == "mine" and ("Your build, copied " .. tostring(build.checked or ""))
+            or build.kind == "wowhead" and "Wowhead's leveling guide"
             or ((share and ("%d%% of levelers"):format(math.floor(share + 0.5)) or "Leveling build")
             .. (share and share == top and "   |cff50d050Most popular|r" or "")))
         card.words:SetText((build.summary or "") .. "\n|cffb0aa9c" .. ns.SourcesText(build) .. "|r")
@@ -93,7 +94,7 @@ local function RefreshPick(tree, talents)
     end
     for index = #builds + 1, #cards do cards[index]:Hide() end
     pick.title:SetText(#builds > 0 and ("Pick a build to follow: " .. ns.KindName(ns.PickKind())) or "There are no builds for your class yet.")
-    pick.other:SetLabel("Show " .. ns.KindName(ns.PickKind() == "wowhead" and "players" or "wowhead"))
+    pick.other:SetLabel("Show " .. ns.KindName(ns.NextPickKind()))
     pick.keep:SetShown(ns.ChosenBuild(H.group) ~= nil and not (tree and tree.staged))
 end
 

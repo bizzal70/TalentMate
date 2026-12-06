@@ -51,10 +51,12 @@ end
 
 -- { configID, treeID, unspent, staged, trees = { { name, icon, group, nodes, spent } },
 --   byID, from = { [id] = the ids it hangs from } }
-function ns.ReadTree(configID)
+-- treeID: given when the game knows it but not from the set (another
+-- player's talents, when inspecting).
+function ns.ReadTree(configID, treeID)
     if not (configID and C_Traits and C_Traits.GetConfigInfo and C_Traits.GetTreeNodes) then return nil end
-    local config = Try(C_Traits.GetConfigInfo, configID)
-    local treeID = type(config) == "table" and config.treeIDs and config.treeIDs[1]
+    local config = not treeID and Try(C_Traits.GetConfigInfo, configID)
+    treeID = treeID or (type(config) == "table" and config.treeIDs and config.treeIDs[1])
     if not treeID then return nil end
     local tree = { configID = configID, treeID = treeID, trees = {}, byID = {}, from = {} }
     local byGroup, count = {}, 0

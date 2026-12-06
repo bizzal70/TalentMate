@@ -142,13 +142,14 @@ local function ShowPicker(y)
             end
         end
         row.icon:SetTexture(capstone and capstone.icon or "Interface\\Icons\\INV_Misc_Book_09")
-        row.name:SetText(build.spec)
+        row.name:SetText(build.kind == "mine" and build.name or build.spec)
         -- Short: how popular, and which is the most popular.
         local share, top = ns.Popularity(build), 0
         for _, other in ipairs(builds) do top = math.max(top, ns.Popularity(other) or 0) end
         local meta = share and ("%d%% of %s levelers"):format(math.floor(share + 0.5), ClassName()) or "Leveling build"
         if share and share == top then meta = meta .. "  ·  |cff50d050Most popular|r" end
         if build.kind == "wowhead" then meta = "Wowhead's leveling guide" end
+        if build.kind == "mine" then meta = "Your build, copied " .. tostring(build.checked or "") end
         row.meta:SetText(meta)
         row.summary:SetText(build.summary or "")
         row.sources:SetText(SourcesText(build))
@@ -358,7 +359,7 @@ function ns.RefreshWindow()
         window.change:Hide()
     end
     window.other:SetShown(not build)
-    window.other.label:SetText("Show " .. ns.KindName(ns.PickKind() == "wowhead" and "players" or "wowhead"))
+    window.other.label:SetText("Show " .. ns.KindName(ns.NextPickKind()))
     window.other:ClearAllPoints()
     window.other:SetPoint("TOPLEFT", PAD, y - 4)
     window.change:ClearAllPoints()

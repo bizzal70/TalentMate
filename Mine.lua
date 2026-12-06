@@ -1,0 +1,271 @@
+local addonName, ns = ...
+
+-- Your builds: talents copied from another player you inspect, kept as a
+-- build of your own (account-wide, per class, up to three). They show in the
+-- builds list under "Your builds", beside Wowhead's guides and the players'
+-- picks, and are followed like any other build.
+--
+-- The game shows only where the points ended up, not the order they were
+-- taken in, so TalentMate works one out: in the order its other builds for
+-- that tree take the same talents, and always one the game would allow
+-- (points in the tree first, every rank of the talent above an arrow first).
+
+local MAX = 3
+
+local function Usable(value)
+    return value ~= nil and not (issecretvalue and issecretvalue(value))
+end
+
+local function Saved(class)
+    if not ns.db then return {} end
+    ns.db.mine = type(ns.db.mine) == "table" and ns.db.mine or {}
+    ns.db.mine[class] = type(ns.db.mine[class]) == "table" and ns.db.mine[class] or {}
+    return ns.db.mine[class]
+end
+
+function ns.MyBuilds(class)
+    return ns.db and type(ns.db.mine) == "table" and type(ns.db.mine[class]) == "table" and ns.db.mine[class] or {}
+end
+
+-- Each talent's row in its tree, from the game's positions: rows are evenly
+-- spaced, so an empty row still counts.
+local function Rows(tree)
+    local ys, step, top = {}, nil, nil
+    for _, node in pairs(tree.byID) do ys[#ys + 1] = node.y end
+    table.sort(ys)
+    for i = 2, #ys do
+        local gap = ys[i] - ys[i - 1]
+        if gap > 0 and (not step or gap < step) then step = gap end
+    end
+    top = ys[1] or 0
+    local rows = {}
+    for id, node in pairs(tree.byID) do
+        rows[id] = step and math.floor((node.y - top) / step + 0.5) or 0
+    end
+    return rows
+end
+
+-- The reasons TalentMate already has for a talent, by rank.
+local function Reasons(class)
+    local whys = {}
+    for _, build in ipairs(ns.BUILDS and ns.BUILDS[class] or {}) do
+        local seen = {}
+        for _, point in ipairs(build.points) do
+            local key = ns.Plain(point.talent)
+            seen[key] = (seen[key] or 0) + 1
+            whys[key] = whys[key] or {}
+            if not whys[key][seen[key]] and point.why and point.why ~= "" then whys[key][seen[key]] = point.why end
+        end
+    end
+    return whys
+end
+
+-- Where a talent's rank comes in the class's other builds for that tree.
+local function Preference(class, spec)
+    local at = {}
+    for _, build in ipairs(ns.BUILDS and ns.BUILDS[class] or {}) do
+        if build.spec == spec then
+            local seen = {}
+            for index, point in ipairs(build.points) do
+                local key = ns.Plain(point.talent)
+                seen[key] = (seen[key] or 0) + 1
+                local slot = key .. "#" .. seen[key]
+                at[slot] = math.min(at[slot] or 999, index)
+            end
+        end
+    end
+    return at
+end
+
+-- A point order the game allows, for the ranks in `tree` (as read). Returns
+-- the steps { node, rank } and whether every point found a place in order.
+function ns.OrderPoints(tree, class, spec)
+    local rows, prefer = Rows(tree), Preference(class, spec)
+    local want, done, spent, steps = {}, {}, {}, {}
+    local total = 0
+    for id, node in pairs(tree.byID) do
+        if node.rank > 0 then want[id], done[id], total = node.rank, 0, total + node.rank end
+    end
+    local function Allowed(id)
+        local node = tree.byID[id]
+        if (spent[node.tree] or 0) < rows[id] * 5 then return false end
+        for _, before in ipairs(tree.from[id] or {}) do
+            local prior = tree.byID[before]
+            if (done[before] or 0) < prior.max then return false end
+        end
+        return true
+    end
+    local function Score(id)
+        local node = tree.byID[id]
+        local slot = ns.Plain(node.name) .. "#" .. (done[id] + 1)
+        return prefer[slot] or (1000 + rows[id] * 20 + (done[id] + 1)), id
+    end
+    local clean = true
+    while #steps < total do
+        local best, bestScore, bestID
+        for id in pairs(want) do
+            if done[id] < want[id] and Allowed(id) then
+                local score, tie = Score(id)
+                if not best or score < bestScore or (score == bestScore and tie < bestID) then
+                    best, bestScore, bestID = id, score, tie
+                end
+            end
+        end
+        if not best then
+            -- Shouldn't happen for talents someone really has; the rest go
+            -- in by row so nothing is lost.
+            clean = false
+            for id in pairs(want) do
+                if done[id] < want[id] and (not best or rows[id] < rows[best] or (rows[id] == rows[best] and id < best)) then best = id end
+            end
+        end
+        done[best] = done[best] + 1
+        local node = tree.byID[best]
+        spent[node.tree] = (spent[node.tree] or 0) + 1
+        steps[#steps + 1] = { node = node, rank = done[best] }
+    end
+    return steps, clean
+end
+
+-- A build from a talent tree as read (yours or another player's).
+function ns.BuildFromTree(tree, class, who)
+    local main, most = nil, -1
+    for _, one in ipairs(tree.trees) do
+        if one.spent > most then main, most = one, one.spent end
+    end
+    if not main or most <= 0 then return nil, "No talents to copy." end
+    local steps, clean = ns.OrderPoints(tree, class, main.name)
+    local whys, points, split = Reasons(class), {}, {}
+    for _, step in ipairs(steps) do
+        local key = ns.Plain(step.node.name)
+        local reasons = whys[key]
+        points[#points + 1] = {
+            level = #points + 10, talent = step.node.name, tree = step.node.tree.name, max = step.node.max,
+            why = reasons and (reasons[step.rank] or reasons[1]) or ("Part of " .. who .. "'s talents."),
+        }
+    end
+    for _, one in ipairs(tree.trees) do split[#split + 1] = tostring(one.spent) end
+    local today = date and date("%Y-%m-%d") or ""
+    return {
+        id = ("mine-%s-%d"):format(class, time and time() or 0),
+        name = who .. "'s " .. main.name,
+        spec = main.name,
+        kind = "mine",
+        summary = ("Copied from %s's talents: %s. The order is TalentMate's, the same as its other %s builds where they agree."):format(
+            who, table.concat(split, "/"), main.name),
+        popularity = "",
+        order = clean and "rebuilt" or "rough",
+        notes = clean and "" or "Some points couldn't be put in an order the game allows; they come last.",
+        checked = today,
+        sources = { { name = "Copied from " .. who, url = "" } },
+        points = points,
+    }
+end
+
+-- Keeps a build of your own; the oldest goes past three. Returns the build
+-- and the one it replaced, if any.
+function ns.KeepMine(class, build)
+    local list = Saved(class)
+    local gone
+    if #list >= MAX then gone = table.remove(list, 1) end
+    list[#list + 1] = build
+    return build, gone
+end
+
+function ns.ForgetMine(class, index)
+    local list = Saved(class)
+    local build = list[index]
+    if not build then return nil end
+    table.remove(list, index)
+    for _, key in ipairs({ "build", "build2" }) do
+        if ns.char and ns.char[key] == build.id then ns.char[key] = nil end
+    end
+    if ns.BackUp then ns.BackUp() end
+    return build
+end
+
+---------------------------------------------------------------------------
+-- Copying from the player you inspect
+---------------------------------------------------------------------------
+
+-- The other player's talents as the game's talent window shows them, or
+-- nil and why not.
+function ns.InspectedTree()
+    local game = _G.PlayerSpellsFrame
+    local talents = game and game.TalentsFrame
+    if not (game and game:IsShown() and talents and (game.inspectUnit or game.inspectString)) then
+        return nil, "Inspect a player and open their talents first."
+    end
+    local configID = talents.GetConfigID and select(2, pcall(talents.GetConfigID, talents))
+    if not Usable(configID) or not configID then
+        configID = Constants and Constants.TraitConsts and Constants.TraitConsts.INSPECT_TRAIT_CONFIG_ID
+    end
+    local treeID = talents.GetTalentTreeID and select(2, pcall(talents.GetTalentTreeID, talents))
+    local tree = configID and ns.ReadTree(configID, Usable(treeID) and treeID or nil)
+    if not tree then return nil, "The game didn't share their talents." end
+    -- Your class only: a build you can't learn is no use.
+    local mine = ns.ReadTree(ns.ActiveConfig())
+    if mine and mine.treeID ~= tree.treeID then return nil, "Only a player of your own class can be copied." end
+    local unit = game.inspectUnit
+    local who = unit and UnitName and UnitName(unit)
+    if not who or who == "" then who = "Another player" end
+    return tree, who
+end
+
+-- Copies them as a build of your own. Says what happened in chat.
+function ns.CopyInspected()
+    local tree, who = ns.InspectedTree()
+    if not tree then ns.Print(who); return nil end
+    local class = ns.Class()
+    local build, why = ns.BuildFromTree(tree, class, who)
+    if not build then ns.Print(why); return nil end
+    local _, gone = ns.KeepMine(class, build)
+    if ns.db then ns.db.pickKind = "mine" end
+    ns.Print(("Copied %s as a build of your own (%d points). Pick it in TalentMate's builds list, under Your builds.%s"):format(
+        build.name, #build.points, gone and (" Your oldest one, " .. gone.name .. ", made room.") or ""))
+    if ns.Refresh then ns.Refresh() end
+    return build
+end
+
+-- A button on the game's talent window while it shows another player's
+-- talents. Not part of the game's window: anchored beside it only.
+local button
+local function Button()
+    if button then return button end
+    button = CreateFrame("Button", addonName .. "CopyButton", UIParent, "UIPanelButtonTemplate")
+    button:SetSize(180, 24)
+    button:SetText("Copy to TalentMate")
+    button:SetFrameStrata("HIGH")
+    button:SetScript("OnClick", function() ns.Try("CopyInspected", ns.CopyInspected) end)
+    button:SetScript("OnEnter", function(self)
+        if not GameTooltip then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText("Copy to TalentMate")
+        GameTooltip:AddLine("Keeps these talents as a build of your own, with an order the game allows. Also /tmate copy.", 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    button:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    button:Hide()
+    return button
+end
+
+function ns.WatchInspect()
+    local game = _G.PlayerSpellsFrame
+    local show = game and game:IsShown() and game.TalentsFrame and game.TalentsFrame:IsShown()
+        and (game.inspectUnit or game.inspectString) and true or false
+    if not show then
+        if button and button:IsShown() then button:Hide() end
+        return
+    end
+    local b = Button()
+    if not b:IsShown() then
+        b:ClearAllPoints()
+        b:SetPoint("TOPRIGHT", game, "BOTTOMRIGHT", -4, -2)
+        b:Show()
+    end
+end
+
+local watch = CreateFrame("Frame")
+watch:SetScript("OnUpdate", function()
+    if ns.db then ns.Try("WatchInspect", ns.WatchInspect) end
+end)

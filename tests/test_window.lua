@@ -360,4 +360,57 @@ do
     check(let == H.Frame(), "closed in a fight: the game is told when the fight is over")
     GamepadMode, SmartNavigation = nil, nil
 end
+-- Copying another player's talents as a build of your own.
+do
+    -- Their talents: the first 14 points of the Wowhead Affliction build (this
+    -- fake tree's rows are guessed from build levels and allow no more).
+    local aff
+    for _, build in ipairs(ns.BUILDS.WARLOCK) do if build.spec == "Affliction" and build.kind == "wowhead" then aff = build end end
+    SET[3] = {}
+    for i = 1, 14 do
+        local talent = aff.points[i].talent
+        for id, n in pairs(names) do if n == talent then SET[3][id] = (SET[3][id] or 0) + 1 end end
+    end
+    check(ns.CopyInspected() == nil, "nothing to copy without an inspected player's talents")
+    local game = PlayerSpellsFrame
+    local talents = CreateFrame("Frame")
+    talents.GetConfigID = function() return 103 end
+    talents.GetTalentTreeID = function() return 9 end
+    local was = { game.TalentsFrame, game.inspectUnit, game.__shown }
+    game.TalentsFrame, game.inspectUnit, game.__shown = talents, "target", true
+    UNITS.target = { name = "Copycat" }
+    local build = ns.CopyInspected()
+    check(build and #build.points == 14 and build.spec == "Affliction" and build.kind == "mine" and build.name == "Copycat's Affliction",
+        "their talents copied as a build of your own: " .. tostring(build and build.name))
+    -- Learnable in that order: each row needs 5 points per row above it in that tree.
+    local spent, row, ok = {}, {}, build.order == "rebuilt"
+    for id, node in pairs(NODES) do row[names[id]] = node.row end
+    for _, point in ipairs(build.points) do
+        if (spent[point.tree] or 0) < (row[point.talent] - 1) * 5 then ok = false end
+        spent[point.tree] = (spent[point.tree] or 0) + 1
+    end
+    check(ok and build.points[1].level == 10 and build.points[1].why ~= "", "in an order the game allows, with reasons: " .. build.order)
+    local same = 0
+    for i = 1, 14 do if build.points[i].talent == aff.points[i].talent then same = same + 1 end end
+    check(same == 14, "in the same order as the build it came from: " .. same .. " of 14")
+    check(ns.PickKind() == "mine" and #ns.PickList("WARLOCK") == 1 and ns.NextPickKind() == "wowhead", "the builds list shows Your builds, then back to Wowhead's")
+    check(ns.FindBuild("WARLOCK", build.id) == build, "and it can be followed like any build")
+    WatchInspect = ns.WatchInspect
+    ns.WatchInspect()
+    check(_G.TalentMateCopyButton and _G.TalentMateCopyButton:IsShown(), "a Copy to TalentMate button beside their talents")
+    for _ = 1, 3 do ns.CopyInspected() end
+    check(#ns.MyBuilds("WARLOCK") == 3, "three of your own at most: the oldest makes room")
+    SlashCmdList.TALENTMATE("forget 1")
+    check(#ns.MyBuilds("WARLOCK") == 2, "/tmate forget removes one")
+    ns.db.mine = nil
+    check(ns.PickKind() == "wowhead", "none left: back to Wowhead's guides")
+    -- Another class's talents can't be copied.
+    talents.GetTalentTreeID = function() return 8 end
+    check(ns.CopyInspected() == nil and #ns.MyBuilds("WARLOCK") == 0, "another class's talents aren't copied")
+    game.TalentsFrame, game.inspectUnit, game.__shown = was[1], was[2], was[3]
+    ns.WatchInspect()
+    check(not _G.TalentMateCopyButton:IsShown(), "the button goes with their talents")
+    SET[3] = nil
+end
+
 check(#(TalentMateDB.errorLog or {}) == 0, "no errors: " .. tostring(TalentMateDB.errorLog and TalentMateDB.errorLog[1] and (TalentMateDB.errorLog[1].text or TalentMateDB.errorLog[1].message or TalentMateDB.errorLog[1][1])))

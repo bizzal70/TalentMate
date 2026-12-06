@@ -312,3 +312,18 @@ do
     EditModeManagerFrame = nil
     check(ns.CanChange(), "Edit Mode closed: talents can be changed")
 end
+
+-- A burst of talent events (SPELLS_CHANGED fires often): one look, not one each.
+do
+    for _, fn in ipairs(AFTERS) do fn() end
+    AFTERS = {}
+    for _ = 1, 5 do Fire("SPELLS_CHANGED") end
+    Fire("TRAIT_NODE_CHANGED")
+    check(#AFTERS == 1, "six talent events in a burst: one look at the talents (" .. #AFTERS .. ")")
+    for _, fn in ipairs(AFTERS) do fn() end
+    AFTERS = {}
+    Fire("SPELLS_CHANGED")
+    check(#AFTERS == 1, "and the next event after it is looked at again")
+    for _, fn in ipairs(AFTERS) do fn() end
+    AFTERS = {}
+end

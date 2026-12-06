@@ -438,6 +438,12 @@ function ns.WatchInspect()
 end
 
 local watch = CreateFrame("Frame")
-watch:SetScript("OnUpdate", function()
-    if ns.db then ns.Try("WatchInspect", ns.WatchInspect) end
+local sinceInspect = 0
+watch:SetScript("OnUpdate", function(_, elapsed)
+    if not ns.db then return end
+    sinceInspect = sinceInspect + (elapsed or 0)
+    if sinceInspect < 0.1 then return end
+    sinceInspect = 0
+    local ok, problem = pcall(ns.WatchInspect)
+    if not ok and ns.LogError then pcall(ns.LogError, "WatchInspect", problem, debugstack and debugstack(2) or "") end
 end)

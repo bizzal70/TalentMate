@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.5.1
+
+- **Spellbook and talents in a fight:** opened during a fight, the game's spellbook or talent window could stay invisible until the fight ended. It now always shows; after the fight TalentMate takes over the talents again as usual.
+- **Smoother play:** TalentMate checks the game's talent window ten times a second instead of every frame (still at once when it opens or closes), and a burst of talent or spell changes is looked at once instead of once each.
+- Errors from other addons cost less: TalentMate no longer reads the whole error trace for errors that aren't its own, and not again for the same error repeating.
+
 ## 1.5.0
 
 - **Import a Wowhead talent calculator link.** Type **/tmate import** and paste a link from Wowhead's WoW Forever talent calculator. It becomes a build of your own, under Your builds.

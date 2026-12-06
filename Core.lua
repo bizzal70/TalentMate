@@ -265,6 +265,7 @@ watcher:SetScript("OnUpdate", function(_, elapsed)
     wasShown = shown
 end)
 
+local talentPending, talentGroupChanged = false, false   -- a look at the talents is on its way
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
 frame:SetScript("OnEvent", function(self, event, arg)
@@ -303,8 +304,16 @@ frame:SetScript("OnEvent", function(self, event, arg)
             Refresh()
         end)
     else
+        -- These come in bursts (a learned point fires several, and
+        -- SPELLS_CHANGED fires often): one look once they settle.
+        if event == "ACTIVE_TALENT_GROUP_CHANGED" then talentGroupChanged = true end
+        if talentPending then return end
+        talentPending = true
         C_Timer.After(0.3, function()
-            ns.Try("WatchRespec", ns.WatchRespec, event)
+            talentPending = false
+            local seen = talentGroupChanged and "ACTIVE_TALENT_GROUP_CHANGED" or event
+            talentGroupChanged = false
+            ns.Try("WatchRespec", ns.WatchRespec, seen)
             Refresh()
         end)
     end

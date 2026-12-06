@@ -177,23 +177,37 @@ do
     H.ArmClose()
 end
 
--- In a fight the game's window is never resized (the game refuses it then):
--- one left open unseen stays unseen, and doesn't come up mid-fight.
+-- In a fight the game's window is never resized (the game refuses it then).
+-- So it is put back to its size as the fight starts (PLAYER_REGEN_DISABLED
+-- comes just before the game locks it): opened in the fight, the spellbook
+-- or talents always show.
 local scaled = 0
 local realSetScale = PlayerSpellsFrame.SetScale
 PlayerSpellsFrame.SetScale = function(self, v) if IN_COMBAT then scaled = scaled + 1 end; realSetScale(self, v) end
 PressN()
 H.Close()
 check(PlayerSpellsFrame:IsShown() and Unseen() and not H.Frame():IsShown(), "closed with B: the game's window is still open, unseen")
-IN_COMBAT = true
 Fire("PLAYER_REGEN_DISABLED")
+IN_COMBAT = true
 H.WatchGame(); H.WatchGame()
-check(Unseen() and scaled == 0, "a fight starts: it stays unseen, and its size is never touched")
+check(not Unseen() and scaled == 0, "a fight starts: the game's window is put back to its size, never resized in the fight")
 PressN()
-check(not PlayerSpellsFrame:IsShown() and scaled == 0, "the talents key in a fight closes the unseen one, nothing resized")
+check(not PlayerSpellsFrame:IsShown() and scaled == 0, "the talents key in a fight closes it, nothing resized")
 PressN()
-check(PlayerSpellsFrame:IsShown() and Unseen() and scaled == 0, "and opens it again unseen")
+check(PlayerSpellsFrame:IsShown() and not Unseen() and scaled == 0, "and opens it again where it can be seen")
 PressN()
+check(not PlayerSpellsFrame:IsShown(), "closed again")
+IN_COMBAT = false
+Fire("PLAYER_REGEN_ENABLED")
+H.WatchGame()
+check(Unseen(), "after the fight the closed window waits unseen again")
+Fire("PLAYER_REGEN_DISABLED")
+IN_COMBAT = true
+PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = true, true
+H.WatchGame()
+check(PlayerSpellsFrame:IsShown() and not Unseen() and not H.Frame():IsShown(), "the spellbook opened in a fight can be seen")
+PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = false, false
+H.WatchGame()
 IN_COMBAT = false
 Fire("PLAYER_REGEN_ENABLED")
 H.WatchGame()

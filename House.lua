@@ -1001,6 +1001,20 @@ function H.RevealGame()
 end
 function H.GameConcealed() return concealed end
 
+-- A fight is starting (PLAYER_REGEN_DISABLED, the last moment the game
+-- allows the change): the game's window, kept unseen so it never flashes
+-- up, is put back to its size. Otherwise opening the spellbook or talents
+-- in the fight would show nothing, and nothing could be done about it
+-- until the fight ended. Open behind this one, it simply shows; the
+-- controller isn't moved. After the fight it goes unseen again.
+function H.RevealForFight()
+    local game = _G.PlayerSpellsFrame
+    if not (game and concealed) or Fighting() then return end
+    concealed = false
+    game:SetScale(savedScale or 1)
+    game:SetAlpha(1)
+end
+
 local function OwnTalents(game)
     local talents = game.TalentsFrame
     return talents and talents:IsShown() and not (game.inspectUnit or game.inspectString) and true or false
@@ -1040,15 +1054,25 @@ function H.WatchGame()
 end
 
 local watch = CreateFrame("Frame")
-local editShown = false
-watch:SetScript("OnUpdate", function()
+local editShown, lastGameShown, sinceWatch = false, nil, 0
+-- At once when the game's window opens, closes or turns to the talents (before it is drawn, so
+-- it never flashes up); otherwise ten times a second is plenty.
+local WATCH_EVERY = 0.1
+watch:SetScript("OnUpdate", function(_, elapsed)
     if not ns.db then return end
+    local game = _G.PlayerSpellsFrame
+    -- Shown, and on which page: switching to the talents counts as opening.
+    local gameShown = game and game:IsShown() and (game.TalentsFrame and game.TalentsFrame:IsShown() and 2 or 1) or 0
+    sinceWatch = sinceWatch + (elapsed or 0)
+    if gameShown == lastGameShown and sinceWatch < WATCH_EVERY then return end
+    lastGameShown, sinceWatch = gameShown, 0
     -- Edit Mode opened or closed: the buttons grey out or come back.
     local edit = _G.EditModeManagerFrame
     local shown = edit and edit:IsShown() and true or false
     if shown ~= editShown then editShown = shown; H.dirty = true end
-    if not _G.PlayerSpellsFrame then return end
-    ns.Try("WatchGame", H.WatchGame)
+    if not game then return end
+    local ok, problem = pcall(H.WatchGame)
+    if not ok and ns.LogError then pcall(ns.LogError, "WatchGame", problem, debugstack and debugstack(2) or "") end
 end)
 
 -- The rest of the addon opens "the window": this one, or the small one.
@@ -1093,6 +1117,7 @@ events:SetScript("OnEvent", function(_, event, arg, arg2)
         end
     elseif event == "PLAYER_REGEN_DISABLED" then
         if ClearOverrideBindings then pcall(ClearOverrideBindings, padOwner) end
+        ns.Try("RevealForFight", H.RevealForFight)
         H.dirty = true
     elseif event == "PLAYER_REGEN_ENABLED" then
         -- Closed in a fight, the game wasn't told (it allows no changes to

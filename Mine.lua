@@ -44,6 +44,7 @@ local function Rows(tree)
     end
     return rows
 end
+ns.TreeRows = Rows
 
 -- The reasons TalentMate already has for a talent, by rank.
 local function Reasons(class)
@@ -127,6 +128,14 @@ function ns.OrderPoints(tree, class, spec)
     return steps, clean
 end
 
+-- A new id, never one already kept (two copies in the same second).
+local function NewID(class)
+    local base, n = ("mine-%s-%d"):format(class, time and time() or 0), 1
+    local id = base
+    while ns.FindBuild(class, id) do n = n + 1; id = base .. "-" .. n end
+    return id
+end
+
 -- A build from a talent tree as read (yours or another player's).
 function ns.BuildFromTree(tree, class, who)
     local main, most = nil, -1
@@ -136,18 +145,20 @@ function ns.BuildFromTree(tree, class, who)
     if not main or most <= 0 then return nil, "No talents to copy." end
     local steps, clean = ns.OrderPoints(tree, class, main.name)
     local whys, points, split = Reasons(class), {}, {}
+    local function WhyFor(name, rank)
+        local reasons = whys[ns.Plain(name)]
+        return reasons and (reasons[rank] or reasons[1]) or ("Part of " .. who .. "'s talents.")
+    end
     for _, step in ipairs(steps) do
-        local key = ns.Plain(step.node.name)
-        local reasons = whys[key]
         points[#points + 1] = {
             level = #points + 10, talent = step.node.name, tree = step.node.tree.name, max = step.node.max,
-            why = reasons and (reasons[step.rank] or reasons[1]) or ("Part of " .. who .. "'s talents."),
+            why = WhyFor(step.node.name, step.rank),
         }
     end
     for _, one in ipairs(tree.trees) do split[#split + 1] = tostring(one.spent) end
     local today = date and date("%Y-%m-%d") or ""
     return {
-        id = ("mine-%s-%d"):format(class, time and time() or 0),
+        id = NewID(class),
         name = who .. "'s " .. main.name,
         spec = main.name,
         kind = "mine",
@@ -159,7 +170,168 @@ function ns.BuildFromTree(tree, class, who)
         checked = today,
         sources = { { name = "Copied from " .. who, url = "" } },
         points = points,
-    }
+    }, nil, WhyFor, table.concat(split, "/")
+end
+
+---------------------------------------------------------------------------
+-- Importing a Wowhead WoW Forever talent calculator link
+---------------------------------------------------------------------------
+-- .../forever/talent-calc/<class>/<version><ranks>_t<n>/<order>
+--   ranks: a digit per talent, the trees apart by "-", trailing 0s left out.
+--   order: a digit 0-2 picks a tree; a lowercase letter is one rank of that
+--   tree's talent number N, an uppercase letter every rank of it. The letters
+--   leave out i, l and o. Talent number N counts the tree by row, then column.
+-- Both number the talents the same way as your own talent tree, so the
+-- game's tree is the layout: no Wowhead data is kept in TalentMate.
+
+local LETTERS = "abcdefghjkmnpqrstuvwxyz"
+
+-- Your class's talents, per tree in the game's order, by row then column.
+local function Layout(tree)
+    local layout = {}
+    for index, one in ipairs(tree.trees) do
+        local nodes = {}
+        for _, node in ipairs(one.nodes) do nodes[#nodes + 1] = node end
+        table.sort(nodes, function(a, b)
+            if a.y ~= b.y then return a.y < b.y end
+            if a.x ~= b.x then return a.x < b.x end
+            return a.id < b.id
+        end)
+        layout[index] = nodes
+    end
+    return layout
+end
+
+-- The link's parts, or nil and why not.
+function ns.ParseLink(text)
+    text = tostring(text or ""):gsub("^%s+", ""):gsub("%s+$", "")
+    local class, rest = text:match("forever/talent%-calc/(%a+)/([^%s?#]*)")
+    if not class then
+        if text:find("talent%-calc/") then return nil, "Only links from Wowhead's WoW Forever talent calculator, not other versions of the game." end
+        return nil, "That isn't a Wowhead WoW Forever talent calculator link."
+    end
+    local version, ranks, after = rest:match("^(%a*)([%d%-]*)(.*)$")
+    local order = after and after:match("^_t%d+/(%w+)") or after and after:match("^/(%w+)")
+    return { class = class:upper(), version = version, ranks = ranks or "", order = order }
+end
+
+-- The points a link gives, in its order (or nil order), against your tree.
+-- Returns list of nodes (one per rank, in order) or a rank count per node id.
+local function Decode(link, tree)
+    local layout = Layout(tree)
+    if link.order and link.order ~= "" then
+        local steps, which, taken = {}, nil, {}
+        for ch in link.order:gmatch(".") do
+            if ch:match("%d") then
+                which = layout[tonumber(ch) + 1]
+                if not which then return nil, "The link names a talent tree your class doesn't have." end
+            else
+                local n = LETTERS:find(ch:lower(), 1, true)
+                local node = which and n and which[n]
+                if not node then return nil, "The link names a talent your tree doesn't have (it may be for an older talent tree)." end
+                local count = ch:match("%u") and (node.max - (taken[node.id] or 0)) or 1
+                for _ = 1, count do
+                    taken[node.id] = (taken[node.id] or 0) + 1
+                    if taken[node.id] > node.max then return nil, node.name .. " has more ranks in the link than in the game." end
+                    steps[#steps + 1] = node
+                end
+            end
+        end
+        return steps
+    end
+    local counts, index = {}, 1
+    for block in (link.ranks .. "-"):gmatch("([^%-]*)%-") do
+        local nodes = layout[index]
+        if not nodes then break end
+        local n = 0
+        for digit in block:gmatch("%d") do
+            n = n + 1
+            local node = nodes[n]
+            local ranks = tonumber(digit)
+            if ranks > 0 then
+                if not node then return nil, "The link names a talent your tree doesn't have (it may be for an older talent tree)." end
+                if ranks > node.max then return nil, node.name .. " has more ranks in the link than in the game." end
+                counts[node.id] = ranks
+            end
+        end
+        index = index + 1
+    end
+    return nil, nil, counts
+end
+
+-- A copy of your tree with these ranks in it, for working out an order.
+local function WithRanks(tree, counts)
+    local copy = { trees = {}, byID = {}, from = tree.from, treeID = tree.treeID }
+    for _, one in ipairs(tree.trees) do
+        local new = { name = one.name, icon = one.icon, group = one.group, nodes = {}, spent = 0 }
+        copy.trees[#copy.trees + 1] = new
+        for _, node in ipairs(one.nodes) do
+            local n = {}
+            for k, v in pairs(node) do n[k] = v end
+            n.tree, n.rank = new, counts[node.id] or 0
+            new.nodes[#new.nodes + 1] = n
+            new.spent = new.spent + n.rank
+            copy.byID[n.id] = n
+        end
+    end
+    return copy
+end
+
+-- Whether the game would take these points in this order.
+local function Legal(tree, steps)
+    local rows, spent, done = ns.TreeRows(tree), {}, {}
+    for _, node in ipairs(steps) do
+        if (spent[node.tree.name] or 0) < rows[node.id] * 5 then return false end
+        for _, before in ipairs(tree.from[node.id] or {}) do
+            if (done[before] or 0) < tree.byID[before].max then return false end
+        end
+        done[node.id] = (done[node.id] or 0) + 1
+        spent[node.tree.name] = (spent[node.tree.name] or 0) + 1
+    end
+    return true
+end
+
+-- Imports a link as a build of your own. Says what happened in chat.
+function ns.ImportLink(text)
+    local link, why = ns.ParseLink(text)
+    if not link then ns.Print(why); return nil end
+    local class = ns.Class()
+    if link.class ~= class then ns.Print("That link is for another class. Only your own class's builds can be followed."); return nil end
+    local tree = ns.ReadTree(ns.ActiveConfig())
+    if not tree then ns.Print("The game didn't give TalentMate your talent tree yet. Try again in a moment."); return nil end
+    local steps, problem, counts = Decode(link, tree)
+    if problem then ns.Print(problem); return nil end
+    if steps then
+        counts = {}
+        for _, node in ipairs(steps) do counts[node.id] = (counts[node.id] or 0) + 1 end
+    end
+    local copy = WithRanks(tree, counts)
+    local build, none, whys, split = ns.BuildFromTree(copy, class, "a Wowhead link")
+    if not build then ns.Print(none == "No talents to copy." and "That link has no talents in it." or none); return nil end
+    if steps and Legal(tree, steps) then
+        -- The link's own order, as Wowhead shows it.
+        build.points = {}
+        local seen = {}
+        for _, node in ipairs(steps) do
+            seen[node.id] = (seen[node.id] or 0) + 1
+            build.points[#build.points + 1] = { level = #build.points + 10, talent = node.name, tree = node.tree.name,
+                max = node.max, why = whys(node.name, seen[node.id]) }
+        end
+        build.order = "exact"
+        build.summary = ("From a Wowhead WoW Forever talent calculator link: %s, in the link's own order."):format(split)
+    else
+        build.summary = ("From a Wowhead WoW Forever talent calculator link: %s. The link has no order%s, so the order is TalentMate's, the same as its other %s builds where they agree."):format(
+            split, steps and " the game allows" or "", build.spec)
+    end
+    build.name = "Wowhead link: " .. build.spec
+    build.sources = { { name = "Wowhead WoW Forever talent calculator", url = (text:gsub("^%s+", ""):gsub("%s+$", "")) } }
+    local _, gone = ns.KeepMine(class, build)
+    if ns.db then ns.db.pickKind = "mine" end
+    ns.Print(("Imported %s (%d points%s). Pick it in TalentMate's builds list, under Your builds.%s"):format(
+        build.name, #build.points, build.order == "exact" and ", in the link's order" or "",
+        gone and (" Your oldest one, " .. gone.name .. ", made room.") or ""))
+    if ns.Refresh then ns.Refresh() end
+    return build
 end
 
 -- Keeps a build of your own; the oldest goes past three. Returns the build

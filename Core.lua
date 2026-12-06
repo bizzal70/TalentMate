@@ -164,6 +164,14 @@ SlashCmdList.TALENTMATE = function(message)
         ns.Print("Minimap button " .. (ns.db.minimapButton and "shown." or "hidden. /tmate button brings it back."))
     elseif command == "errors" then
         ns.ErrorCommand(rest)
+    elseif command == "import" then
+        -- The link as typed: its order code is case-sensitive.
+        local link = (message or ""):match("^%s*%S+%s*(.-)%s*$")
+        if link == "" then
+            ns.Print("Paste a Wowhead WoW Forever talent calculator link after it: /tmate import <link>")
+        else
+            ns.ImportLink(link)
+        end
     elseif command == "copy" then
         ns.CopyInspected()
     elseif command == "mine" then
@@ -182,6 +190,7 @@ SlashCmdList.TALENTMATE = function(message)
         ns.Print("/tmate window - TalentMate's talent window, or the game's")
         ns.Print("/tmate next - the next talent, in chat")
         ns.Print("/tmate copy - copy the talents of a player you inspect (your class) as a build of your own")
+        ns.Print("/tmate import <link> - a Wowhead WoW Forever talent calculator link as a build of your own")
         ns.Print("/tmate mine - your own builds; /tmate forget <number> removes one")
         ns.Print("/tmate build - pick a different build")
         ns.Print("/tmate auto - open with your talent window on/off")

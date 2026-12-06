@@ -14,7 +14,7 @@ When you level up, chat says where the new point goes. The minimap button shows 
 
 ## Builds
 
-Two leveling builds for each talent tree of every class, from levels 10 to 60: the one from **Wowhead's WoW Forever leveling guide** (shown first) and the players' pick, chosen from the most popular in World of Warcraft: Forever community guides (talentsforever.com's leveling data and Method's Forever guides). A button in the builds list swaps between the two, and to **your own builds**: talents copied from a player of your class you inspect, put in an order the game allows. Each point has its own reason, written for TalentMate. Each build lists its sources and the date they were checked; where a source didn't give the full order, the build says the rest was worked out from what most players take. Only Forever sources are used, never Classic.
+Two leveling builds for each talent tree of every class, from levels 10 to 60: the one from **Wowhead's WoW Forever leveling guide** (shown first) and the players' pick, chosen from the most popular in World of Warcraft: Forever community guides (talentsforever.com's leveling data and Method's Forever guides). A button in the builds list swaps between the two, and to **your own builds**: talents copied from a player of your class you inspect, or a Wowhead WoW Forever talent calculator link you paste (/tmate import). Each point has its own reason, written for TalentMate. Each build lists its sources and the date they were checked; where a source didn't give the full order, the build says the rest was worked out from what most players take. Only Forever sources are used, never Classic.
 
 TalentMate follows what you've actually spent: if you took something else, it says so and carries on with the build from where you are. It never learns or resets anything unless you press it.
 
@@ -30,6 +30,7 @@ TalentMate follows what you've actually spent: if you took something else, it sa
 | `/tmate tell` | Say the next talent in chat when you level up on/off |
 | `/tmate toast` | The pop-up when a talent point arrives on/off |
 | `/tmate copy` | Copy the talents of a player you inspect (your class) as a build of your own; also the Copy to TalentMate button below their talents |
+| `/tmate import <link>` | A Wowhead WoW Forever talent calculator link as a build of your own, in the link's order |
 | `/tmate mine` | Your own builds; `/tmate forget <number>` removes one |
 | `/tmate check` | Any talent in your class's builds that your talent tree doesn't have by that name |
 | `/tmate scan` | What the game reports about your talents |

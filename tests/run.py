@@ -14,7 +14,7 @@ import lupa.lua51 as lua51
 TESTS = pathlib.Path(__file__).resolve().parent
 ADDON = TESTS.parent   # the addon's files sit at the top of the project
 
-for name in ("test_talentmate.lua", "test_window.lua"):
+for name in ("test_talentmate.lua", "test_window.lua", "test_import.lua"):
     lua = lua51.LuaRuntime(unpack_returned_tuples=True)
     lua.globals().ADDON_DIR = ADDON.as_posix()
     lua.execute((TESTS / "wow_stub.lua").read_text(encoding="utf-8"))

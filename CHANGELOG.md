@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.5.0
+
+- **Import a Wowhead talent calculator link.** Type **/tmate import** and paste a link from Wowhead's WoW Forever talent calculator. It becomes a build of your own, under Your builds.
+- Links that carry a point order (most do) are followed in exactly that order, the same as the "Talent Order" Wowhead shows for the link. A link with only the talents gets an order worked out by TalentMate that the game allows.
+- Only WoW Forever calculator links, for your own class. TalentMate checks every talent against your own talent tree and says plainly if the link names one your tree doesn't have.
+
 ## 1.4.0
 
 - **Copy another player's talents.** Inspect a player of your class, open their talents, and press **Copy to TalentMate** (just below the game's window), or type **/tmate copy**. TalentMate keeps them as a build of your own and you can follow it like any other.

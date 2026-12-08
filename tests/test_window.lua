@@ -262,6 +262,9 @@ local deep
 for id, node in pairs(NODES) do if node.row > 1 then deep = id end end
 H.PressNode(H.Tree().byID[deep])
 check(StagedCount() == 0 and ns.WhyNot(H.Tree(), H.Tree().byID[deep]):find("more point", 1, true), "a talent further down says what it needs: " .. ns.WhyNot(H.Tree(), H.Tree().byID[deep]))
+local lockWords = ns.Lock(H.Tree(), H.Tree().byID[deep])
+check(lockWords and lockWords:find("^%d+ more$"), "a locked talent gets short words for its padlock: " .. tostring(lockWords))
+check(ns.Lock(H.Tree(), H.Tree().byID[first]) == nil, "an open one has no padlock")
 H.TakeNext(true)
 local before = ns.char.lastSpent
 RunAfters()

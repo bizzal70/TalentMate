@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.7.0
+
+- **Talents in your build that you can't take yet look locked.** They are greyed, carry a padlock, and say above them what they need: "17 more" (points in that tree), "Lv 25", or "locked" (the talent before it first). Before, they looked as bright as the ones you can take now.
+- Their tooltip starts that line with "Locked:".
+- What you can take now is unchanged: a green border, and "Next" over the build's next point.
+
 ## 1.6.1
 
 - **The controller cursor does less in the background:** it only looks the window over while a controller is in use, and once a second (not four times) while it stays on one button.

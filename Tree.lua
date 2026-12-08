@@ -120,6 +120,20 @@ function ns.WhyNot(tree, node)
     return "The game doesn't allow it yet."
 end
 
+-- Whether a talent is locked now (not just short of points to spend), and
+-- a few words to show on it: "17 more" (points in that tree), "Lv 25", or
+-- "locked" (the talent before it first). nil when it is open.
+function ns.Lock(tree, node)
+    if node.rank >= node.max then return nil end
+    local why = ns.WhyNot(tree, node)
+    if not why or why == "No points to spend." or why == "It has every rank." then return nil end
+    local points = why:match("^Needs (%d+) more point")
+    if points then return points .. " more", why end
+    local level = why:match("^Needs level (%d+)")
+    if level then return "Lv " .. level, why end
+    return "locked", why
+end
+
 -- Whether talents can be changed now; if not, why, in words.
 function ns.CanChange()
     if InCombatLockdown and InCombatLockdown() then return false, "Not in combat." end

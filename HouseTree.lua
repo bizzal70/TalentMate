@@ -64,7 +64,8 @@ local function NodeTip(button)
             if want.why then tip:AddLine(want.why, 0.88, 0.86, 0.8, true) end
         end
         local why = H.Active() and tree and ns.WhyNot(tree, tree.byID[node.id] or node)
-        if why then tip:AddLine(why, 1, 0.45, 0.4, true) end
+        local locked = H.Active() and tree and ns.Lock(tree, tree.byID[node.id] or node)
+        if why then tip:AddLine((locked and "Locked: " or "") .. why, 1, 0.45, 0.4, true) end
     end)
 end
 
@@ -105,7 +106,13 @@ local function NodeButton(index)
     button.label:SetPoint("BOTTOM", 0, -8)
     plate:SetPoint("TOPLEFT", button.label, "TOPLEFT", -3, 1)
     plate:SetPoint("BOTTOMRIGHT", button.label, "BOTTOMRIGHT", 3, -1)
-    -- Over the build's next point.
+    -- A padlock on a talent of the build that isn't open yet.
+    button.lock = button:CreateTexture(nil, "OVERLAY", nil, 4)
+    button.lock:SetSize(16, 16)
+    button.lock:SetPoint("TOPRIGHT", 5, 5)
+    button.lock:SetTexture("Interface\\LFGFrame\\UI-LFG-ICON-LOCK")
+    button.lock:Hide()
+    -- Over the build's next point, or what a locked one needs.
     button.mark = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     button.mark:SetPoint("BOTTOM", button, "TOP", 0, 1)
     button.mark:SetTextColor(0.35, 1, 0.35)
@@ -222,23 +229,39 @@ local function Paint()
         if node and button:IsShown() then
             local new = node.rank - (base and base[node.id] or node.rank)
             local can = node.can and tree.unspent > 0 and H.Active()
+            local want = wanted[ns.Plain(node.name)]
+            -- A talent of the build that can't be taken yet (its row isn't
+            -- open, or the talent before it isn't done): grey, a padlock,
+            -- and what it needs above it, so it never looks ready.
+            local lock = want and H.Active() and not can and new == 0 and ns.Lock(tree, tree.byID[node.id] or node)
             button.icon:SetTexture(node.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
-            button.icon:SetDesaturated(node.rank == 0 and not can and not wanted[ns.Plain(node.name)])
+            button.icon:SetDesaturated((node.rank == 0 and not can and not want) or (lock and node.rank == 0) and true or false)
+            button.lock:SetShown(lock and true or false)
             if new > 0 then button.border(BLUE, 3)
             elseif node.rank >= node.max then button.border(GOLD, 2)
             elseif can then button.border(GREEN, 2)
             elseif node.rank > 0 then button.border(GOLD, 1)
-            elseif wanted[ns.Plain(node.name)] then button.border(COPPER, 2)
+            elseif lock then button.border(GREY, 1)
+            elseif want then button.border(COPPER, 2)
             else button.border(GREY, 1) end
             button.label:SetText(("%d/%d"):format(node.rank, node.max))
             if new > 0 then button.label:SetTextColor(0.5, 0.8, 1)
             elseif node.rank >= node.max then button.label:SetTextColor(1, 0.82, 0.3)
             elseif can then button.label:SetTextColor(0.4, 1, 0.4)
-            elseif wanted[ns.Plain(node.name)] then button.label:SetTextColor(0.95, 0.68, 0.40)
+            elseif lock then button.label:SetTextColor(0.62, 0.55, 0.48)
+            elseif want then button.label:SetTextColor(0.95, 0.68, 0.40)
             else button.label:SetTextColor(0.75, 0.75, 0.75) end
-            button.mark:SetText(nextKey == ns.Plain(node.name) and "Next" or "")
+            if nextKey == ns.Plain(node.name) and not lock then
+                button.mark:SetText("Next")
+                button.mark:SetTextColor(0.35, 1, 0.35)
+            elseif lock then
+                button.mark:SetText(lock)
+                button.mark:SetTextColor(0.85, 0.6, 0.45)
+            else
+                button.mark:SetText("")
+            end
             local dim = words ~= "" and not node.name:lower():find(words, 1, true)
-            button:SetAlpha(dim and 0.2 or (node.rank == 0 and not can and not wanted[ns.Plain(node.name)] and 0.6 or 1))
+            button:SetAlpha(dim and 0.2 or (lock and 0.85) or (node.rank == 0 and not can and not want and 0.6 or 1))
         end
     end
 end

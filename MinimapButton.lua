@@ -61,7 +61,7 @@ button:SetScript("OnEnter", function(self)
     GameTooltip:AddLine("TalentMate")
     local ok, advice, build = pcall(ns.Now)
     if ok and build then
-        GameTooltip:AddLine(build.name, 0.85, 0.65, 0.40)
+        GameTooltip:AddLine(build.name, 0.85, 0.63, 0.40)
         GameTooltip:AddLine("Next: " .. ns.NextLine(advice), 0.88, 0.86, 0.80, true)
         if advice and (advice.unspent or 0) > 0 then
             GameTooltip:AddLine(advice.unspent .. " point" .. (advice.unspent == 1 and "" or "s") .. " to spend", 0.3, 0.85, 0.3)

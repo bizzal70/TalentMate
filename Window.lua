@@ -7,7 +7,7 @@ local addonName, ns = ...
 local WIDTH, PAD = 440, 14
 local INNER = WIDTH - PAD * 2
 local TEXT_R, TEXT_G, TEXT_B = 0.88, 0.86, 0.80      -- light on dark, easy to read
-local ACCENT_R, ACCENT_G, ACCENT_B = 0.85, 0.65, 0.40
+local ACCENT_R, ACCENT_G, ACCENT_B = 0.85, 0.63, 0.40
 
 local window, autoOpened
 -- Change build: the list shows, but the build you follow stays until you

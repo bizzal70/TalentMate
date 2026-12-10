@@ -56,7 +56,7 @@ local function Card(index)
     card.label:SetPoint("TOPLEFT", 50, -8)
     card.meta = H.Text(card, "GameFontHighlightSmall")
     card.meta:SetPoint("TOPLEFT", 50, -28)
-    card.meta:SetTextColor(0.85, 0.65, 0.4)
+    card.meta:SetTextColor(0.85, 0.63, 0.40)
     card.words = Wrapped(card, "GameFontHighlightSmall")
     card.words:SetPoint("TOPLEFT", 8, -46)
     card.words:SetWidth(WIDTH - 16)
@@ -150,7 +150,7 @@ function H.BuildPlan(body)
     bar.text:SetPoint("CENTER", 0, 0)
     plan.bar = bar
     plan.split = H.Text(plan, "GameFontHighlightSmall")
-    plan.split:SetTextColor(0.85, 0.65, 0.4)
+    plan.split:SetTextColor(0.85, 0.63, 0.40)
 
     local card = CreateFrame("Frame", nil, plan)
     ns.Fill(card, 0.12, 0.10, 0.07, 1)
@@ -183,7 +183,7 @@ function H.BuildPlan(body)
         end,
         tip = function(step, row) H.Tip(row, function(tip)
             tip:SetText(step.talent)
-            tip:AddLine((step.tree or "?") .. " tree", 0.85, 0.65, 0.4)
+            tip:AddLine((step.tree or "?") .. " tree", 0.85, 0.63, 0.40)
             tip:AddLine(step.when, 1, 0.82, 0.3)
             if step.why then tip:AddLine(step.why, R, G, B, true) end
         end) end,

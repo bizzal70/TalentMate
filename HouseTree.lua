@@ -60,7 +60,7 @@ local function NodeTip(button)
         if want then
             tip:AddLine(" ")
             tip:AddLine(("Your build: %d of %d, %s"):format(want.ranks, node.max,
-                want.from == want.to and ("level " .. want.from) or ("levels %d to %d"):format(want.from, want.to)), 0.85, 0.65, 0.4, true)
+                want.from == want.to and ("level " .. want.from) or ("levels %d to %d"):format(want.from, want.to)), 0.85, 0.63, 0.40, true)
             if want.why then tip:AddLine(want.why, 0.88, 0.86, 0.8, true) end
         end
         local why = H.Active() and tree and ns.WhyNot(tree, tree.byID[node.id] or node)

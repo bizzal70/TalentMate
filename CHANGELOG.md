@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.8.2
+
+- The window's accent, the plan card and the minimap tooltip use the exact gold-brown the other addons use (they were a shade off).
+- Under the hood: README's "More from this author" list now has all seventeen (it had eleven).
+- Under the hood: when something inside the addon goes wrong, the error log keeps every answer the code was giving back (a function returning a gap, like 1, nil, 3, lost the 3).
+
 ## 1.8.1
 
 - **Lighter in the background, smoother on a handheld:** TalentMate used to look at the game's talent window from three separate places, all the time. Now one look does it for all three, and only once the game has loaded that window (the first time you open your spellbook or talents in a session). Until then it looks at nothing. While the game's window is shut it looks twice a second instead of ten times; opening it is still caught at once, so it never flashes up.

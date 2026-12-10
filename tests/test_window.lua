@@ -234,6 +234,9 @@ local demo
 for _, build in ipairs(ns.BUILDS.WARLOCK) do if build.spec == "Demonology" then demo = build end end
 H.PickBuild(demo.id)
 check(not H.picking and ns.BuildID() == demo.id and H.Current() == "plan", "picking one follows it")
+SlashCmdList.TALENTMATE("build")
+check(H.picking and H.Current() == "builds" and ns.BuildID() == demo.id, "/tmate build: the builds list here, the build kept until Choose")
+check(H.Back() and not H.picking and ns.BuildID() == demo.id and H.Frame():IsShown(), "B goes back to the plan, same build")
 local tree = H.Tree()
 check(#tree.trees == 3 and tree.unspent == 5, "three trees, five points to spend")
 

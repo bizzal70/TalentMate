@@ -25,7 +25,7 @@ TalentMate follows what you've actually spent: if you took something else, it sa
 | `/tmate` | Your build, the next talent and why (or pick a build) |
 | `/tmate window` | TalentMate's own talent window, or the game's with the small advice window beside it |
 | `/tmate next` | The next talent, in chat |
-| `/tmate build` | Pick a different build |
+| `/tmate build` | The builds list, to pick a different one (your build stays until you Choose) |
 | `/tmate auto` | Open with your talent window on/off |
 | `/tmate tell` | Say the next talent in chat when you level up on/off |
 | `/tmate toast` | The pop-up when a talent point arrives on/off |

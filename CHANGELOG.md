@@ -1,5 +1,10 @@
 # TalentMate
 
+## 1.7.1
+
+- **Change build no longer drops your build.** In the small window and with **/tmate build**, it now opens the builds list and you keep following your build until you press **Choose** on another, the same as the big window. **Keep my build** (or B in the big window) goes back to it.
+- **The backup of your build choice now belongs to one character only.** It was kept by name and realm, so a new character with the name of a deleted one could get its build. It is now kept by the character itself. Your existing backup moves over once, and only if it is for your class.
+
 ## 1.7.0
 
 - **Talents in your build that you can't take yet look locked.** They are greyed, carry a padlock, and say above them what they need: "17 more" (points in that tree), "Lv 25", or "locked" (the talent before it first). Before, they looked as bright as the ones you can take now.

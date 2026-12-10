@@ -135,8 +135,8 @@ SlashCmdList.TALENTMATE = function(message)
         if not build then ns.Print("Pick a build first: type /tmate.") return end
         ns.Print("Next point: " .. ns.NextLine(advice))
     elseif command == "build" then
-        ns.SetBuildID(nil)
-        ns.ShowWindow()
+        -- The builds list; the build you follow stays until you Choose another.
+        ns.ChangeBuild()
     elseif command == "window" then
         ns.db.house = ns.db.house == false
         ns.Print(ns.db.house and "TalentMate's own talent window is on." or "The game's talent window is back, with TalentMate beside it.")

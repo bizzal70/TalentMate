@@ -10,6 +10,11 @@ local TEXT_R, TEXT_G, TEXT_B = 0.88, 0.86, 0.80      -- light on dark, easy to r
 local ACCENT_R, ACCENT_G, ACCENT_B = 0.85, 0.65, 0.40
 
 local window, autoOpened
+-- Change build: the list shows, but the build you follow stays until you
+-- press Choose (Keep my build goes back to it), as in the big window.
+-- Holds the id of the build being replaced: a build chosen any other way
+-- (the big window, a copied build) ends the picking too.
+local picking = false
 local pickRows, planRows = {}, {}
 
 local function Fill(frame, r, g, b, a, layer)
@@ -110,7 +115,10 @@ local function PickRow(index)
     row.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     row.name = Label(row, "GameFontNormalLarge")
     row.name:SetPoint("TOPLEFT", 52, -9)
-    row.choose = Button(row, 70, 24, "Choose", function() ns.ChooseBuild(row.buildID) end)
+    row.choose = Button(row, 70, 24, "Choose", function()
+        picking = false
+        ns.ChooseBuild(row.buildID)
+    end)
     row.choose:SetPoint("TOPRIGHT", -8, -6)
     row.meta = Label(row, "GameFontHighlightSmall")
     row.meta:SetTextColor(ACCENT_R, ACCENT_G, ACCENT_B)
@@ -315,8 +323,11 @@ end
 function ns.RefreshWindow()
     if not window or not window:IsShown() then return end
     local level = UnitLevel("player") or 0
-    local build = ns.ChosenBuild()
-    window.sub:SetText(("%s, level %d%s"):format(ClassName(), level, build and ("  ·  " .. build.name) or ""))
+    local chosen = ns.ChosenBuild()
+    if not chosen or picking ~= chosen.id then picking = false end
+    -- While picking, the list shows; the build itself only changes on Choose.
+    local build = not picking and chosen or nil
+    window.sub:SetText(("%s, level %d%s"):format(ClassName(), level, chosen and ("  ·  " .. chosen.name) or ""))
     for _, region in ipairs({ window.card, window.status, window.upHeading, window.notes, window.message, window.banner }) do region:Hide() end
     for _, row in ipairs(pickRows) do row:Hide() end
     for _, row in ipairs(planRows) do row:Hide() end
@@ -357,17 +368,19 @@ function ns.RefreshWindow()
     y = y - 20
     if build then
         y = ShowPlan(y, advice, build)
-        window.change:Show()
     else
         y = ShowPicker(y)
-        window.change:Hide()
     end
+    -- Change build with a plan; Keep my build while picking another.
+    window.change:SetShown(chosen ~= nil)
+    window.change.label:SetText(build and "Change build" or "Keep my build")
+    window.change:ClearAllPoints()
+    window.change:SetPoint("TOPLEFT", PAD, y - 4)
+    if chosen and not build then y = y - 30 end   -- its own row above the others
     window.other:SetShown(not build)
     window.other.label:SetText("Show " .. ns.KindName(ns.NextPickKind()))
     window.other:ClearAllPoints()
     window.other:SetPoint("TOPLEFT", PAD, y - 4)
-    window.change:ClearAllPoints()
-    window.change:SetPoint("TOPLEFT", PAD, y - 4)
     window.auto:ClearAllPoints()
     window.auto:SetPoint("TOPRIGHT", -PAD, y - 4)
     window.auto.label:SetText(ns.db.autoShow and "Opens with talents: on" or "Opens with talents: off")
@@ -472,8 +485,10 @@ local function Create()
     window.message = Label(window, "GameFontHighlight")
     window.message:SetTextColor(TEXT_R, TEXT_G, TEXT_B)
 
+    -- Opens the list without dropping the build: it only changes on Choose.
     window.change = Button(window, 120, 26, "Change build", function()
-        ns.SetBuildID(nil)
+        local chosen = ns.ChosenBuild()
+        picking = not picking and chosen and chosen.id or false
         ns.RefreshWindow()
     end)
     -- While picking: Wowhead's guides first; this swaps to the players' picks and back.
@@ -486,7 +501,7 @@ local function Create()
         ns.RefreshWindow()
     end)
     window:SetScript("OnShow", function() ns.RefreshWindow() end)
-    window:SetScript("OnHide", function() autoOpened = false end)
+    window:SetScript("OnHide", function() autoOpened, picking = false, false end)
     window:Hide()
 end
 
@@ -495,6 +510,18 @@ function ns.ShowWindow(auto)
     if window:IsShown() then ns.RefreshWindow() return end
     window:Show()
     autoOpened = auto and true or false
+    ns.RefreshWindow()
+end
+
+-- /tmate build: the builds list, keeping the current build until Choose.
+function ns.ChangeBuild()
+    if not window then Create() end
+    local chosen = ns.ChosenBuild()
+    picking = chosen and chosen.id or false
+    if not window:IsShown() then
+        window:Show()
+        autoOpened = false
+    end
     ns.RefreshWindow()
 end
 

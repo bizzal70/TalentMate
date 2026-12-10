@@ -304,12 +304,31 @@ end
 
 -- A copy of each character's build choice in the account's saved data, so
 -- an empty or lost character file (saved data in OneDrive, a game version
--- that skipped loading it) doesn't lose it. Keyed by name and realm.
-local function CharKey()
+-- that skipped loading it) doesn't lose it. Keyed by the character's GUID:
+-- a name and realm can belong to a new character after the old one is
+-- deleted, and must not get its build. Name and realm only when the game
+-- has no GUID yet.
+local function NameKey()
     local name = UnitName and UnitName("player")
     local realm = GetRealmName and GetRealmName()
     if not name or name == "" or name == UNKNOWNOBJECT then return nil end
     return name .. "-" .. tostring(realm or "")
+end
+local function CharKey()
+    local guid = UnitGUID and UnitGUID("player")
+    if type(guid) == "string" and guid ~= "" then return guid end
+    return NameKey()
+end
+-- Copies from before 1.7.1 sit under name and realm. Moved once to the
+-- GUID, and only when made by this class: another class's build is never
+-- taken (left for the character it belongs to).
+local function MoveOldCopy(key)
+    local old = NameKey()
+    if not old or old == key or type(ns.db.backup) ~= "table" then return end
+    local copy = ns.db.backup[old]
+    if type(copy) ~= "table" or copy.class ~= ns.Class() then return end
+    if ns.db.backup[key] == nil then ns.db.backup[key] = copy end
+    ns.db.backup[old] = nil
 end
 function ns.BackUp()
     local key = ns.db and ns.char and CharKey()
@@ -321,6 +340,7 @@ end
 function ns.Restore()
     local key = ns.db and ns.char and CharKey()
     if not key then return false end
+    MoveOldCopy(key)
     local copy = type(ns.db.backup) == "table" and ns.db.backup[key]
     local restored = false
     -- Only a character file that has never been seen by this version is

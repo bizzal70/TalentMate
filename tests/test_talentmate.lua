@@ -273,8 +273,26 @@ check(Said(before):find("Read 3 talents", 1, true), "/tmate scan says what the g
 before = #PRINTED
 SlashCmdList.TALENTMATE("next")
 check(Said(before):find("Next point:", 1, true), "/tmate next")
+-- Change build opens the list; the build only changes on Choose.
+local following = ns.char.build
 SlashCmdList.TALENTMATE("build")
-check(ns.char.build == nil and window.heading:GetText():find("PICK A TALENT TREE", 1, true), "/tmate build goes back to picking")
+check(following ~= nil and ns.char.build == following and window.heading:GetText():find("PICK A TALENT TREE", 1, true), "/tmate build shows the list and keeps the build")
+check(window.change:IsShown() and window.change.label:GetText() == "Keep my build" and window.other:IsShown(), "with Keep my build beside the list")
+window.change.__scripts.OnClick()
+check(ns.char.build == following and not window.heading:GetText():find("PICK A TALENT TREE", 1, true)
+    and window.change.label:GetText() == "Change build", "Keep my build goes back to the plan")
+window.change.__scripts.OnClick()
+check(ns.char.build == following and window.heading:GetText():find("PICK A TALENT TREE", 1, true), "Change build in the window opens the list, build kept")
+window:Hide()
+window.__scripts.OnHide()   -- the stub's Hide doesn't run scripts
+ns.ShowWindow()
+check(not window.heading:GetText():find("PICK A TALENT TREE", 1, true), "closed and opened again: back on the plan")
+SlashCmdList.TALENTMATE("build")
+local another
+for _, build in ipairs(ns.BUILDS.MAGE) do if build.id ~= following then another = build break end end
+ns.ChooseBuild(another.id)
+check(ns.char.build == another.id and not window.heading:GetText():find("PICK A TALENT TREE", 1, true), "Choose in the list follows the new build")
+ns.ChooseBuild(following)
 TalentMate_OnAddonCompartmentClick()
 check(not window:IsShown(), "the addon menu entry closes it")
 
@@ -301,7 +319,29 @@ do
     ns.SetBuildID(nil)
     check(not ns.Restore() and ns.char.build == nil, "a build put down on purpose stays put down")
     ns.char = kept
-    check(ns.db.backup["Frostie-Forever"] ~= nil, "kept by name and realm")
+    check(ns.db.backup[PLAYER_GUID] ~= nil and ns.db.backup["Frostie-Forever"] == nil, "kept by the character's GUID, not its name")
+
+    -- A copy from before 1.7.1, under name and realm: moved once to the GUID.
+    ns.db.backup = { ["Frostie-Forever"] = { class = "MAGE", build = frost.id } }
+    ns.char = {}
+    check(ns.Restore() and ns.char.build == frost.id, "an old name-and-realm copy of this class comes back")
+    check(ns.db.backup["Frostie-Forever"] == nil and ns.db.backup[PLAYER_GUID].build == frost.id, "and is moved to the GUID")
+    -- Another class's copy under the same name is never taken.
+    ns.db.backup = { ["Frostie-Forever"] = { class = "WARRIOR", build = frost.id } }
+    ns.char = {}
+    check(not ns.Restore() and ns.char.build == nil, "another class's copy under this name isn't restored")
+    check(ns.db.backup["Frostie-Forever"] ~= nil, "and is left where it was")
+    -- A new character with the same name gets nothing from the old one's GUID.
+    ns.db.backup = { ["Player-99"] = { class = "MAGE", build = frost.id } }
+    ns.char = {}
+    check(not ns.Restore() and ns.char.build == nil, "another character's copy (other GUID) isn't restored")
+    -- No GUID yet: name and realm.
+    local guid = UnitGUID
+    UnitGUID = function() return nil end
+    ns.BackUp()
+    check(ns.db.backup["Frostie-Forever"] ~= nil, "without a GUID, kept by name and realm")
+    UnitGUID = guid
+    ns.char = kept
 end
 
 -- Edit Mode open: talents can't be changed, and it says why.

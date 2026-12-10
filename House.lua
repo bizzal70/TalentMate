@@ -1088,6 +1088,16 @@ function ns.ToggleWindow()
     if not H.Wanted() then return Toggle() end
     H.Toggle()
 end
+-- /tmate build: the builds list in whichever window shows (still following
+-- the current build until Choose; B or Keep my build goes back to it).
+local ChangeBuild = ns.ChangeBuild
+function ns.ChangeBuild()
+    if not H.Wanted() then return ChangeBuild() end
+    H.Open()
+    H.picking = true
+    H.Refresh()
+    H.PadRefresh(H.FirstBuild())
+end
 function ns.RefreshWindow()
     Refresh()
     if frame and frame:IsShown() then H.dirty = true end

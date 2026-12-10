@@ -413,7 +413,8 @@ local function Button()
         if not GameTooltip then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("Copy to TalentMate")
-        GameTooltip:AddLine("Keeps these talents as a build of your own, with an order the game allows. Also /tmate copy.", 1, 1, 1, true)
+        GameTooltip:AddLine("Keeps these talents as a build of your own, with an order the game allows.", 1, 1, 1, true)
+        GameTooltip:AddLine("With a controller: press Y. Or type /tmate copy.", 0.8, 0.8, 0.8, true)
         GameTooltip:Show()
     end)
     button:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
@@ -421,12 +422,70 @@ local function Button()
     return button
 end
 
-function ns.WatchInspect()
+-- Y presses it with a controller: the game's cursor stays in its own
+-- talent window, so the button can't be reached with the D-pad. Y is bound
+-- (an override, out of fights only) while the button shows and the player
+-- inspected is of your class; the game's own binding tables are never touched.
+local yOwner = CreateFrame("Frame")
+local yBound, ySince = false, 1
+local press = CreateFrame("Button", addonName .. "CopyGo", UIParent)
+press:EnableMouse(false)
+press:RegisterForClicks("AnyDown")
+press:SetScript("OnClick", function()
+    if not (button and button:IsShown()) then return end
+    local now = GetTime and GetTime() or 0
+    if press.at and now - press.at < 0.5 then return end   -- one copy per press
+    press.at = now
+    ns.Try("CopyInspected", ns.CopyInspected)
+end)
+
+local function Fighting() return InCombatLockdown and InCombatLockdown() and true or false end
+
+local function BindY(want)
+    if not (SetOverrideBindingClick and ClearOverrideBindings) or Fighting() then return end
+    if want then
+        local ok, action = pcall(GetBindingAction, "PAD4", true)
+        if not (ok and action == "CLICK " .. addonName .. "CopyGo:LeftButton") then
+            ClearOverrideBindings(yOwner)
+            SetOverrideBindingClick(yOwner, true, "PAD4", addonName .. "CopyGo")
+        end
+        yBound = true
+    elseif yBound then
+        ClearOverrideBindings(yOwner)
+        yBound = false
+    end
+end
+-- A fight: Y goes back to its usual job at once.
+pcall(yOwner.RegisterEvent, yOwner, "PLAYER_REGEN_DISABLED")
+yOwner:SetScript("OnEvent", function()
+    if ClearOverrideBindings then pcall(ClearOverrideBindings, yOwner) end
+    yBound = false
+end)
+
+-- The inspected player's class is yours (true when the game doesn't say:
+-- Copy then explains).
+local function SameClass(game)
+    local unit = game.inspectUnit
+    if not (unit and UnitClass) then return true end
+    local ok, _, class = pcall(UnitClass, unit)
+    if not ok or type(class) ~= "string" then return true end
+    return class == ns.Class()
+end
+
+local function PadUI()
+    local util = InputUtil
+    if not (util and util.IsGamepadUIEnabled) then return false end
+    local ok, yes = pcall(util.IsGamepadUIEnabled)
+    return ok and yes and true or false
+end
+
+function ns.WatchInspect(elapsed)
     local game = _G.PlayerSpellsFrame
     local show = game and game:IsShown() and game.TalentsFrame and game.TalentsFrame:IsShown()
         and (game.inspectUnit or game.inspectString) and true or false
     if not show then
         if button and button:IsShown() then button:Hide() end
+        BindY(false)
         return
     end
     local b = Button()
@@ -434,7 +493,16 @@ function ns.WatchInspect()
         b:ClearAllPoints()
         b:SetPoint("TOPRIGHT", game, "BOTTOMRIGHT", -4, -2)
         b:Show()
+        ySince = 1
     end
+    -- Twice a second: the game may take Y back for its own window.
+    ySince = ySince + (elapsed or 1)
+    if ySince < 0.5 then return end
+    ySince = 0
+    local useY = SameClass(game)
+    BindY(useY)
+    local label = (useY and PadUI()) and "Y: Copy to TalentMate" or "Copy to TalentMate"
+    if b:GetText() ~= label then b:SetText(label) end
 end
 
 local watch = CreateFrame("Frame")
@@ -443,7 +511,8 @@ watch:SetScript("OnUpdate", function(_, elapsed)
     if not ns.db then return end
     sinceInspect = sinceInspect + (elapsed or 0)
     if sinceInspect < 0.1 then return end
+    local passed = sinceInspect
     sinceInspect = 0
-    local ok, problem = pcall(ns.WatchInspect)
+    local ok, problem = pcall(ns.WatchInspect, passed)
     if not ok and ns.LogError then pcall(ns.LogError, "WatchInspect", problem, debugstack and debugstack(2) or "") end
 end)

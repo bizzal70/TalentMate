@@ -392,3 +392,41 @@ do
     check(ns.Recommend({ { kind = "mine", spec = "Retribution" }, { kind = "mine", spec = "Holy" } }, spentRet, nil) == nil,
         "your own copied builds aren't tagged")
 end
+
+-- The small window: the controller's cursor goes in (B closes it) unless it
+-- opened by itself beside the game's window, and it stays where it was put.
+do
+    local w = ns.Window()
+    w:Hide()
+    local handed = {}
+    GamepadMode = { FrameControlsManager = { FrameShown = function(_, f) handed[#handed + 1] = f end, FrameHidden = function() end } }
+    InputUtil = { IsGamepadUIEnabled = function() return true end }
+    AFTERS = {}
+    ns.ShowWindow()
+    w.__scripts.OnShow(w)   -- the fake's Show doesn't run it
+    for _, fn in ipairs(AFTERS) do fn() end
+    AFTERS = {}
+    check(handed[1] == w, "opened by the player: the controller's cursor goes into the small window")
+    check(w.SmartNavigationCloseHandler and w.SmartNavigationCloseHandler() and not w:IsShown(), "B closes it")
+    w.__scripts.OnHide(w)
+    handed = {}
+    ns.ShowWindow(true)
+    w.__scripts.OnShow(w)
+    for _, fn in ipairs(AFTERS) do fn() end
+    AFTERS = {}
+    check(w:IsShown() and #handed == 0, "opened by itself beside the game's window: the cursor stays in the game's")
+    w:Hide()
+    GamepadMode, InputUtil = nil, nil
+    -- Its place.
+    w.GetPoint = function() return "TOPLEFT", UIParent, "TOPLEFT", 300, -120 end
+    w.__scripts.OnDragStop(w)
+    local saved = ns.db.windowPoint
+    check(saved and saved[1] == "TOPLEFT" and saved[3] == 300 and saved[4] == -120, "where it was dragged is remembered")
+    w:SetPoint("CENTER")
+    ns.PlaceWindow()
+    check(w.__point[1] == "TOPLEFT" and w.__point[4] == 300 and w.__point[5] == -120, "and it opens there again")
+    ns.db.windowPoint = nil
+    ns.PlaceWindow()
+    check(w.__point[1] == "RIGHT", "never moved: beside the game's talent window as before")
+    w.GetPoint = nil
+end

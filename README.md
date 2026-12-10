@@ -29,7 +29,7 @@ TalentMate follows what you've actually spent: if you took something else, it sa
 | `/tmate auto` | Open with your talent window on/off |
 | `/tmate tell` | Say the next talent in chat when you level up on/off |
 | `/tmate toast` | The pop-up when a talent point arrives on/off |
-| `/tmate copy` | Copy the talents of a player you inspect (your class) as a build of your own; also the Copy to TalentMate button below their talents |
+| `/tmate copy` | Copy the talents of a player you inspect (your class) as a build of your own; also the Copy to TalentMate button below their talents (Y with a controller) |
 | `/tmate import <link>` | A Wowhead WoW Forever talent calculator link as a build of your own, in the link's order |
 | `/tmate mine` | Your own builds; `/tmate forget <number>` removes one |
 | `/tmate check` | Any talent in your class's builds that your talent tree doesn't have by that name |

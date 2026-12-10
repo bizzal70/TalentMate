@@ -418,6 +418,40 @@ do
     WatchInspect = ns.WatchInspect
     ns.WatchInspect()
     check(_G.TalentMateCopyButton and _G.TalentMateCopyButton:IsShown(), "a Copy to TalentMate button beside their talents")
+    -- Y presses it with a controller (the D-pad stays in the game's window).
+    do
+        local bound = {}
+        SetOverrideBindingClick = function(owner, _, key, name) bound[owner] = bound[owner] or {}; bound[owner][key] = name end
+        ClearOverrideBindings = function(owner) bound[owner] = nil end
+        InputUtil = { IsGamepadUIEnabled = function() return true end }
+        local function Y() local y; for _, keys in pairs(bound) do y = y or keys.PAD4 end; return y end
+        ns.WatchInspect(1)
+        check(Y() == "TalentMateCopyGo" and _G.TalentMateCopyButton:GetText() == "Y: Copy to TalentMate",
+            "inspecting your own class: Y is bound to Copy, and the button says so")
+        local before = #ns.MyBuilds("WARLOCK")
+        NOW = NOW + 5
+        _G.TalentMateCopyGo.__scripts.OnClick(_G.TalentMateCopyGo)
+        _G.TalentMateCopyGo.__scripts.OnClick(_G.TalentMateCopyGo)
+        check(#ns.MyBuilds("WARLOCK") == before + 1, "Y copies them, once per press")
+        IN_COMBAT = true
+        Fire("PLAYER_REGEN_DISABLED")
+        check(Y() == nil, "a fight: Y goes back to its usual job")
+        IN_COMBAT = false
+        local classWas = UnitClass
+        UnitClass = function(unit) if unit == "target" then return "Mage", "MAGE", 8 end return classWas(unit) end
+        ns.WatchInspect(1)
+        check(Y() == nil and _G.TalentMateCopyButton:GetText() == "Copy to TalentMate", "another class: Y is left alone")
+        UnitClass = classWas
+        ns.WatchInspect(1)
+        check(Y() == "TalentMateCopyGo", "your class again: bound again")
+        local w = { game.__shown }
+        game.__shown = false
+        ns.WatchInspect(1)
+        check(Y() == nil and not _G.TalentMateCopyButton:IsShown(), "their talents closed: the button and Y both go")
+        game.__shown = w[1]
+        ns.WatchInspect(1)
+        SetOverrideBindingClick, ClearOverrideBindings, InputUtil = nil, nil, nil
+    end
     for _ = 1, 3 do ns.CopyInspected() end
     check(#ns.MyBuilds("WARLOCK") == 3, "three of your own at most: the oldest makes room")
     SlashCmdList.TALENTMATE("forget 1")
@@ -431,6 +465,55 @@ do
     ns.WatchInspect()
     check(not _G.TalentMateCopyButton:IsShown(), "the button goes with their talents")
     SET[3] = nil
+end
+
+-- The big window's place is kept in the screen's units, so Size (which
+-- changes its scale) doesn't move it.
+do
+    local f = H.Frame()
+    f.scale = 1
+    f.SetScale = function(self, v) self.scale = v end
+    f.GetScale = function(self) return self.scale end
+    f.GetPoint = function(self) local p = self.__point; return p[1], p[2], p[3], p[4], p[5] end
+    UIParent.GetWidth, UIParent.GetHeight = function() return 1920 end, function() return 1080 end
+    -- Saved before 1.8.0: the window's own units, no mark. Put back as it was.
+    ns.db.houseSize = "roomy"
+    ns.db.housePoint = { "TOPLEFT", "TOPLEFT", 100, -50 }
+    H.Layout()
+    local p = f.__point
+    check(f.scale == 1.15 and p[1] == "TOPLEFT" and p[4] == 100 and p[5] == -50, "an old saved place is put back as it was")
+    local saved = ns.db.housePoint
+    check(saved.screen and math.abs(saved[3] - 115) < 0.01 and math.abs(saved[4] + 57.5) < 0.01, "and kept in the screen's units from then on")
+    ns.db.houseSize = "compact"
+    H.Layout()
+    p = f.__point
+    check(f.scale == 0.9 and math.abs(p[4] * 0.9 - 115) < 0.01 and math.abs(p[5] * 0.9 + 57.5) < 0.01, "a smaller size: the same place on screen")
+    -- Dragged: saved times the scale.
+    f:SetPoint("CENTER", UIParent, "CENTER", 20, 10)
+    for _, child in ipairs(Frames()) do
+        if child.__scripts.OnDragStop and child.__scripts.OnDragStart and child ~= ns.Window() then pcall(child.__scripts.OnDragStop, child) end
+    end
+    saved = ns.db.housePoint
+    check(saved[1] == "CENTER" and math.abs(saved[3] - 18) < 0.01 and math.abs(saved[4] - 9) < 0.01 and saved.screen, "dragged: kept in the screen's units")
+    ns.db.houseSize = "auto"
+    H.Layout()
+    UIParent.GetWidth, UIParent.GetHeight = nil, nil
+end
+-- The hint names what Y presses, and a long message moves it out of the way.
+do
+    InputUtil = { IsGamepadUIEnabled = function() return true end }
+    H.Hint({ label = { GetText = function() return "Learn" end } })
+    check(H.hintText:GetText() == "A: place a point   Y: Learn   LB RB: next tree   B: close", "the hint says what Y presses: " .. H.hintText:GetText())
+    H.hintText.GetStringWidth = function() return 300 end
+    H.footer.GetStringWidth = function(self) return #(self:GetText() or "") * 7 end
+    H.Say("Learned 2 points.")
+    check(H.hintText:IsShown(), "a short message sits beside the hints")
+    H.Say(string.rep("A long message that would be cut off. ", 4), true)
+    check(not H.hintText:IsShown() and H.footer.__point[2] == H.foot, "a long one: the hints step aside and it gets the whole line")
+    H.Say("")
+    check(H.hintText:IsShown(), "and they come back with the next short one")
+    H.hintText.GetStringWidth, H.footer.GetStringWidth = nil, nil
+    InputUtil = nil
 end
 
 check(#(TalentMateDB.errorLog or {}) == 0, "no errors: " .. tostring(TalentMateDB.errorLog and TalentMateDB.errorLog[1] and (TalentMateDB.errorLog[1].text or TalentMateDB.errorLog[1].message or TalentMateDB.errorLog[1][1])))

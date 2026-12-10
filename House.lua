@@ -176,6 +176,7 @@ function H.MarkGo()
             button:SetLabel(button.label:GetText() or "")
         end
     end
+    if H.Hint then H.Hint(target) end
 end
 
 function H.Text(parent, font, justify)
@@ -495,6 +496,50 @@ function H.Say(text, bad)
     if not footer then return end
     footer:SetText(text or "")
     footer:SetTextColor(bad and 1 or 0.55, bad and 0.4 or 0.9, bad and 0.35 or 0.55)
+    H.FitFooter()
+end
+
+local function TextWidth(label)
+    for _, method in ipairs({ "GetUnboundedStringWidth", "GetStringWidth" }) do
+        if label[method] then
+            local ok, width = pcall(label[method], label)
+            if ok and type(width) == "number" then return width end
+        end
+    end
+    return 0
+end
+
+-- The footer is one line. A message too long to sit beside the button hints
+-- would be cut off, so the hints step aside while it shows and come back
+-- with the next message that fits (or an empty one).
+function H.FitFooter()
+    if not (footer and hintText and H.foot) then return end
+    local message = footer:GetText() or ""
+    local room = H.WIDTH - 2 - 12 - 12 - 12 - TextWidth(hintText)
+    local fits = message == "" or TextWidth(footer) <= room
+    if fits == hintText:IsShown() and H.footFits ~= nil then return end
+    H.footFits = fits
+    hintText:SetShown(fits)
+    footer:ClearAllPoints()
+    footer:SetPoint("LEFT", 12, 0)
+    if fits then footer:SetPoint("RIGHT", hintText, "LEFT", -12, 0) else footer:SetPoint("RIGHT", H.foot, "RIGHT", -12, 0) end
+end
+
+-- The button hints at the bottom right. With a controller, Y names the
+-- green button it presses now (Place the next point, Learn, Use this set).
+function H.Hint(target)
+    if not hintText then return end
+    local text
+    if H.PadUI() then
+        local go = target and target.label and target.label:GetText()
+        text = "A: place a point   " .. (go and go ~= "" and ("Y: " .. go .. "   ") or "") .. "LB RB: next tree   B: close"
+    else
+        text = "Click: place a point   Right-click: put it back"
+    end
+    if hintText:GetText() == text then return end
+    hintText:SetText(text)
+    H.footFits = nil
+    H.FitFooter()
 end
 
 ----------------------------------------------------------------------------
@@ -616,6 +661,7 @@ local function Roomy()
 end
 
 local SIZE_LABEL = { auto = "Size: auto", compact = "Size: small", roomy = "Size: large" }
+local Place   -- below
 
 function H.Layout()
     if not frame then return end
@@ -632,20 +678,38 @@ function H.Layout()
     H.MarkGo()
     for _, layout in ipairs(layouts) do ns.Try("layout", layout, M) end
     if sizeButton then sizeButton:SetLabel(SIZE_LABEL[ns.db.houseSize] or SIZE_LABEL.auto) end
-    if hintText then
-        hintText:SetText(H.PadUI() and "A place a point   Y green button   LB RB next tree   B close" or "Click: place a point   Right-click: put it back")
-    end
+    H.Hint(H.PadUI() and H.GoTarget())
+    -- A new scale: put it back where it was saved, in the screen's units.
+    Place()
 end
 function H.OnLayout(fn) layouts[#layouts + 1] = fn end
 function H.IsRoomy() return H.M ~= COMPACT end
 function H.Frame() return frame end
 function H.Current() return frame and frame:IsShown() and (H.picking and "builds" or "plan") or nil end
 
-local function Place()
+local function Scale()
+    local ok, scale = pcall(frame.GetScale, frame)
+    if not ok or type(scale) ~= "number" or scale <= 0 then return 1 end
+    return scale
+end
+
+-- Where the window was left is kept in the screen's units (the window's
+-- own x and y times its scale), so it stays put when Size changes the scale.
+function Place()
     frame:ClearAllPoints()
     local saved = ns.db.housePoint
-    if type(saved) == "table" and saved[1] then
-        frame:SetPoint(saved[1], UIParent, saved[2], saved[3], saved[4])
+    if type(saved) == "table" and type(saved[1]) == "string" then
+        local scale = Scale()
+        local relative = type(saved[2]) == "string" and saved[2] or saved[1]
+        local x, y = tonumber(saved[3]) or 0, tonumber(saved[4]) or 0
+        if not saved.screen then
+            -- Kept before 1.8.0 in the window's own units: put back as it
+            -- was, and kept in the screen's units from now on.
+            frame:SetPoint(saved[1], UIParent, relative, x, y)
+            ns.db.housePoint = { saved[1], relative, x * scale, y * scale, screen = true }
+            return
+        end
+        frame:SetPoint(saved[1], UIParent, relative, x / scale, y / scale)
     elseif H.PadUI() then
         frame:SetPoint("TOP", 0, -16)
     else
@@ -725,7 +789,10 @@ local function Create()
     header:SetScript("OnDragStop", function()
         frame:StopMovingOrSizing()
         local point, _, relativePoint, x, y = frame:GetPoint()
-        if point then ns.db.housePoint = { point, relativePoint, x, y } end
+        if point and type(x) == "number" and type(y) == "number" then
+            local scale = Scale()
+            ns.db.housePoint = { point, relativePoint or point, x * scale, y * scale, screen = true }
+        end
     end)
     ns.Fill(header, 0.16, 0.12, 0.08, 1)
     local title = H.Text(header, "GameFontNormalLarge")
@@ -778,6 +845,7 @@ local function Create()
     footer:SetPoint("LEFT", 12, 0)
     footer:SetPoint("RIGHT", hintText, "LEFT", -12, 0)
     footer:SetWordWrap(false)
+    H.foot, H.footer, H.hintText = foot, footer, hintText
 
     -- LB and RB press these; they are never on screen.
     for name, by in pairs({ TalentMateHousePrev = -1, TalentMateHouseNext = 1 }) do
@@ -915,8 +983,7 @@ local function Create()
         if H.find then H.find:SetText(""); H.find:ClearFocus() end
         ns.Try("put back", H.PutBackUnlearned)
     end)
-    Place()
-    H.Layout()
+    H.Layout()   -- sets the scale, then places it
 end
 
 -- Whether this window should be the one showing. Without the game's talent

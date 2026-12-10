@@ -58,7 +58,7 @@ function ns.WatchRespec(event)
     ns.char.respec = { level = level, points = points }
     local build = ns.ChosenBuild()
     if build then
-        ns.Print(("Your talents were reset: %d point%s to spend at level %d. Starting %s over from its first point; the order is open (/tmate).")
+        ns.Print(("Your talents were reset: %d point%s to spend at level %d. Starting %s over from its first point; your build's order is in /tmate.")
             :format(points, points == 1 and "" or "s", level, build.name))
     else
         ns.Print(("Your talents were reset: %d point%s to spend at level %d. Pick a talent tree and TalentMate sets out where they go.")

@@ -396,8 +396,15 @@ local function Create()
     window:SetMovable(true)
     window:RegisterForDrag("LeftButton")
     window:SetScript("OnDragStart", function(self) self:StartMoving() end)
-    window:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
-    window:SetPoint("RIGHT", UIParent, "RIGHT", -60, 40)
+    window:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        -- Remembered for next time ({ point, relativePoint, x, y }).
+        local point, _, relativePoint, x, y = self:GetPoint()
+        if point and type(x) == "number" and type(y) == "number" then
+            ns.db.windowPoint = { point, relativePoint or point, x, y }
+        end
+    end)
+    ns.PlaceWindow()
     window:SetWidth(WIDTH)
     Fill(window, 0.05, 0.05, 0.06, 0.97)
     for _, side in ipairs({ { "TOPLEFT", "TOPRIGHT", true }, { "BOTTOMLEFT", "BOTTOMRIGHT", true },
@@ -503,6 +510,24 @@ local function Create()
     window:SetScript("OnShow", function() ns.RefreshWindow() end)
     window:SetScript("OnHide", function() autoOpened, picking = false, false end)
     window:Hide()
+    -- The controller: B closes it, the D-pad moves over its buttons. Not
+    -- when it opened by itself beside the game's talent window: the cursor
+    -- stays in the game's window, where the points are spent.
+    window.padWait = function() return autoOpened end
+    if ns.DPad then ns.DPad.Window(window) end
+end
+
+-- Where it was left last time, else beside the game's talent window.
+function ns.PlaceWindow()
+    if not window then return end
+    window:ClearAllPoints()
+    local saved = ns.db and ns.db.windowPoint
+    if type(saved) == "table" and type(saved[1]) == "string" then
+        window:SetPoint(saved[1], UIParent, type(saved[2]) == "string" and saved[2] or saved[1],
+            tonumber(saved[3]) or 0, tonumber(saved[4]) or 0)
+    else
+        window:SetPoint("RIGHT", UIParent, "RIGHT", -60, 40)
+    end
 end
 
 function ns.ShowWindow(auto)

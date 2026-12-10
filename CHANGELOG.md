@@ -1,5 +1,14 @@
 # TalentMate
 
+## 1.8.0
+
+- **The small window works with a controller.** Opened with /tmate or the minimap button, the D-pad moves over its buttons and B closes it. When it opens by itself beside the game's talent window, the cursor stays in the game's window, where you spend the points.
+- **The small window opens where you last dragged it.**
+- **Copy to TalentMate with a controller:** while you look at the talents of a player of your class, Y presses it (the button then says "Y: Copy to TalentMate"). Its tooltip says so, and that /tmate copy does the same.
+- **The big window stays where you put it when you change Size.** Its place is now kept the same on screen whatever its size. A place saved before is kept.
+- **Clearer words:** the hint at the bottom says what Y presses now ("Y: Learn", "Y: Place the next point"), and after a talent reset chat says "your build's order is in /tmate".
+- **Long messages at the bottom of the window are no longer cut off:** the button hints step aside while one shows.
+
 ## 1.7.1
 
 - **Change build no longer drops your build.** In the small window and with **/tmate build**, it now opens the builds list and you keep following your build until you press **Choose** on another, the same as the big window. **Keep my build** (or B in the big window) goes back to it.

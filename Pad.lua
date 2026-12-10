@@ -273,6 +273,9 @@ function Pad.Window(window)
     local state = windows[window]
     local function Attach()
         if state.on or not window:IsShown() or Fighting() or not PadUI() then return end
+        -- A window can ask to be left out this time (TalentMate's small one,
+        -- opened by itself beside the game's own window).
+        if window.padWait and window.padWait() then return end
         local manager = Manager()
         if not (manager and manager.FrameShown and manager.FrameHidden) then return end
         state.on = pcall(manager.FrameShown, manager, window)

@@ -450,7 +450,7 @@ function H.Answered(good)
     H.Learned(good, words)
 end
 function H.Learned(good, words)
-    H.Say(good and ("Learned %s."):format(words) or "Not learned: something stopped it. Your points are still placed; stand still and press Learn again.", not good)
+    H.Say(good and ("Learned %s."):format(words) or "Not learned. Your points are still placed: stand still, then press Learn again.", not good)
 end
 
 -- Closed with points placed but not learned: they go back, and it says so.

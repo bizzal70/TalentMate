@@ -1,5 +1,10 @@
 # TalentMate
 
+## 1.8.1
+
+- **Lighter in the background, smoother on a handheld:** TalentMate used to look at the game's talent window from three separate places, all the time. Now one look does it for all three, and only once the game has loaded that window (the first time you open your spellbook or talents in a session). Until then it looks at nothing. While the game's window is shut it looks twice a second instead of ten times; opening it is still caught at once, so it never flashes up.
+- Edit Mode is now only checked while TalentMate's window is open (that's the only time it matters).
+
 ## 1.8.0
 
 - **The small window works with a controller.** Opened with /tmate or the minimap button, the D-pad moves over its buttons and B closes it. When it opens by itself beside the game's talent window, the cursor stays in the game's window, where you spend the points.

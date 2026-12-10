@@ -10,6 +10,8 @@ TREES = { "Arcane", "Fire", "Frost" }
 TALENTS = { Arcane = {}, Fire = {}, Frost = {} }
 
 local ns = LoadAddon(ADDON_DIR, "TalentMate")
+-- 1.8.1: nothing watches the game's talent window until the game loads it.
+check(ns.gameWatch and not ns.gameWatch:IsShown(), "before the game's talent window is loaded, nothing watches it")
 -- Every talent the Mage builds name, at rank 0, in the tree each build says.
 for _, build in ipairs(ns.BUILDS.MAGE) do
     for _, point in ipairs(build.points) do
@@ -164,6 +166,8 @@ window:Hide()
 PlayerSpellsFrame = CreateFrame("Frame")
 PlayerSpellsFrame.TalentsFrame = CreateFrame("Frame")
 PlayerSpellsFrame.SpellBookFrame = CreateFrame("Frame")
+Fire("ADDON_LOADED", "SomeOtherAddon")
+check(ns.gameWatch:IsShown(), "once the game has loaded it, the one watcher starts")
 -- The spellbook (or professions) tab: TalentMate stays shut.
 PlayerSpellsFrame.TalentsFrame:Hide()
 PlayerSpellsFrame:Show()
@@ -189,6 +193,14 @@ for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame
 PlayerSpellsFrame:Hide()
 for _, frame in ipairs(Frames()) do if frame.__scripts.OnUpdate then pcall(frame.__scripts.OnUpdate, frame, 1) end end
 check(window:IsShown(), "but one you opened yourself stays open")
+-- The one watcher alone does it (no other frame looks at the game's window).
+window:Hide()
+PlayerSpellsFrame:Show()
+ns.gameWatch.__scripts.OnUpdate(ns.gameWatch, 1)
+check(window:IsShown(), "the one shared watcher opens TalentMate with the game's talent window")
+PlayerSpellsFrame:Hide()
+ns.gameWatch.__scripts.OnUpdate(ns.gameWatch, 1)
+check(not window:IsShown(), "and closes it with it")
 
 -- A respec: TalentMate notices, starts the build over for this level's
 -- points, says so, and lays out every point to spend in order.

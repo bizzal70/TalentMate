@@ -516,4 +516,28 @@ do
     InputUtil = nil
 end
 
+-- 1.8.1: Edit Mode is looked at by the window itself while it shows, not
+-- by a watcher that runs all the time.
+do
+    H.Open()
+    local f = H.Frame()
+    local refreshed = 0
+    local Refresh = H.Refresh
+    H.Refresh = function(...) refreshed = refreshed + 1; return Refresh(...) end
+    EditModeManagerFrame = CreateFrame("Frame"); EditModeManagerFrame:Hide()
+    H.dirty = false
+    f.__scripts.OnUpdate(f, 1)
+    local before = refreshed
+    EditModeManagerFrame:Show()
+    f.__scripts.OnUpdate(f, 1)
+    check(refreshed == before + 1, "Edit Mode opening redraws the open window (its buttons grey out)")
+    f.__scripts.OnUpdate(f, 1)
+    check(refreshed == before + 1, "and only once")
+    EditModeManagerFrame:Hide()
+    f.__scripts.OnUpdate(f, 1)
+    check(refreshed == before + 2, "closing it redraws it again")
+    H.Refresh, EditModeManagerFrame = Refresh, nil
+    H.Close()
+end
+
 check(#(TalentMateDB.errorLog or {}) == 0, "no errors: " .. tostring(TalentMateDB.errorLog and TalentMateDB.errorLog[1] and (TalentMateDB.errorLog[1].text or TalentMateDB.errorLog[1].message or TalentMateDB.errorLog[1][1])))

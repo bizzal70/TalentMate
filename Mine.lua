@@ -505,14 +505,15 @@ function ns.WatchInspect(elapsed)
     if b:GetText() ~= label then b:SetText(label) end
 end
 
-local watch = CreateFrame("Frame")
+-- Ten times a second, by the one watcher of the game's window (Talents.lua),
+-- which only runs once that window has been loaded (another player's
+-- talents show in it too).
 local sinceInspect = 0
-watch:SetScript("OnUpdate", function(_, elapsed)
+ns.WatchGameWindow("WatchInspect", function(elapsed)
     if not ns.db then return end
     sinceInspect = sinceInspect + (elapsed or 0)
     if sinceInspect < 0.1 then return end
     local passed = sinceInspect
     sinceInspect = 0
-    local ok, problem = pcall(ns.WatchInspect, passed)
-    if not ok and ns.LogError then pcall(ns.LogError, "WatchInspect", problem, debugstack and debugstack(2) or "") end
+    ns.WatchInspect(passed)
 end)

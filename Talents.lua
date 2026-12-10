@@ -148,3 +148,53 @@ function ns.ReadTalents(configID)
     end
     return talents
 end
+
+----------------------------------------------------------------------------
+-- Watching the game's talent window
+----------------------------------------------------------------------------
+
+-- Three parts of TalentMate follow the game's talent window: opening beside
+-- it (Core), the big window over it (House) and the Copy button on another
+-- player's talents (Mine). The game sends no event as that window opens,
+-- and nothing is attached to its frames (gamepad mode blocks addons that
+-- do), so it has to be looked at. One watcher does it for all three (each
+-- keeps its own pace), and only once the game has loaded that window: it is
+-- loaded the first time the spellbook or talents are opened (ADDON_LOADED),
+-- so until then nothing is watched at all.
+local watchers = {}
+local gameWatch = CreateFrame("Frame")
+gameWatch:Hide()
+gameWatch:SetScript("OnUpdate", function(_, elapsed)
+    for i = 1, #watchers do
+        local entry = watchers[i]
+        -- Plain pcall (ns.Try makes a table each call, and this runs every frame).
+        local ok, problem = pcall(entry.fn, elapsed)
+        if not ok and ns.LogError then pcall(ns.LogError, entry.name, problem, debugstack and debugstack(2) or "") end
+    end
+end)
+ns.gameWatch = gameWatch
+
+-- fn(elapsed) runs every frame while the game's talent window is loaded.
+function ns.WatchGameWindow(name, fn)
+    watchers[#watchers + 1] = { name = name, fn = fn }
+end
+
+-- Forever's spells window, or an older talent window if this client has one.
+local GAME_WINDOWS = { "PlayerSpellsFrame", "ClassTalentFrame", "PlayerTalentFrame", "TalentFrame" }
+function ns.GameWindowLoaded()
+    for _, name in ipairs(GAME_WINDOWS) do
+        if type(_G[name]) == "table" then return true end
+    end
+    return false
+end
+
+local loadWatch = CreateFrame("Frame")
+local function StartIfLoaded()
+    if not ns.GameWindowLoaded() then return end
+    gameWatch:Show()
+    loadWatch:UnregisterAllEvents()
+end
+loadWatch:RegisterEvent("ADDON_LOADED")
+loadWatch:SetScript("OnEvent", StartIfLoaded)
+-- Loaded before TalentMate (another addon asked for it first).
+StartIfLoaded()

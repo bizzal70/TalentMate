@@ -972,7 +972,21 @@ local function Create()
     body:SetPoint("BOTTOMRIGHT", -H.PAD, H.FOOT + 4)
     ns.Try("build trees", H.BuildTrees, body)
     ns.Try("build plan", H.BuildPlan, body)
-    frame:SetScript("OnUpdate", function()
+    -- Edit Mode opened or closed: the buttons grey out or come back. Only
+    -- matters while this window shows, so it is looked at from here (ten
+    -- times a second), not by a watcher that runs all the time.
+    local editShown, sinceEdit = nil, 1
+    frame:SetScript("OnUpdate", function(_, elapsed)
+        sinceEdit = sinceEdit + (elapsed or 0)
+        if sinceEdit >= 0.1 then
+            sinceEdit = 0
+            local edit = _G.EditModeManagerFrame
+            local shown = edit and edit:IsShown() and true or false
+            if shown ~= editShown then
+                if editShown ~= nil then H.dirty = true end
+                editShown = shown
+            end
+        end
         if not H.dirty then return end
         H.dirty = false
         ns.Try("refresh", H.Refresh)
@@ -1120,26 +1134,22 @@ function H.WatchGame()
     end
 end
 
-local watch = CreateFrame("Frame")
-local editShown, lastGameShown, sinceWatch = false, nil, 0
+local lastGameShown, sinceWatch = nil, 0
 -- At once when the game's window opens, closes or turns to the talents (before it is drawn, so
--- it never flashes up); otherwise ten times a second is plenty.
-local WATCH_EVERY = 0.1
-watch:SetScript("OnUpdate", function(_, elapsed)
+-- it never flashes up); otherwise ten times a second while it shows, and
+-- twice a second while it is shut (only settings can change then). Run by
+-- the one watcher of the game's window (Talents.lua), only once it is loaded.
+local WATCH_SHOWN, WATCH_SHUT = 0.1, 0.5
+ns.WatchGameWindow("WatchGame", function(elapsed)
     if not ns.db then return end
     local game = _G.PlayerSpellsFrame
-    -- Shown, and on which page: switching to the talents counts as opening.
-    local gameShown = game and game:IsShown() and (game.TalentsFrame and game.TalentsFrame:IsShown() and 2 or 1) or 0
-    sinceWatch = sinceWatch + (elapsed or 0)
-    if gameShown == lastGameShown and sinceWatch < WATCH_EVERY then return end
-    lastGameShown, sinceWatch = gameShown, 0
-    -- Edit Mode opened or closed: the buttons grey out or come back.
-    local edit = _G.EditModeManagerFrame
-    local shown = edit and edit:IsShown() and true or false
-    if shown ~= editShown then editShown = shown; H.dirty = true end
     if not game then return end
-    local ok, problem = pcall(H.WatchGame)
-    if not ok and ns.LogError then pcall(ns.LogError, "WatchGame", problem, debugstack and debugstack(2) or "") end
+    -- Shown, and on which page: switching to the talents counts as opening.
+    local gameShown = game:IsShown() and (game.TalentsFrame and game.TalentsFrame:IsShown() and 2 or 1) or 0
+    sinceWatch = sinceWatch + (elapsed or 0)
+    if gameShown == lastGameShown and sinceWatch < (gameShown > 0 and WATCH_SHOWN or WATCH_SHUT) then return end
+    lastGameShown, sinceWatch = gameShown, 0
+    H.WatchGame()
 end)
 
 -- The rest of the addon opens "the window": this one, or the small one.

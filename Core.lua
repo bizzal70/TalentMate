@@ -250,9 +250,10 @@ function ns.FramesReport()
         .. ". Talents showing: " .. tostring(ns.TalentFrameShown()) .. ".")
 end
 
-local watcher = CreateFrame("Frame")
+-- Four times a second, by the one watcher of the game's window (Talents.lua),
+-- which only runs once that window has been loaded.
 local wasShown, sinceCheck = false, 0
-watcher:SetScript("OnUpdate", function(_, elapsed)
+ns.WatchGameWindow("WatchTalentFrame", function(elapsed)
     sinceCheck = sinceCheck + (elapsed or 0)
     if sinceCheck < 0.25 or not ns.db then return end
     sinceCheck = 0

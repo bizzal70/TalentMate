@@ -541,3 +541,25 @@ do
 end
 
 check(#(TalentMateDB.errorLog or {}) == 0, "no errors: " .. tostring(TalentMateDB.errorLog and TalentMateDB.errorLog[1] and (TalentMateDB.errorLog[1].text or TalentMateDB.errorLog[1].message or TalentMateDB.errorLog[1][1])))
+
+-- 1.8.4: the talent's name stays on its tooltip (the game rebuilt the
+-- tooltip from its own text, which starts at "Passive").
+do
+    local savedInfo, appended = C_TooltipInfo, false
+    local lines = {}
+    local savedText, savedLine, savedAppend = rawget(GameTooltip, "SetText"), rawget(GameTooltip, "AddLine"), rawget(GameTooltip, "AppendInfo")
+    rawset(GameTooltip, "SetText", function(_, text) lines = { text } end)
+    rawset(GameTooltip, "AddLine", function(_, text) lines[#lines + 1] = text end)
+    rawset(GameTooltip, "AppendInfo", function() appended = true end)
+    C_TooltipInfo = { GetTraitEntry = function() return { dataInstanceID = 7, lines = { { leftText = "Passive" }, { leftText = "Does a thing." } } } end }
+    local button
+    for _, frame in ipairs(FRAMES or {}) do if rawget(frame, "node") and frame.__scripts and frame.__scripts.OnEnter then button = frame; break end end
+    if button then
+        button.__scripts.OnEnter(button)
+        check(lines[1] == button.node.name and lines[2] == "Passive" and not appended, "the name, then the game's words: " .. table.concat(lines, " / "))
+    else
+        error("no talent button found to test")
+    end
+    C_TooltipInfo = savedInfo
+    rawset(GameTooltip, "SetText", savedText); rawset(GameTooltip, "AddLine", savedLine); rawset(GameTooltip, "AppendInfo", savedAppend)
+end

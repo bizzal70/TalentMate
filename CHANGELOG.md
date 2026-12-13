@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.8.4
+
+- A talent's tooltip keeps the talent's name and your build's notes. The game rewrote the tooltip a moment after it opened, leaving it starting at "Passive".
+
 ## 1.8.3
 
 - The minimap button's tooltip goes away when you press the button, so it no longer covers the window it opens (seen with a controller).

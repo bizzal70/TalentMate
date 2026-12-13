@@ -45,16 +45,39 @@ local function ReadWanted(build, talents, advice)
     nextKey = advice.next and ns.Plain(advice.next.talent)
 end
 
+-- The game's words for a talent's rank, added as plain lines. (Its own
+-- AppendInfo rebuilds the whole tooltip when the spell's text loads, and
+-- everything we wrote, the name first of all, was gone.)
+local told = {}              -- the data behind the tooltip up now
+local function AddTalentText(tip, entryID, rank)
+    if not (entryID and C_TooltipInfo and C_TooltipInfo.GetTraitEntry) then return end
+    local ok, data = pcall(C_TooltipInfo.GetTraitEntry, entryID, rank)
+    if not ok or type(data) ~= "table" then return end
+    if data.dataInstanceID then told[data.dataInstanceID] = true end
+    for _, line in ipairs(type(data.lines) == "table" and data.lines or {}) do
+        local left, right = line.leftText, line.rightText
+        if type(left) == "string" and left ~= "" then
+            local c, d = line.leftColor or {}, line.rightColor or {}
+            if type(right) == "string" and right ~= "" then
+                tip:AddDoubleLine(left, right, c.r or 1, c.g or 1, c.b or 1, d.r or 1, d.g or 1, d.b or 1)
+            else
+                tip:AddLine(left, c.r or 1, c.g or 1, c.b or 1, true)
+            end
+        end
+    end
+end
+
 local function NodeTip(button)
     local node = button.node
+    told = {}
     H.Tip(button, function(tip)
         -- The game's own talent text starts at "Passive": the name goes above it.
         tip:SetText(node.name)
-        if node.entryID and tip.AppendInfo then pcall(tip.AppendInfo, tip, "GetTraitEntry", node.entryID, math.max(1, node.rank)) end
+        AddTalentText(tip, node.entryID, math.max(1, node.rank))
         tip:AddLine(("Rank %d of %d"):format(node.rank, node.max), 1, 0.82, 0.3)
-        if node.rank > 0 and node.rank < node.max and tip.AppendInfo then
+        if node.rank > 0 and node.rank < node.max and node.entryID then
             tip:AddLine("Next rank:", 0.6, 0.9, 0.6)
-            pcall(tip.AppendInfo, tip, "GetTraitEntry", node.entryID, node.rank + 1)
+            AddTalentText(tip, node.entryID, node.rank + 1)
         end
         local want = wanted[ns.Plain(node.name)]
         if want then
@@ -68,6 +91,16 @@ local function NodeTip(button)
         if why then tip:AddLine((locked and "Locked: " or "") .. why, 1, 0.45, 0.4, true) end
     end)
 end
+
+-- The text of a talent looked at for the first time arrives a moment later.
+local textEvents = CreateFrame("Frame")
+pcall(textEvents.RegisterEvent, textEvents, "TOOLTIP_DATA_UPDATE")
+textEvents:SetScript("OnEvent", function(_, _, id)
+    if not (id and told[id] and GameTooltip:IsShown()) then return end
+    for _, button in ipairs(nodeButtons) do
+        if button:IsShown() and GameTooltip:IsOwned(button) then ns.Try("talent tip", NodeTip, button); return end
+    end
+end)
 
 local function Border(button)
     local edges = {}

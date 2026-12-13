@@ -21,6 +21,7 @@ local function Stub()
         elseif k:match("^Create") or k == "GetCanvas" then f = function() local c = Stub(); frames[#frames + 1] = c; return c end
         elseif k == "GetSize" then f = function() return 1000, 667 end
         elseif k == "GetWidth" then f = function() return 140 end
+        elseif k == "GetRight" or k == "GetTop" then f = function() return 800 end
         elseif k == "GetHeight" then f = function() return 140 end
         elseif k == "GetEffectiveScale" or k == "GetScale" then f = function() return 1 end
         elseif k == "GetCenter" then f = function() return 100, 100 end
@@ -45,6 +46,7 @@ local function Stub()
     end })
 end
 
+FRAMES = frames
 function CreateFrame(_, name) local f = Stub(); frames[#frames + 1] = f; f.__name = name; if name then _G[name] = f end; return f end
 UIParent, Minimap, GameTooltip, GameTooltipTextLeft1, GameTooltipTextLeft2 = Stub(), Stub(), Stub(), Stub(), Stub()
 GameTooltip.__shown = false

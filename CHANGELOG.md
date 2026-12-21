@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.8.5
+
+- Holding B a moment longer no longer counts as two presses: it went back a step, then closed the window.
+
 ## 1.8.4
 
 - A talent's tooltip keeps the talent's name and your build's notes. The game rewrote the tooltip a moment after it opened, leaving it starting at "Passive".

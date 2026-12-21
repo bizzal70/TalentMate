@@ -151,6 +151,8 @@ do
         back.__scripts.PreClick(back, "LeftButton", true)
         if back:GetAttribute("type") == "click" then back:GetAttribute("clickbutton"):Click() end
         back.__scripts.PostClick(back, "LeftButton", true)
+        -- Let go half a second later: not a second press.
+        GetTime_now = GetTime_now + 1
         back.__scripts.PreClick(back, "LeftButton", false)
         back.__scripts.PostClick(back, "LeftButton", false)
         H.WatchGame()

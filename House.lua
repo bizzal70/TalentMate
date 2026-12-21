@@ -878,11 +878,15 @@ local function Create()
     end
     local back = CreateFrame("Button", "TalentMateHouseBack", UIParent, "SecureActionButtonTemplate")
     back:EnableMouse(false)
-    back:RegisterForClicks("AnyDown", "AnyUp")
+    -- The press does it all. The release used to be told apart by time, so
+    -- holding B a moment longer counted as two presses.
+    back:RegisterForClicks("AnyDown")
+    back:SetAttribute("useOnKeyDown", true)
     H.closers = H.closers or {}
     table.insert(H.closers, back)
     local stepping, pressedAt = false, -1
-    back:SetScript("PreClick", function(self)
+    back:SetScript("PreClick", function(self, _, down)
+        if down == false then return end
         local now = GetTime and GetTime() or 0
         if now - pressedAt < 0.25 then return end
         pressedAt = now
@@ -892,8 +896,8 @@ local function Create()
         end
     end)
     local doneAt = -1
-    back:SetScript("PostClick", function()
-        if doneAt == pressedAt then return end
+    back:SetScript("PostClick", function(_, _, down)
+        if down == false or doneAt == pressedAt then return end
         doneAt = pressedAt
         if not frame:IsShown() then return end
         if stepping then

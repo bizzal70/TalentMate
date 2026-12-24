@@ -257,6 +257,10 @@ end
 
 local function Paint()
     local words = (H.find:GetText() or ""):lower():match("^%s*(.-)%s*$")
+    -- "10 more" over every locked talent of a row ran together ("10 more10
+    -- more"): a row's talents all need the same points, so only the row's
+    -- first one says it; the others keep their padlock.
+    local rows = {}
     for _, button in ipairs(nodeButtons) do
         local node = button.node
         if node and button:IsShown() then
@@ -290,12 +294,22 @@ local function Paint()
             elseif lock then
                 button.mark:SetText(lock)
                 button.mark:SetTextColor(0.85, 0.6, 0.45)
+                if lock:find(" more$") then
+                    local full = tree.byID[node.id] or node
+                    local key = tostring(full.tree and full.tree.name or "") .. "|" .. tostring(node.y) .. "|" .. lock
+                    rows[key] = rows[key] or {}
+                    table.insert(rows[key], button)
+                end
             else
                 button.mark:SetText("")
             end
             local dim = words ~= "" and not node.name:lower():find(words, 1, true)
             button:SetAlpha(dim and 0.2 or (lock and 0.85) or (node.rank == 0 and not can and not want and 0.6 or 1))
         end
+    end
+    for _, row in pairs(rows) do
+        table.sort(row, function(a, b) return (tonumber(a.node.x) or 0) < (tonumber(b.node.x) or 0) end)
+        for index = 2, #row do row[index].mark:SetText("") end
     end
 end
 

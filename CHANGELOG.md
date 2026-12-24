@@ -1,5 +1,12 @@
 # TalentMate
 
+## 1.8.6
+
+- **Text no longer runs together with bigger fonts (seen on a handheld):**
+  - A build's top line ("43% of levelers · Most popular · Recommended for you") wraps inside its card. It used to run off the window.
+  - A locked row says what it needs once, over its first talent ("10 more"). The others keep their padlock. It used to read "10 more10 more10 more".
+  - When "Keep my build" and "Show Wowhead's guides" don't fit side by side, Keep my build goes above. They used to overlap.
+
 ## 1.8.5
 
 - Holding B a moment longer no longer counts as two presses: it went back a step, then closed the window.

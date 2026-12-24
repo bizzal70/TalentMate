@@ -54,11 +54,13 @@ local function Card(index)
     card.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     card.label = H.Text(card, "GameFontNormalLarge")
     card.label:SetPoint("TOPLEFT", 50, -8)
-    card.meta = H.Text(card, "GameFontHighlightSmall")
+    -- The share and the green tags can be wider than the card (bigger
+    -- fonts on a handheld), so this line wraps and pushes the words down.
+    card.meta = Wrapped(card, "GameFontHighlightSmall")
     card.meta:SetPoint("TOPLEFT", 50, -28)
+    card.meta:SetWidth(WIDTH - 58)
     card.meta:SetTextColor(0.85, 0.63, 0.40)
     card.words = Wrapped(card, "GameFontHighlightSmall")
-    card.words:SetPoint("TOPLEFT", 8, -46)
     card.words:SetWidth(WIDTH - 16)
     card:SetScript("OnClick", function(self) ns.Try("press " .. self.build.name, H.PickBuild, self.build.id) end)
     cards[index] = card
@@ -86,11 +88,14 @@ local function RefreshPick(tree, talents)
         card.meta:SetText(build.kind == "mine" and ("Your build, copied " .. tostring(build.checked or ""))
             or build.kind == "wowhead" and "Wowhead's leveling guide"
             or ((share and ("%d%% of levelers"):format(math.floor(share + 0.5)) or "Leveling build")
-            .. (share and share == top and "   |cff50d050Most popular|r" or ""))
-            .. (picked == build and "   |cff50d050Recommended for you|r" or ""))
+            .. (share and share == top and "  ·  |cff50d050Most popular|r" or ""))
+            .. (picked == build and "  ·  |cff50d050Recommended for you|r" or ""))
         card.words:SetText((picked == build and ("|cff50d050Recommended: " .. why .. ".|r\n") or "")
             .. (build.summary or "") .. "\n|cffb0aa9c" .. ns.SourcesText(build) .. "|r")
-        local height = 46 + Height(card.words, 70) + 6
+        local top = math.max(46, 28 + Height(card.meta, 14) + 4)
+        card.words:ClearAllPoints()
+        card.words:SetPoint("TOPLEFT", 8, -top)
+        local height = top + Height(card.words, 70) + 6
         card:SetSize(WIDTH, height)
         card:ClearAllPoints()
         card:SetPoint("TOPLEFT", 12, y)
@@ -101,6 +106,17 @@ local function RefreshPick(tree, talents)
     pick.title:SetText(#builds > 0 and ("Pick a build to follow: " .. ns.KindName(ns.PickKind())) or "There are no builds for your class yet.")
     pick.other:SetLabel("Show " .. ns.KindName(ns.NextPickKind()))
     pick.keep:SetShown(ns.ChosenBuild(H.group) ~= nil and not (tree and tree.staged))
+    -- The two buttons grow to fit their words; side by side they can meet
+    -- (bigger fonts on a handheld), so then Keep my build goes above.
+    local ok, keepWidth, otherWidth = pcall(function() return pick.keep:GetWidth(), pick.other:GetWidth() end)
+    local stack = pick.keep:IsShown() and ok and type(keepWidth) == "number" and type(otherWidth) == "number"
+        and keepWidth + otherWidth + 8 > WIDTH
+    pick.keep:ClearAllPoints()
+    if stack then
+        pick.keep:SetPoint("BOTTOMRIGHT", pick.other, "TOPRIGHT", 0, 6)
+    else
+        pick.keep:SetPoint("BOTTOMLEFT", 12, 12)
+    end
 end
 
 function H.FirstBuild()

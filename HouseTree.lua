@@ -123,6 +123,7 @@ local function NodeButton(index)
     if button then return button end
     button = CreateFrame("Button", nil, area)
     button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    button.padDoes = "Place a point"   -- the hint line, with a controller
     ns.Fill(button, 0, 0, 0, 1)
     button.icon = button:CreateTexture(nil, "ARTWORK")
     button.icon:SetPoint("TOPLEFT", 2, -2)

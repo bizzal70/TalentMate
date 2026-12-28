@@ -38,6 +38,10 @@ TalentMate follows what you've actually spent: if you took something else, it sa
 | `/tmate button` | Show or hide the minimap button |
 | `/tmate errors` | Any errors TalentMate hit, ready to copy into a bug report |
 
+## Controller
+
+With the game's controller menus on, a line at the bottom of the window says what each button does right now, with pictures that match your controller (Xbox, PlayStation or Nintendo).
+
 ## More from this author
 
 Other small addons for World of Warcraft: Forever, all free:

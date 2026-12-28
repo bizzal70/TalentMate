@@ -428,7 +428,7 @@ do
         InputUtil = { IsGamepadUIEnabled = function() return true end }
         local function Y() local y; for _, keys in pairs(bound) do y = y or keys.PAD4 end; return y end
         ns.WatchInspect(1)
-        check(Y() == "TalentMateCopyGo" and _G.TalentMateCopyButton:GetText() == "Y: Copy to TalentMate",
+        check(Y() == "TalentMateCopyGo" and _G.TalentMateCopyButton:GetText():find("Y Copy to TalentMate", 1, true),
             "inspecting your own class: Y is bound to Copy, and the button says so")
         local before = #ns.MyBuilds("WARLOCK")
         NOW = NOW + 5
@@ -505,7 +505,7 @@ end
 do
     InputUtil = { IsGamepadUIEnabled = function() return true end }
     H.Hint({ label = { GetText = function() return "Learn" end } })
-    check(H.hintText:GetText() == "A: place a point   Y: Learn   LB RB: next tree   B: close", "the hint says what Y presses: " .. H.hintText:GetText())
+    check(H.hintText:GetText() == "LBRB Next tree    Y Learn    B Close", "the hint says what Y presses: " .. H.hintText:GetText())
     H.hintText.GetStringWidth = function() return 300 end
     H.footer.GetStringWidth = function(self) return #(self:GetText() or "") * 7 end
     H.Say("Learned 2 points.")

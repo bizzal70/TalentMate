@@ -414,7 +414,7 @@ local function Button()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("Copy to TalentMate")
         GameTooltip:AddLine("Keeps these talents as a build of your own, with an order the game allows.", 1, 1, 1, true)
-        GameTooltip:AddLine("With a controller: press Y. Or type /tmate copy.", 0.8, 0.8, 0.8, true)
+        GameTooltip:AddLine(ns.PadHints.Fill("With a controller: press {Y}. Or type /tmate copy.", 18), 0.8, 0.8, 0.8, true)
         GameTooltip:Show()
     end)
     button:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
@@ -501,8 +501,8 @@ function ns.WatchInspect(elapsed)
     ySince = 0
     local useY = SameClass(game)
     BindY(useY)
-    local label = (useY and PadUI()) and "Y: Copy to TalentMate" or "Copy to TalentMate"
-    if b:GetText() ~= label then b:SetText(label) end
+    local label = (useY and PadUI()) and ns.PadHints.Fill("{Y} Copy to TalentMate", 20) or "Copy to TalentMate"
+    if b.words ~= label then b.words = label; b:SetText(label) end
 end
 
 -- Ten times a second, by the one watcher of the game's window (Talents.lua),

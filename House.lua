@@ -148,6 +148,7 @@ function H.PadGlyph(button, rank)
         H.glyphFrom = "drawn"
     end
     glyph:Hide()
+    glyph.art, glyph.atlas = art, known and atlas or nil
     button.glyph, button.yRank = glyph, rank or 1
     goButtons[#goButtons + 1] = button
 end
@@ -168,6 +169,11 @@ function H.MarkGo()
     local target = H.PadUI() and H.GoTarget()
     for _, button in ipairs(goButtons) do
         local on = button == target
+        -- The picture follows the controller in use.
+        if on and button.glyph.atlas then
+            local atlas = ns.PadHints.Atlas("Y")
+            if atlas and atlas ~= button.glyph.atlas and pcall(button.glyph.art.SetAtlas, button.glyph.art, atlas) then button.glyph.atlas = atlas end
+        end
         if button.glyphOn ~= on then
             button.glyphOn = on
             button.glyph:SetShown(on)
@@ -531,12 +537,15 @@ function H.Hint(target)
     if not hintText then return end
     local text
     if H.PadUI() then
-        local go = target and target.label and target.label:GetText()
-        text = "A: place a point   " .. (go and go ~= "" and ("Y: " .. go .. "   ") or "") .. "LB RB: next tree   B: close"
+        -- What each button does right now (a talent says "Place a point").
+        local line = frame and ns.PadHints.Line(frame, { front = "{LB}{RB} Next tree", go = target or nil,
+            close = H.picking and ns.ChosenBuild(H.group) and "Back" or "Close" })
+        text = line and ns.PadHints.Fill(line, 24) or ""
     else
         text = "Click: place a point   Right-click: put it back"
     end
-    if hintText:GetText() == text then return end
+    if hintText.words == text then return end
+    hintText.words = text
     hintText:SetText(text)
     H.footFits = nil
     H.FitFooter()
@@ -845,6 +854,7 @@ local function Create()
     footer:SetPoint("LEFT", 12, 0)
     footer:SetPoint("RIGHT", hintText, "LEFT", -12, 0)
     footer:SetWordWrap(false)
+    ns.PadHints.Watch(frame, function() H.Hint(H.PadUI() and H.GoTarget()) end)
     H.foot, H.footer, H.hintText = foot, footer, hintText
 
     -- LB and RB press these; they are never on screen.

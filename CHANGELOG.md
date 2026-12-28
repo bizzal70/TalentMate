@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.9.0
+
+- **With a controller, the hints at the bottom of the window say what each button does right now,** and change as you move. The pictures match your controller: Cross and Circle on PlayStation, A and B on Xbox, Nintendo's own letters.
+- The Copy to TalentMate button shows your controller's own picture for Y.
+- New file: needs a full restart of the game (not just /reload).
+
 ## 1.8.6
 
 - **Text no longer runs together with bigger fonts (seen on a handheld):**

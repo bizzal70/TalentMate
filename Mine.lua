@@ -411,7 +411,7 @@ local function Button()
     button:SetScript("OnClick", function() ns.Try("CopyInspected", ns.CopyInspected) end)
     button:SetScript("OnEnter", function(self)
         if not GameTooltip then return end
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        if not ns.PadHints.Own(self, "ANCHOR_RIGHT") then return end
         GameTooltip:SetText("Copy to TalentMate")
         GameTooltip:AddLine("Keeps these talents as a build of your own, with an order the game allows.", 1, 1, 1, true)
         GameTooltip:AddLine(ns.PadHints.Fill("With a controller: press {Y}. Or type /tmate copy.", 18), 0.8, 0.8, 0.8, true)

@@ -477,12 +477,16 @@ end
 
 -- Beside the window, or over `at` where there is no room.
 function H.Tip(owner, fill, at)
+    -- With a controller: beside the window, by the row, or not until X.
+    local placed = ns.PadHints.Own(owner)
+    if placed == false then return end
     -- Beside the window where there is room (it would cover what it is
     -- about), with the top level with what it is for.
     local right = frame and tonumber(frame:GetRight())
     local scale = frame and (tonumber(frame:GetEffectiveScale()) or 1) / (tonumber(UIParent:GetEffectiveScale()) or 1) or 1
     local top, ownTop = frame and tonumber(frame:GetTop()), tonumber(owner:GetTop())
-    if right and top and ownTop and (tonumber(UIParent:GetWidth()) or 0) - right * scale > 300 then
+    if placed then   -- in its place already
+    elseif right and top and ownTop and (tonumber(UIParent:GetWidth()) or 0) - right * scale > 300 then
         GameTooltip:SetOwner(owner, "ANCHOR_NONE")
         GameTooltip:ClearAllPoints()
         GameTooltip:SetPoint("TOPLEFT", frame, "TOPRIGHT", 6, (ownTop - top) * scale)
@@ -495,6 +499,7 @@ function H.Tip(owner, fill, at)
     end
     pcall(fill, GameTooltip)
     GameTooltip:Show()
+    ns.PadHints.Settle()
 end
 
 -- The line at the bottom: what just happened, or what went wrong.
@@ -854,6 +859,8 @@ local function Create()
     footer:SetPoint("LEFT", 12, 0)
     footer:SetPoint("RIGHT", hintText, "LEFT", -12, 0)
     footer:SetWordWrap(false)
+    -- Reading a talent is what this window is for: its details start on.
+    frame.padTipsOn = true
     ns.PadHints.Watch(frame, function() H.Hint(H.PadUI() and H.GoTarget()) end)
     H.foot, H.footer, H.hintText = foot, footer, hintText
 

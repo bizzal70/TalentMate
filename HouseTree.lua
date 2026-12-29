@@ -415,6 +415,7 @@ local function ButtonFor(test)
     end
 end
 function H.FirstTarget()
+    if H.help and H.helpPage then return H.helpPage.done end
     return H.picking and H.FirstBuild() or ButtonFor(function(node) return nextKey and ns.Plain(node.name) == nextKey end)
         or ButtonFor(function() return true end)
 end

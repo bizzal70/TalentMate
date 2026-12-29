@@ -545,11 +545,11 @@ function H.Hint(target)
     local text
     if H.PadUI() then
         -- What each button does right now (a talent says "Place a point").
-        local line = frame and ns.PadHints.Line(frame, { front = "{LB}{RB} Next tree", go = target or nil,
-            close = H.picking and ns.ChosenBuild(H.group) and "Back" or "Close" })
+        local line = frame and ns.PadHints.Line(frame, { front = not H.help and "{LB}{RB} Next tree" or nil, go = target or nil,
+            close = H.WouldStepBack() and "Back" or "Close" })
         text = line and ns.PadHints.Fill(line, 24) or ""
     else
-        text = "Click: place a point   Right-click: put it back"
+        text = H.help and "" or "Click: place a point   Right-click: put it back"
     end
     if hintText.words == text then return end
     hintText.words = text
@@ -607,7 +607,7 @@ function H.PadAttach()
     end)
     registered = ok
     H.padLog = ok and "registered" or ("failed: " .. tostring(err))
-    H.PadWide(H.sizeButton, H.gameButton, H.closeButton, H.groupButtons[1], H.groupButtons[2], H.useButton)
+    H.PadWide(H.howButton, H.sizeButton, H.gameButton, H.closeButton, H.groupButtons[1], H.groupButtons[2], H.useButton)
     H.PadRefresh(H.FirstTarget())
 end
 
@@ -658,6 +658,7 @@ end
 -- LB and RB: from tree to tree, then the build.
 local section = 1
 local function Step(by)
+    if H.help then return end      -- How to use is up: no trees to go to
     local stops = H.Sections()
     if #stops == 0 then return end
     section = (section - 1 + by) % #stops + 1
@@ -744,6 +745,7 @@ end
 
 -- B, or Back: out of what is open, else away. True: dealt with.
 function H.Back()
+    if H.help then H.ShowHelp(false) return true end
     if H.picking and ns.ChosenBuild(H.group) then
         H.picking = false
         H.Refresh()
@@ -758,9 +760,9 @@ function H.Close()
     if frame then frame:Hide() end
 end
 
--- B steps back rather than closing (out of the builds list, to the plan).
+-- B steps back rather than closing (out of How to use, or the builds list).
 function H.WouldStepBack()
-    return H.picking and ns.ChosenBuild(H.group) and true or false
+    return (H.help or H.picking and ns.ChosenBuild(H.group)) and true or false
 end
 
 -- The game's talent window is open (seen or not).
@@ -857,6 +859,10 @@ local function Create()
     end)
     sizeButton:SetPoint("RIGHT", game, "LEFT", -6, 0)
     H.Tell(sizeButton, "How big the window is", "Auto is larger with a controller. Pick large for a touchscreen.")
+    local how = H.Button(header, "How to use", 96, function() H.ShowHelp(not H.help) end)
+    how:SetPoint("RIGHT", sizeButton, "LEFT", -6, 0)
+    H.Tell(how, "How to use", "One short page: what to do here, step by step.")
+    H.howButton = how
     H.sizeButton, H.gameButton, H.closeButton = sizeButton, game, close
 
     local foot = CreateFrame("Frame", nil, frame)
@@ -1028,6 +1034,7 @@ local function Create()
         GameTooltip:Hide()
         H.PadDetach()
         if H.find then H.find:SetText(""); H.find:ClearFocus() end
+        H.ShowHelp(false)
         ns.Try("put back", H.PutBackUnlearned)
     end)
     H.Layout()   -- sets the scale, then places it
@@ -1049,6 +1056,8 @@ function H.Open()
     H.Layout()
     H.Say("")
     H.Refresh()
+    -- A new player: How to use first, once.
+    if ns.db.howToDue and not Fighting() then H.ShowHelp(true) end
     if C_Timer and C_Timer.After then C_Timer.After(0, function() ns.Try("PadAttach", H.PadAttach) end) end
 end
 

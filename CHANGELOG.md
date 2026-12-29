@@ -1,5 +1,10 @@
 # TalentMate
 
+## 1.12.0
+
+- **New: How to use.** One short page with pictures: picking a build, finding your next talent, placing it and pressing Learn, and what happens when you level up. New players see it once, the first time they open TalentMate. Everyone can open it with **How to use** at the top of the window, or `/tmate how`.
+- New file: needs a full restart of the game (not just /reload).
+
 ## 1.11.0
 
 - **With a controller, nothing covers the talent trees any more.** What a talent does, why it's locked and what your build wants with it now show in a strip along the bottom of the window, as you move: your build on the left, what it does now in the middle, the next rank on the right. No button to press. A text too long for the strip has **X Details**.

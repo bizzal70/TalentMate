@@ -134,6 +134,8 @@ SlashCmdList.TALENTMATE = function(message)
         local advice, build = ns.Now()
         if not build then ns.Print("Pick a build first: type /tmate.") return end
         ns.Print("Next point: " .. ns.NextLine(advice))
+    elseif command == "how" or command == "howto" then
+        ns.HowTo()
     elseif command == "build" then
         -- The builds list; the build you follow stays until you Choose another.
         ns.ChangeBuild()
@@ -272,7 +274,7 @@ frame:RegisterEvent("ADDON_LOADED")
 frame:SetScript("OnEvent", function(self, event, arg)
     if event == "ADDON_LOADED" then
         if arg ~= addonName then return end
-        TalentMateDB = type(TalentMateDB) == "table" and TalentMateDB or {}
+        TalentMateDB = type(TalentMateDB) == "table" and TalentMateDB or { howToDue = true }    -- "How to use", once (HowTo.lua)
         TalentMateDB.debugLog, TalentMateDB.debugState = nil, nil   -- left by the test versions
         TalentMateCharDB = type(TalentMateCharDB) == "table" and TalentMateCharDB or {}
         ns.db, ns.char = TalentMateDB, TalentMateCharDB

@@ -110,6 +110,8 @@ PlayerSpellsFrame.inspectUnit, PlayerSpellsFrame.inspectString = false, false
 local hidden = 0
 HideUIPanel = function(f) hidden = hidden + 1; f.__shown = false end
 local function Unseen() return PlayerSpellsFrame.alpha == 0 and PlayerSpellsFrame.scale < 0.01 end
+check(ns.db.howToDue == true, "how to use: due for a new install")
+ns.db.howToDue = nil      -- tested below
 Fire("ADDON_LOADED", "Blizzard_PlayerSpells")
 check(Unseen(), "the game's window waits unseen, never a flash of it")
 PlayerSpellsFrame.__shown, PlayerSpellsFrame.SpellBookFrame.__shown = true, true
@@ -172,6 +174,27 @@ do
     ns.ChosenBuild = chosen
     PressB()
     check(not H.Frame():IsShown() and not PlayerSpellsFrame:IsShown(), "and then closes both")
+    -- "How to use": a page of this window, first and once for a new player.
+    ns.db.howToDue = true
+    PressN()
+    check(H.Frame():IsShown() and H.help and H.helpPage:IsShown() and not H.body:IsShown() and not ns.db.howToDue, "how to use: first, in place of the trees")
+    check(#ns.HowToSteps() == 5 and H.FirstTarget() == H.helpPage.done and H.WouldStepBack(), "how to use: five steps, the cursor on Got it")
+    PressB()
+    check(H.Frame():IsShown() and PlayerSpellsFrame:IsShown() and not H.help and H.body:IsShown() and not H.helpPage:IsShown(), "how to use: B goes back to the trees, both windows stay open")
+    H.howButton.__scripts.OnClick(H.howButton)
+    check(H.help, "how to use: its button brings it back")
+    H.helpPage.done.__scripts.OnClick(H.helpPage.done)
+    check(not H.help and H.body:IsShown(), "how to use: Got it goes back too")
+    SlashCmdList.TALENTMATE("how")
+    check(H.help and H.Frame():IsShown(), "how to use: /tmate how")
+    PressN()
+    H.Frame().__scripts.OnHide(H.Frame())      -- the game says so when a window closes
+    PressN()
+    check(H.Frame():IsShown() and not H.help and H.body:IsShown(), "how to use: closed on it, the window opens on the trees again")
+    ns.db.levelUpTell, ns.db.toast = false, false
+    check(#ns.HowToSteps() == 4, "how to use: nothing about leveling up when both are switched off")
+    ns.db.levelUpTell, ns.db.toast = true, true
+    PressB()
     H.Open()
     PressB()
     check(not H.Frame():IsShown() and not PlayerSpellsFrame:IsShown(), "opened by /tmate: B closes it")

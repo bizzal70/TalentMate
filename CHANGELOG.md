@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.12.1
+
+- **Fixed: with a controller connected, the chat box could lose the keyboard while you were typing,** and your next keys opened windows instead. The check that frees a stuck controller now waits until you are done typing.
+
 ## 1.12.0
 
 - **New: How to use.** One short page with pictures: picking a build, finding your next talent, placing it and pressing Learn, and what happens when you level up. New players see it once, the first time they open TalentMate. Everyone can open it with **How to use** at the top of the window, or `/tmate how`.

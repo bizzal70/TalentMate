@@ -66,6 +66,24 @@ check(Hints.Fill("{A} Buy") == "A Buy", "a picture this game doesn't have: the n
 art = true
 ns = {}; assert(loadfile(ADDON_DIR .. "/PadHints.lua"))("Test", ns); Hints = ns.PadHints
 
+-- The game's controller menus off: its pictures are the plain ones, whatever
+-- the controller. The controller itself says which it is.
+do
+    local label
+    C_GamePad = { GetActiveDeviceID = function() return 1 end, GetDeviceMappedState = function() return label and { labelStyle = label } or nil end }
+    label = "Shapes"
+    check(Hints.Style() == "ps" and Hints.Fill("{B} closes, {LB}", 20) == "Circle closes, L1", "menus off, PlayStation: Circle, not a picture of B")
+    label = "Reverse"
+    check(Hints.Fill("{B} closes", 20) == "A closes", "menus off, Nintendo: the letter on that button")
+    label = "Letters"
+    check(Hints.Fill("{B}", 20):find("buttonb", 1, true), "menus off, Xbox: the picture as before")
+    label = nil
+    check(Hints.Style() == "xbox", "no controller: Xbox names")
+    C_GamePad.GetDeviceMappedState = function() error("no") end
+    check(Hints.Style() == "xbox", "and a surprise from the game is no error")
+    C_GamePad = nil
+end
+
 -- What the buttons do now.
 local window, other = Frame("Frame"), Frame("Frame")
 local inner = Frame("Frame", window)
@@ -76,7 +94,7 @@ buy.label = Frame("FontString"); buy.label.text = "|cffffffffBuy now|r"
 close.label = Frame("FontString"); close.label.text = "x"
 check(Hints.Line(window) == "{B} Close", "before the cursor is anywhere, only B")
 current = buy
-check(Hints.Line(window) == "{A} Buy now    {B} Close", "on a button, A says that button's words, without colour codes")
+check(Hints.Line(window) == "{A} Buy now    {B} Close", "on a button, A says that button's words, without color codes")
 current = row
 check(Hints.Line(window, { go = buy }) == "{A} Choose    {Y} Buy now    {B} Close", "on a row, A chooses; Y says what the green button does")
 current = buy
@@ -96,9 +114,9 @@ row.padDoes = nil; row.text = "A very long name of an item that would fill the b
 check(Hints.Line(window):find("{A} Choose", 1, true) == 1, "words too long for the bar are left out")
 row.text = nil
 buy.disabled = true; current = buy
-check(Hints.Line(window) == "{B} Close", "a greyed-out button isn't offered")
+check(Hints.Line(window) == "{B} Close", "a grayed-out button isn't offered")
 current = row
-check(Hints.Line(window, { go = buy }) == "{A} Choose    {B} Close", "nor is a greyed-out green button")
+check(Hints.Line(window, { go = buy }) == "{A} Choose    {B} Close", "nor is a grayed-out green button")
 current = buy
 buy.disabled = nil
 check(Hints.Line(window, { front = "{LB}{RB} Tabs", back = "{LT}{RT} Bags", close = "Back" }) == "{LB}{RB} Tabs    {A} Buy now    {LT}{RT} Bags    {B} Back", "a window can add hints of its own")
@@ -227,16 +245,50 @@ do
     S.itemLines = function(tip, id) tip:AddLine("For you: Better " .. id) end
     S.Told(b, Item)
     check(Say():find("For you: Better 7", 1, true), "strip: an addon's own lines for an item")
+    local painted
+    S.itemPaint = function(id, text, color) painted = id; return color end
+    S.Told(b, Item)
+    S.itemPaint = nil
+    check(painted == 7 and Say():find("Better 7", 1, true), "strip: an addon may judge a line for somebody else")
+    -- Why it's there: under the name, whatever else doesn't fit.
+    S.Told(b, function(tip) tip:SetItemByID(7); for i = 1, 40 do tip:AddLine("Line " .. i) end tip:First("Why one"); tip:First("Why two") end)
+    
+    check(Say():find("Item 7.-Why one.-Why two.-Cloth"), "strip: in the order given: " .. Say():sub(1, 200))
+    -- A list that looks again every second or so must not make it flicker.
+    S.Told(b, Item)
+    local before, sets = Say(), 0
+    for _, column in ipairs(strip.columns) do
+        local set = column.SetText
+        column.SetText = function(...) sets = sets + 1 return set(...) end
+    end
+    for _ = 1, 5 do S.Told(b, Item) end
+    check(sets == 0 and Say() == before, "flicker: the same words are not written again: " .. sets)
+    loaded = false
+    S.Told(b, Item)
+    watch.scripts.OnUpdate(watch, 0.25)
+    check(sets == 0 and Say() == before, "flicker: half-loaded words don't take the place of whole ones")
+    loaded = true
+    cursor = nil
+    strip.scripts.OnUpdate(strip, 0.02)
+    check(Say() == before, "flicker: the cursor lost for a moment: still there")
+    cursor = b
+    strip.scripts.OnUpdate(strip, 0.02)
+    cursor = a
+    for _ = 1, 8 do strip.scripts.OnUpdate(strip, 0.02) end
+    check(not Say():find("Item 7", 1, true), "flicker: but gone once the cursor really has moved on")
+    cursor = b
+    S.Told(b, Item)
     -- Room beside the window, or no controller.
     S.PadUI = function() return false end
     watch.scripts.OnUpdate(watch, 0.25)
     check(laid == 1 and not strip.shown and not S.Told(b, Item), "strip: the controller put down: gone, tooltips as before")
     S.PadUI = function() return true end
     win.w = 500
-    check(S.StripHeight(win) == 0 and not strip.shown, "strip: room beside the window: the tooltip goes there instead")
-    win.w = 800
     watch.scripts.OnUpdate(watch, 0.25)
-    check(laid == 2 and strip.shown, "strip: moved or made bigger: it comes back")
+    check(laid == 2 and strip.shown and S.StripHeight(win) > 0, "strip: the controller back, with room beside the window: it's there all the same")
+    check(S.Told(b, Item) == false and S.Own(b) == false and opened == 0, "strip: and no tooltip opens by itself; X has it")
+    win.w = 800
+    check(S.StripHeight(win) > 0 and strip.shown, "strip: and without room")
     Restore()
 end
 

@@ -477,6 +477,8 @@ end
 
 -- Beside the window, or over `at` where there is no room.
 function H.Tip(owner, fill, at)
+    -- With a controller: on the strip along the bottom, over nothing.
+    if ns.PadHints.Told(owner, fill) then GameTooltip:Hide(); return end
     -- With a controller: beside the window, by the row, or not until X.
     local placed = ns.PadHints.Own(owner)
     if placed == false then return end
@@ -687,6 +689,15 @@ function H.Layout()
     if ok and type(w) == "number" and type(h) == "number" and w > 0 and h > 0 then
         scale = math.min(scale, w * 0.96 / H.WIDTH, h * 0.94 / M.height)
     end
+    -- With a controller: taller, with a strip that says what the cursor is on.
+    -- The trees and the build keep their height.
+    H.stripHeight = ns.PadHints.StripHeight(frame)
+    if H.stripHeight > 0 then
+        local tall = M.height + H.stripHeight
+        frame:SetSize(H.WIDTH, tall)
+        if ok and type(h) == "number" and h > 0 then scale = math.min(scale, h * 0.94 / tall) end
+    end
+    if H.body then H.body:SetPoint("BOTTOMRIGHT", -H.PAD, H.FOOT + 4 + H.stripHeight) end
     pcall(frame.SetScale, frame, scale)
     for _, button in ipairs(buttons) do button:SetHeight(button.tall and M.button + 10 or M.button) end
     H.MarkGo()
@@ -859,8 +870,8 @@ local function Create()
     footer:SetPoint("LEFT", 12, 0)
     footer:SetPoint("RIGHT", hintText, "LEFT", -12, 0)
     footer:SetWordWrap(false)
-    -- Reading a talent is what this window is for: its details start on.
-    frame.padTipsOn = true
+    -- Reading a talent is what this window is for: always in sight, below.
+    ns.PadHints.Strip(frame, H.FOOT + 4, function() H.Layout() end)
     ns.PadHints.Watch(frame, function() H.Hint(H.PadUI() and H.GoTarget()) end)
     H.foot, H.footer, H.hintText = foot, footer, hintText
 
@@ -991,6 +1002,7 @@ local function Create()
     local body = CreateFrame("Frame", nil, frame)
     body:SetPoint("TOPLEFT", H.PAD, -H.HEAD - H.PAD)
     body:SetPoint("BOTTOMRIGHT", -H.PAD, H.FOOT + 4)
+    H.body = body
     ns.Try("build trees", H.BuildTrees, body)
     ns.Try("build plan", H.BuildPlan, body)
     -- Edit Mode opened or closed: the buttons grey out or come back. Only

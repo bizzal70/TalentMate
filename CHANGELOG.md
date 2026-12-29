@@ -1,5 +1,11 @@
 # TalentMate
 
+## 1.11.0
+
+- **With a controller, nothing covers the talent trees any more.** What a talent does, why it's locked and what your build wants with it now show in a strip along the bottom of the window, as you move: your build on the left, what it does now in the middle, the next rank on the right. No button to press. A text too long for the strip has **X Details**.
+- **Points you've placed but not saved yet say so:** a "+1" (or more) above the talent. Before, only the blue color told you.
+- American spelling throughout.
+
 ## 1.10.2
 
 - **Works with Bizzal's Forever Toolkit 0.10.0:** TalentMate tells the Toolkit's new "What should I do next?" list which talent comes next in your build.
@@ -66,7 +72,7 @@
 
 ## 1.7.0
 
-- **Talents in your build that you can't take yet look locked.** They are greyed, carry a padlock, and say above them what they need: "17 more" (points in that tree), "Lv 25", or "locked" (the talent before it first). Before, they looked as bright as the ones you can take now.
+- **Talents in your build that you can't take yet look locked.** They are grayed, carry a padlock, and say above them what they need: "17 more" (points in that tree), "Lv 25", or "locked" (the talent before it first). Before, they looked as bright as the ones you can take now.
 - Their tooltip starts that line with "Locked:".
 - What you can take now is unchanged: a green border, and "Next" over the build's next point.
 
@@ -102,8 +108,8 @@
 
 ## 1.3.0
 
-- **Edit Mode:** while the game's Edit Mode is open, the place and learn buttons grey out and say "Close Edit Mode first." Changing talents then can upset the game's own windows.
-- **The game's own "can talents be edited" check** is now asked too, and its reason shown beside the greyed buttons (in a fight, Edit Mode, or whatever the game says).
+- **Edit Mode:** while the game's Edit Mode is open, the place and learn buttons gray out and say "Close Edit Mode first." Changing talents then can upset the game's own windows.
+- **The game's own "can talents be edited" check** is now asked too, and its reason shown beside the grayed buttons (in a fight, Edit Mode, or whatever the game says).
 - **A backup of your build choice.** Each character's chosen builds are also kept in TalentMate's account-wide saved data. If a character's own saved data comes back empty (lost in a sync, or a game version that skipped loading it), TalentMate puts the build back at login and says so. A build you put down on purpose stays put down.
 
 ## 1.2.0
@@ -160,7 +166,7 @@
 
 ## 1.0.1
 
-- **Y places the next point** (then Learn once they are all placed, then Use this set), and passes over a greyed-out button. Before, Y went to Learn even when there was nothing to learn, and the game took the press and closed the window.
+- **Y places the next point** (then Learn once they are all placed, then Use this set), and passes over a grayed-out button. Before, Y went to Learn even when there was nothing to learn, and the game took the press and closed the window.
 - **The game's yellow pointer no longer stays on screen** after the window closes, holding the stick and D-pad until the screen was tapped.
 
 ## 1.0.0

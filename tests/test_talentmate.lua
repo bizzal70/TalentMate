@@ -146,7 +146,7 @@ before = #PRINTED
 Fire("PLAYER_LEVEL_UP")
 for _, fn in ipairs(AFTERS) do fn() end
 AFTERS = {}
-check(Said(before):find("New talent point: put it in Improved Frostbolt (rank 3 of 5", 1, true), "levelling up says where the point goes: " .. Said(before))
+check(Said(before):find("New talent point: put it in Improved Frostbolt (rank 3 of 5", 1, true), "leveling up says where the point goes: " .. Said(before))
 local toast = ns.ToastFrame()
 check(toast and toast:IsShown() and toast.title:GetText():find("Improved Frostbolt", 1, true), "and a pop-up shows it: " .. tostring(toast and toast.title:GetText()))
 toast.__scripts.OnUpdate(toast, 20)

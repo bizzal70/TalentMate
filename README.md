@@ -42,7 +42,7 @@ TalentMate follows what you've actually spent: if you took something else, it sa
 
 With the game's controller menus on, a line at the bottom of the window says what each button does right now, with pictures that match your controller (Xbox, PlayStation or Nintendo).
 
-With a controller, tooltips keep off the window: beside it where there is room. Where there isn't, the button hints say **X Details**; X shows the tooltip under or over the row you're on, and X again puts it away.
+With a controller, a strip along the bottom of the window says what the cursor is on: what the talent does, why it's locked, and what your build wants with it. Nothing covers the trees and there is nothing to press. When a text is too long for the strip, the button hints say **X Details**; X shows the whole tooltip, and X again puts it away.
 
 ## More from this author
 
@@ -66,6 +66,6 @@ Other small addons for World of Warcraft: Forever, all free:
 - **[RangeShade](https://www.curseforge.com/wow/addons/rangeshade)** shades action buttons red when your target is out of range, and flashes them when they're ready again.
 - **[CooldownMate](https://www.curseforge.com/wow/addons/cooldownmate)** shows only your abilities on cooldown, in one bar you can drag anywhere, with a countdown, and your missing buffs above it. It works with macros and in fights.
 
-## Licence
+## License
 
 MIT. Source: https://github.com/bizzal70/TalentMate

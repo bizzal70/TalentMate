@@ -54,16 +54,67 @@ local function AddTalentText(tip, entryID, rank)
     local ok, data = pcall(C_TooltipInfo.GetTraitEntry, entryID, rank)
     if not ok or type(data) ~= "table" then return end
     if data.dataInstanceID then told[data.dataInstanceID] = true end
+    -- On the strip the short facts (mana, range, instant) share a line.
+    local facts = {}
+    local function Facts()
+        if facts[1] then tip:AddLine(table.concat(facts, ", "), 1, 1, 1) end
+        facts = {}
+    end
     for _, line in ipairs(type(data.lines) == "table" and data.lines or {}) do
         local left, right = line.leftText, line.rightText
-        if type(left) == "string" and left ~= "" then
+        -- "Passive" says nothing worth a line of the strip.
+        if type(left) == "string" and left ~= "" and not (tip.isStrip == true and left == (SPELL_PASSIVE or "Passive")) then
             local c, d = line.leftColor or {}, line.rightColor or {}
-            if type(right) == "string" and right ~= "" then
+            if type(right) ~= "string" or right == "" then right = nil end
+            if tip.isStrip == true and #left + #(right or "") <= 40 and not left:find("%.$") then
+                facts[#facts + 1] = left
+                facts[#facts + 1] = right
+            elseif right then
+                if tip.isStrip == true then Facts() end
                 tip:AddDoubleLine(left, right, c.r or 1, c.g or 1, c.b or 1, d.r or 1, d.g or 1, d.b or 1)
             else
-                tip:AddLine(left, c.r or 1, c.g or 1, c.b or 1, true)
+                if tip.isStrip == true then Facts() end
+                -- The strip has three columns: a long text goes in by the sentence.
+                local rest = left
+                while tip.isStrip == true and #rest > 160 do
+                    local cut = rest:find("%.%s+%u", 40)
+                    if not cut then break end
+                    tip:AddLine(rest:sub(1, cut), c.r or 1, c.g or 1, c.b or 1, true)
+                    rest = rest:sub(cut + 1):gsub("^%s+", "")
+                end
+                tip:AddLine(rest, c.r or 1, c.g or 1, c.b or 1, true)
             end
         end
+    end
+    if tip.isStrip == true then Facts() end
+end
+
+-- On the strip: the talent and your build, what it does now, and what the
+-- next rank does, a column each.
+local function StripTip(tip, node)
+    local more = node.rank > 0 and node.rank < node.max and node.entryID
+    local want = wanted[ns.Plain(node.name)]
+    local locked = H.Active() and tree and ns.Lock(tree, tree.byID[node.id] or node)
+    tip:SetText(node.name)
+    tip:AddLine(("Rank %d of %d"):format(node.rank, node.max), 1, 0.82, 0.3)
+    -- Not "No points to spend": the panel beside the trees says so.
+    if locked then tip:AddLine("Locked: " .. (ns.WhyNot(tree, tree.byID[node.id] or node) or ""), 1, 0.45, 0.4) end
+    if want then
+        tip:AddLine(("Your build: %d of %d, %s"):format(want.ranks, node.max,
+            want.from == want.to and ("level " .. want.from) or ("levels %d to %d"):format(want.from, want.to)), 0.85, 0.63, 0.40)
+    end
+    local why = want and want.why
+    if why and more then tip:AddLine(why, 0.88, 0.86, 0.8) end
+    tip:Column(2)
+    if more then tip:AddLine("Now:", 0.6, 0.9, 0.6) end
+    AddTalentText(tip, node.entryID, math.max(1, node.rank))
+    tip:Column(3)
+    if more then
+        tip:AddLine("Next rank:", 0.6, 0.9, 0.6)
+        AddTalentText(tip, node.entryID, node.rank + 1)
+    end
+    if why and not more then
+        tip:AddLine("Why your build takes it: " .. why, 0.88, 0.86, 0.8)
     end
 end
 
@@ -71,6 +122,7 @@ local function NodeTip(button)
     local node = button.node
     told = {}
     H.Tip(button, function(tip)
+        if tip.isStrip == true then return StripTip(tip, node) end
         -- The game's own talent text starts at "Passive": the name goes above it.
         tip:SetText(node.name)
         AddTalentText(tip, node.entryID, math.max(1, node.rank))
@@ -96,9 +148,9 @@ end
 local textEvents = CreateFrame("Frame")
 pcall(textEvents.RegisterEvent, textEvents, "TOOLTIP_DATA_UPDATE")
 textEvents:SetScript("OnEvent", function(_, _, id)
-    if not (id and told[id] and GameTooltip:IsShown()) then return end
+    if not (id and told[id]) then return end
     for _, button in ipairs(nodeButtons) do
-        if button:IsShown() and GameTooltip:IsOwned(button) then ns.Try("talent tip", NodeTip, button); return end
+        if button:IsShown() and (ns.PadHints.Telling(button) or (GameTooltip:IsShown() and GameTooltip:IsOwned(button))) then ns.Try("talent tip", NodeTip, button); return end
     end
 end)
 
@@ -156,7 +208,7 @@ local function NodeButton(index)
         else
             ns.Try("press talent", H.PressNode, self.node)
         end
-        if GameTooltip:IsShown() then NodeTip(self) end
+        if GameTooltip:IsShown() or ns.PadHints.Telling(self) then NodeTip(self) end
     end)
     button:SetScript("OnEnter", NodeTip)
     button:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -289,9 +341,14 @@ local function Paint()
             elseif lock then button.label:SetTextColor(0.62, 0.55, 0.48)
             elseif want then button.label:SetTextColor(0.95, 0.68, 0.40)
             else button.label:SetTextColor(0.75, 0.75, 0.75) end
+            -- Points placed but not saved: "+1" as well as the blue.
+            local placed = new > 0 and ("+%d"):format(new) or nil
             if nextKey == ns.Plain(node.name) and not lock then
-                button.mark:SetText("Next")
+                button.mark:SetText(placed and (placed .. " Next") or "Next")
                 button.mark:SetTextColor(0.35, 1, 0.35)
+            elseif placed then
+                button.mark:SetText(placed)
+                button.mark:SetTextColor(0.5, 0.8, 1)
             elseif lock then
                 button.mark:SetText(lock)
                 button.mark:SetTextColor(0.85, 0.6, 0.45)

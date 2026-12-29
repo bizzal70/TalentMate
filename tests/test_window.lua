@@ -251,8 +251,16 @@ check(path[1].lead:find("^Lv 11") and path[#path].late, "a point spent elsewhere
 -- Placing, undoing, learning.
 local function IdOf(name) for id, n in pairs(names) do if n == name then return id end end end
 local first = IdOf(demo.points[1].talent)
+local function MarkOf(id)
+    H.Refresh()
+    for _, frame in ipairs(FRAMES) do
+        local node = rawget(frame, "node")
+        if type(node) == "table" and node.id == id and rawget(frame, "mark") then return frame.mark:GetText() or "" end
+    end
+end
 H.TakeNext(false)
 check(STAGED[first] == 1 and #H.placed == 1 and H.Tree().unspent == 4, "place the next point: " .. names[first])
+check(MarkOf(first):find("^%+1"), "a point placed but not saved says +1, not just in blue: " .. tostring(MarkOf(first)))
 H.PressNode(H.Tree().byID[first])
 check(STAGED[first] == 2 and #H.placed == 2, "pressing a talent places a point")
 H.PutBackNode(H.Tree().byID[first])
@@ -263,6 +271,7 @@ H.UndoLast()
 check(StagedCount() == 4, "undo last")
 H.UndoAll()
 check(StagedCount() == 0 and #H.placed == 0 and rollbacks == 1, "undo all")
+check(not MarkOf(first):find("+", 1, true), "put back: no +1")
 local deep
 for id, node in pairs(NODES) do if node.row > 1 then deep = id end end
 H.PressNode(H.Tree().byID[deep])
@@ -324,10 +333,10 @@ check(#H.Sections() == 4, "LB and RB: three trees and the build")
 check(H.GoTarget() and H.GoTarget().glyph, "a green button carries the controller's Y")
 do
     local target = H.GoTarget()
-    check(target.allowed ~= false, "Y never lands on a greyed-out button")
+    check(target.allowed ~= false, "Y never lands on a grayed-out button")
     local was = target.allowed
     target.allowed = false
-    check(H.GoTarget() ~= target, "a greyed-out button is passed over")
+    check(H.GoTarget() ~= target, "a grayed-out button is passed over")
     target.allowed = was
     -- The game's yellow pointer left up with no window open is put away.
     local hidden = false
@@ -532,7 +541,7 @@ do
     local before = refreshed
     EditModeManagerFrame:Show()
     f.__scripts.OnUpdate(f, 1)
-    check(refreshed == before + 1, "Edit Mode opening redraws the open window (its buttons grey out)")
+    check(refreshed == before + 1, "Edit Mode opening redraws the open window (its buttons gray out)")
     f.__scripts.OnUpdate(f, 1)
     check(refreshed == before + 1, "and only once")
     EditModeManagerFrame:Hide()
@@ -564,4 +573,100 @@ do
     end
     C_TooltipInfo = savedInfo
     rawset(GameTooltip, "SetText", savedText); rawset(GameTooltip, "AddLine", savedLine); rawset(GameTooltip, "AppendInfo", savedAppend)
+end
+
+-- 1.11.0: with a controller, a talent's words are on the strip along the
+-- bottom of the window: nothing over the trees, nothing to press.
+do
+    local H, hints = ns.H, ns.PadHints
+    local frame = H.Frame()
+    local pad, realSize, visible, info, hide, why, lock = hints.PadUI, rawget(frame, "SetSize"), rawget(frame, "IsVisible"), C_TooltipInfo, rawget(GameTooltip, "SetOwner"), ns.WhyNot, ns.Lock
+    local heights, opened = {}, 0
+    rawset(frame, "SetSize", function(_, _, h) heights[#heights + 1] = h end)
+    rawset(frame, "IsVisible", function() return true end)
+    rawset(GameTooltip, "SetOwner", function() opened = opened + 1 end)
+    hints.PadUI = function() return true end
+    H.Layout()
+    check(#heights == 2 and heights[2] - heights[1] == H.stripHeight and H.stripHeight > 90, "strip: the window grows by just the strip, the trees keep their height")
+    local strip = frame.padStrip
+    -- As wide as the real columns: about 50 letters a line, five lines high (counted on a photo of it).
+    for _, column in ipairs(strip.columns) do
+        rawset(column, "GetStringHeight", function(self)
+            local rows = 0
+            for line in ((self.__text or "") .. "\n"):gmatch("(.-)\n") do
+                line = line:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+                rows = rows + math.max(1, math.ceil(#line / 50))
+            end
+            return rows * 14.6
+        end)
+    end
+    local button
+    for _, one in ipairs(FRAMES or {}) do if rawget(one, "node") and one.__scripts and one.__scripts.OnEnter then button = one; break end end
+    local up = rawget(button, "GetParent")
+    rawset(button, "GetParent", function() return frame end)
+    rawset(button, "IsVisible", function() return true end)
+    local function Said() local all = {} for _, c in ipairs(strip.columns) do all[#all + 1] = c.__text or "" end return table.concat(all, "\n") end
+    local text = "Increases the maximum health and Mana of your Imp, Voidwalker, Succubus, Incubus, and Felhunter by 5%, and increases your maximum Mana by 5%."
+    C_TooltipInfo = { GetTraitEntry = function() return { dataInstanceID = 9, lines = { { leftText = "Passive" }, { leftText = text } } } end }
+    ns.WhyNot = function() return "Needs 4 more points in Demonology first." end
+    ns.Lock = function() return true end
+    button.__scripts.OnEnter(button)
+    local said = Said()
+    check(opened == 0 and said:find(button.node.name, 1, true) and said:find("increases your maximum Mana by 5%.", 1, true) and said:find("Rank ", 1, true),
+        "strip: the talent's name, words and rank are there, and no tooltip opens")
+    check(said:find("Locked: Needs 4 more points", 1, true) and strip.columns[1].__text:find("Locked", 1, true), "strip: why it's locked is with the name")
+    check(not said:find("Passive", 1, true) and strip.columns[2].__text:find("Increases the maximum", 1, true), "strip: what it does has the second column to itself, without \"Passive\"")
+    check(hints.DetailsWord(frame) == nil, "strip: all of it is there, so X has nothing to do")
+    -- A rank taken, no points left (seen 28 Dec 2026: "Next rank:" was cut off
+    -- from its text and the reason for it didn't fit).
+    do
+        local node = button.node
+        local rank, max, realWhy, realLock = node.rank, node.max, ns.WhyNot, ns.Lock
+        node.rank, node.max = 1, 5
+        ns.WhyNot = function() return "No points to spend." end
+        ns.Lock = function() return nil end
+        C_TooltipInfo = { GetTraitEntry = function(_, r) return { dataInstanceID = 9, lines = { { leftText = "Passive" },
+            { leftText = ("Increases all damage done by your Imp, Voidwalker, Succubus, Incubus, and Felhunter pets by %d%%."):format(r * 2) } } } end }
+        button.__scripts.OnEnter(button)
+        check(strip.columns[2].__text:find("Now:", 1, true) and strip.columns[2].__text:find("by 2%.", 1, true)
+            and strip.columns[3].__text:find("Next rank:", 1, true) and strip.columns[3].__text:find("by 4%.", 1, true), "strip: now and the next rank, a column each: " .. Said())
+        check(not Said():find("No points to spend", 1, true) and hints.DetailsWord(frame) == nil, "strip: nothing said twice, and all of it fits")
+        node.rank, node.max, ns.WhyNot, ns.Lock = rank, max, realWhy, realLock
+        C_TooltipInfo = { GetTraitEntry = function() return { dataInstanceID = 9, lines = { { leftText = "Passive" }, { leftText = text } } } end }
+    end
+    -- Soul Link, as the game words it (seen 28 Dec 2026: "Why your build takes
+    -- it:" stood there with nothing after it).
+    do
+        local data = C_TooltipInfo
+        ns.WhyNot = function() return "Needs 19 more points in Demonology first." end
+        C_TooltipInfo = { GetTraitEntry = function() return { dataInstanceID = 9, lines = { { leftText = "40 Mana", rightText = "100 yd range" }, { leftText = "Instant" },
+            { leftText = "When active, 30% of all damage taken by the caster is taken by your Imp, Voidwalker, Succubus, Incubus, or Felhunter Demon instead. In addition, both the Demon and the master will inflict 3% more damage. Lasts as long as the Demon is active." } } } end }
+        button.__scripts.OnEnter(button)
+        check(strip.columns[2].__text:find("40 Mana, 100 yd range, Instant", 1, true) and Said():find("as long as the Demon is active.", 1, true), "strip: mana, range and instant share a line")
+        check(Said():find("Why your build takes it: %u") and hints.DetailsWord(frame) == nil, "strip: a long talent with its reason fits too: " .. Said())
+        -- Far too long: a heading doesn't stay behind alone.
+        local row = CreateFrame("Button", nil, frame)
+        rawset(row, "GetParent", function() return frame end); rawset(row, "IsVisible", function() return true end)
+        hints.Told(row, function(tip) tip:SetText("Name"); tip:Column(3); tip:AddLine("A heading:"); tip:AddLine(("many words "):rep(60)) end)
+        check(not Said():find("A heading", 1, true), "strip: no heading with nothing under it")
+        C_TooltipInfo = data
+    end
+    -- A very long one, in sentences over the columns.
+    text = ("Your spells do a good deal more than they did before this one was taken. "):rep(5) .. "The end of it."
+    button.__scripts.OnEnter(button)
+    check(Said():find("The end of it.", 1, true), "strip: a long text goes over the columns to its end")
+    -- Its words arrive a moment later.
+    text = "Late words."
+    for _, one in ipairs(FRAMES or {}) do
+        local on = one.__scripts and one.__scripts.OnEvent
+        if on and one.__events and one.__events.TOOLTIP_DATA_UPDATE then on(one, "TOOLTIP_DATA_UPDATE", 9) end
+    end
+    check(Said():find("Late words.", 1, true), "strip: words the game sends later are written too")
+    heights = {}
+    hints.PadUI = function() return false end
+    H.Layout()
+    check(#heights == 1 and H.stripHeight == 0 and not strip.__shown, "strip: with a mouse the window is as it was")
+    hints.PadUI, C_TooltipInfo, ns.WhyNot, ns.Lock = pad, info, why, lock
+    rawset(frame, "SetSize", realSize); rawset(frame, "IsVisible", visible); rawset(GameTooltip, "SetOwner", hide)
+    rawset(button, "GetParent", up); rawset(button, "IsVisible", nil)
 end

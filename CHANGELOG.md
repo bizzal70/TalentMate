@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.10.2
+
+- **Works with Bizzal's Forever Toolkit 0.10.0:** TalentMate tells the Toolkit's new "What should I do next?" list which talent comes next in your build.
+
 ## 1.10.1
 
 - **Nothing is kept of deleted characters.** The backup of a deleted character's build choice is erased by itself. Your own builds stay.

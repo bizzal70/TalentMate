@@ -382,3 +382,12 @@ function ns.NextLine(advice)
         nextStep.talent, nextStep.rank, nextStep.max and (" of " .. nextStep.max) or "",
         nextStep.tree and (", " .. nextStep.tree) or "", nextStep.why or "")
 end
+
+-- For the Toolkit's "What should I do next?" page: the next talent of the
+-- build you follow, { text, points }; nil without a build or a point to spend.
+function TalentMate_NextStep()
+    local ok, advice = pcall(ns.Now)
+    local step = ok and type(advice) == "table" and advice.next
+    if not step or (tonumber(advice.unspent) or 0) <= 0 then return nil end
+    return { text = ("%s, rank %d"):format(tostring(step.talent), tonumber(step.rank) or 1), points = tonumber(advice.unspent) }
+end

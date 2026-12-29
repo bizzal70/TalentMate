@@ -1,5 +1,10 @@
 # TalentMate
 
+## 1.10.1
+
+- **Nothing is kept of deleted characters.** The backup of a deleted character's build choice is erased by itself. Your own builds stay.
+- New file: needs a full restart of the game (not just /reload).
+
 ## 1.10.0
 
 - **With a controller, tooltips no longer cover the window.** With room beside the window, the tooltip sits there. With no room, as on a handheld, the list stays clear and the line of button hints says **X Details**: X shows the tooltip under or over the row you're on, and keeps showing it as you move. X again puts it away. Here it starts shown, as a talent's text is what you came to read. X keeps its usual job when there is nothing to show.

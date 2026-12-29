@@ -289,6 +289,10 @@ frame:SetScript("OnEvent", function(self, event, arg)
         if ok and restored then
             ns.Print("Your build choice came back from TalentMate's backup copy (this character's saved data was empty).")
         end
+        -- The backup of a deleted character's build choice goes.
+        C_Timer.After(10, function()
+            ns.AskAccount(function() ns.Try("KeepRoster", ns.KeepRoster, ns.db, "backup") end)
+        end)
         C_Timer.After(4, function()
             ns.Settle()
             if not ns.BuildID() and #ns.BuildsFor(ns.Class()) > 0 and not ns.db.welcomed then

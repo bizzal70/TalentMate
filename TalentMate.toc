@@ -3,7 +3,7 @@
 ## Notes: Your talents in one clean window: the three trees, a leveling build for your class from World of Warcraft: Forever community guides, and which talent to take next, and why. Type /tmate.
 ## Author: bizzal70
 ## Category: Bizzal's Forever Toolkit
-## Version: 1.12.2
+## Version: 1.12.3
 ## SavedVariables: TalentMateDB
 ## SavedVariablesPerCharacter: TalentMateCharDB
 ## IconTexture: Interface\Icons\INV_Misc_Book_09

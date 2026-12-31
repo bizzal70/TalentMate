@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.12.3
+
+- **Fixed: the controller's yellow arrow could float outside the window** when a list was scrolled with the mouse wheel or the scroll bar. The cursor now moves along to the nearest line you can see.
+
 ## 1.12.2
 
 - **Easier to find in the game's addon list:** it now sits under one heading with the other addons, Bizzal's Forever Toolkit.

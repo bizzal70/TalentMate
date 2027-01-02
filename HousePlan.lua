@@ -67,13 +67,39 @@ local function Card(index)
     return card
 end
 
+-- The cards' words, shorter when they'd run under the buttons: 1 is
+-- everything, 2 leaves out the sources (shown once you pick the build),
+-- 3 keeps the first sentence too.
+function H.CardWords(build, why, size)
+    local summary = build.summary or ""
+    if size >= 3 then summary = summary:match("^(.-%.)%s") or summary end
+    return (why and ("|cff50d050Recommended: " .. why .. ".|r\n") or "") .. summary
+        .. (size == 1 and ("\n|cffb0aa9c" .. ns.SourcesText(build) .. "|r") or "")
+end
+
+local function PlaceCards(builds, picked, why, size)
+    local y = -38
+    for index, build in ipairs(builds) do
+        local card = cards[index]
+        card.words:SetText(H.CardWords(build, picked == build and why or nil, size))
+        local top = math.max(46, 28 + Height(card.meta, 14) + 4)
+        card.words:ClearAllPoints()
+        card.words:SetPoint("TOPLEFT", 8, -top)
+        local height = top + Height(card.words, 70) + 6
+        card:SetSize(WIDTH, height)
+        card:ClearAllPoints()
+        card:SetPoint("TOPLEFT", 12, y)
+        y = y - height - 8
+    end
+    return -y
+end
+
 local function RefreshPick(tree, talents)
     local builds, top = ns.PickList(ns.Class()), 0
     for _, build in ipairs(builds) do top = math.max(top, ns.Popularity(build) or 0) end
     local okStyle, style = pcall(ns.WeaponStyle)
     local okPick, picked, why = pcall(ns.Recommend, builds, talents, okStyle and style or nil)
     if not okPick then picked, why = nil, nil end
-    local y = -38
     for index, build in ipairs(builds) do
         local card = Card(index)
         card.build = build
@@ -90,17 +116,7 @@ local function RefreshPick(tree, talents)
             or ((share and ("%d%% of levelers"):format(math.floor(share + 0.5)) or "Leveling build")
             .. (share and share == top and "  ·  |cff50d050Most popular|r" or ""))
             .. (picked == build and "  ·  |cff50d050Recommended for you|r" or ""))
-        card.words:SetText((picked == build and ("|cff50d050Recommended: " .. why .. ".|r\n") or "")
-            .. (build.summary or "") .. "\n|cffb0aa9c" .. ns.SourcesText(build) .. "|r")
-        local top = math.max(46, 28 + Height(card.meta, 14) + 4)
-        card.words:ClearAllPoints()
-        card.words:SetPoint("TOPLEFT", 8, -top)
-        local height = top + Height(card.words, 70) + 6
-        card:SetSize(WIDTH, height)
-        card:ClearAllPoints()
-        card:SetPoint("TOPLEFT", 12, y)
         card:Show()
-        y = y - height - 8
     end
     for index = #builds + 1, #cards do cards[index]:Hide() end
     pick.title:SetText(#builds > 0 and ("Pick a build to follow: " .. ns.KindName(ns.PickKind())) or "There are no builds for your class yet.")
@@ -117,6 +133,15 @@ local function RefreshPick(tree, talents)
     else
         pick.keep:SetPoint("BOTTOMLEFT", 12, 12)
     end
+    -- The cards stay clear of the buttons (bigger fonts on a handheld).
+    local okRoom, room = pcall(function()
+        local button = pick.other:GetHeight()
+        return pick:GetHeight() - 12 - button - (stack and button + 6 or 0)
+    end)
+    for size = 1, 3 do
+        local used = PlaceCards(builds, picked, why, size)
+        if not okRoom or type(room) ~= "number" or room <= 0 or used <= room then break end
+    end
 end
 
 function H.FirstBuild()
@@ -130,6 +155,7 @@ function H.BuildPlan(body)
 
     pick = CreateFrame("Frame", nil, panel)
     pick:SetAllPoints()
+    H.pickPage = pick
     pick.title = H.Text(pick, "GameFontNormalLarge")
     pick.title:SetPoint("TOPLEFT", 12, -12)
     pick.keep = H.Button(pick, "Keep my build", 150, function() H.Back() end)

@@ -255,6 +255,19 @@ check(hidden == 0, "the game's window was never closed from here")
 
 -- No build yet: the builds to pick from.
 check(H.picking and H.Current() == "builds" and H.FirstBuild(), "with no build, the builds to pick from")
+do  -- Short of space, the cards say less, and never run under the button.
+    local card = H.FirstBuild()
+    local build, page = card.build, H.pickPage
+    check(card.words:GetText():find(ns.SourcesText(build), 1, true), "room enough: the cards name their sources")
+    rawset(page, "GetHeight", function() return 300 end)
+    H.Refresh()
+    check(not H.FirstBuild().words:GetText():find(ns.SourcesText(build), 1, true), "short of space: no sources on the cards")
+    local two = H.CardWords({ summary = "First one. Second one.", sources = build.sources, checked = build.checked }, "because", 3)
+    check(two:find("First one.", 1, true) and not two:find("Second", 1, true) and two:find("because", 1, true), "shorter still: one sentence, and why it's recommended")
+    check(H.CardWords({ summary = "No full stop" }, nil, 3) == "No full stop", "a summary of one sentence stays whole")
+    rawset(page, "GetHeight", nil)
+    H.Refresh()
+end
 local demo
 for _, build in ipairs(ns.BUILDS.WARLOCK) do if build.spec == "Demonology" then demo = build end end
 H.PickBuild(demo.id)

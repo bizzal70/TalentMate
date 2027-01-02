@@ -1,5 +1,9 @@
 # TalentMate
 
+## 1.12.4
+
+- **Fixed: "Show Wowhead's guides" could cover the last build's text** when you pick a build, with bigger text on a handheld. When space is short, the builds now show shorter text. Where a build comes from is still shown once you pick it.
+
 ## 1.12.3
 
 - **Fixed: the controller's yellow arrow could float outside the window** when a list was scrolled with the mouse wheel or the scroll bar. The cursor now moves along to the nearest line you can see.

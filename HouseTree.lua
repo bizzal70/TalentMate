@@ -243,6 +243,18 @@ function H.BuildTrees(body)
     lineLayer:SetFrameLevel((tonumber(area:GetFrameLevel()) or 1) + 3)
 end
 
+-- "Elemental Combat" ran into "0 points" (Legion Go, 1 Jan 2027): when a
+-- tree's name leaves no room for it, all three show just the number.
+function H.FitHeads(list, width)
+    local tight = false
+    for _, panel in ipairs(list) do
+        local name, spent = ns.TextWidth(panel.name), ns.TextWidth(panel.spent)
+        if panel:IsShown() and name and spent and 40 + name + 8 + spent + 10 > width then tight = true end
+    end
+    if not tight then return end
+    for _, panel in ipairs(list) do panel.spent:SetText((tostring(panel.spent:GetText() or ""):match("^%d+")) or "") end
+end
+
 -- The trees' talents, where the game has them, to fit their panels.
 local TOP, SIDE, BOTTOM = 68, 34, 40
 local function Draw()
@@ -288,6 +300,7 @@ local function Draw()
             end
         end
     end
+    H.FitHeads(panels, width)
     for index = used + 1, #nodeButtons do nodeButtons[index]:Hide() end
     for id, node in pairs(tree.byID) do
         for _, edge in ipairs(node.edges) do

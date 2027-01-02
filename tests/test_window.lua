@@ -706,3 +706,22 @@ do
     rawset(frame, "SetSize", realSize); rawset(frame, "IsVisible", visible); rawset(GameTooltip, "SetOwner", hide)
     rawset(button, "GetParent", up); rawset(button, "IsVisible", nil)
 end
+
+-- Long names and bigger text (Legion Go, 1 Jan 2027).
+do
+    local H = ns.H
+    local function Label(text)
+        return { text = text, SetText = function(self, to) self.text = to end, GetText = function(self) return self.text end,
+            GetStringWidth = function(self) local most = 0; for line in self.text:gmatch("[^\n]+") do most = math.max(most, #line * 8) end return most end }
+    end
+    local function Head(name, spent) return { name = Label(name), spent = Label(spent), IsShown = function() return true end } end
+    local heads = { Head("Elemental Combat", "0 points"), Head("Enhancement", "2 points") }
+    H.FitHeads(heads, 220)
+    check(heads[1].spent.text == "0" and heads[2].spent.text == "2", "a long tree name: all trees show just the number")
+    heads = { Head("Arms", "0 points"), Head("Fury", "12 points") }
+    H.FitHeads(heads, 220)
+    check(heads[2].spent.text == "12 points", "short names keep the word")
+    local split, parts = Label(""), { "Enhancement 2/34", "Restoration 0/5", "Elemental 0/12" }
+    check(H.SplitText(split, parts, 300) == 2 and split:GetStringWidth() <= 300 and split.text:find("Elemental 0/12", 1, true), "three long trees take two lines: " .. split.text)
+    check(H.SplitText(split, { "Arms 1/2", "Fury 1/2" }, 300) == 1, "short ones stay on one")
+end

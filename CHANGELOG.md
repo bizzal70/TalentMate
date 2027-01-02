@@ -1,5 +1,10 @@
 # TalentMate
 
+## 1.12.5
+
+- **Fixed: a long tree name ran into its points** at the top of the talent window (a shaman's Elemental Combat). When space is short, the trees show just the number.
+- **Fixed: the points of each tree, under the progress bar, could run out of the window.** They now take two lines when they don't fit on one.
+
 ## 1.12.4
 
 - **Fixed: "Show Wowhead's guides" could cover the last build's text** when you pick a build, with bigger text on a handheld. When space is short, the builds now show shorter text. Where a build comes from is still shown once you pick it.

@@ -281,6 +281,16 @@ local function RefreshButtons(tree, advice)
     tools.learn:Allow(ready and staged)
 end
 
+-- The points of each tree on one line; on two when they are too wide for it
+-- (it ran out of the window on a Legion Go, 1 Jan 2027). Returns its lines.
+function H.SplitText(label, parts, width)
+    label:SetText(table.concat(parts, "    "))
+    local wide = ns.TextWidth(label)
+    if not wide or wide <= width or #parts < 2 then return 1 end
+    label:SetText(table.concat(parts, "    ", 1, #parts - 1) .. "\n" .. parts[#parts])
+    return 2
+end
+
 local function RefreshAdvice(tree, advice, build, talents)
     local button = H.M.button
     plan.name:SetText(build.name)
@@ -294,10 +304,10 @@ local function RefreshAdvice(tree, advice, build, talents)
     for _, one in ipairs(ns.TreeSplit(build, talents)) do
         if one.plan > 0 or one.have > 0 then parts[#parts + 1] = ("%s %d/%d"):format(one.tree, one.have, one.plan) end
     end
-    plan.split:SetText(table.concat(parts, "    "))
+    local lines = H.SplitText(plan.split, parts, WIDTH)
     plan.split:ClearAllPoints()
     plan.split:SetPoint("TOPLEFT", 12, y)
-    y = y - 20
+    y = y - 20 - (lines - 1) * 14
 
     local step, card, unspent = advice.next, plan.card, tree.unspent
     if step then
